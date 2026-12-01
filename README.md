@@ -1,4 +1,4 @@
-# Sorca CM v1.1 — Development pre-release
+# Sorca CM v1.2
 
 **Colour editing, mixing and slicing inside Snapmaker Orca.**
 
@@ -6,16 +6,16 @@
 
 ChromaMatter is the project name; Sorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Sorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
 
-## Download the current integrated development release — v1.1
+## Download Sorca CM v1.2
 
-**The current integrated development release is [Sorca CM v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1).** A separate installation of the legacy standalone ChromaMatter app is not required.
+Choose the application package for your operating system below. [Sorca CM v1.2 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2).
 
-GitHub’s “Latest” label and `/releases/latest` API point to the legacy standalone ChromaMatter v0.9. As a pre-release, v1.1 is excluded from Latest. To try v1.1, use the OS-specific links below.
+The [v1.1 pre-release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1) is also available for earlier projects.
 
-**Development pre-release — validation scope**
+**v1.2 verification**
 
-- Windows has targeted GUI, regression and save/reload checks. Real-model slicing was checked on the preceding common cut build; the final painting changes passed GUI, Undo/Redo and save/reload checks.
-- Mac/Linux have build, CLI and archive checks, but GUI operation and real-model slicing remain unverified.
+- Windows GUI checks covered Full Spectrum palette selection, saving and reloading filament sets, and importing a coloured GLB. The saved 3MF was checked for its U1 printer, four ABS filaments and colours.
+- The Linux and macOS packages were checked with the command-line app and bundled helper programs. GUI use and real-model slicing on these platforms remain unverified.
 - **Physical printing and connector fit remain unverified on every platform.**
 
 Keep original projects and older versions, and extract the complete archive into a new folder. Inspect the sliced result before printing.
@@ -26,21 +26,21 @@ Keep original projects and older versions, and extract the complete archive into
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| **[Download ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-Windows-x64.zip)** | **[Download app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-macos-arm64-app.zip)** | **[Download tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-Linux-x86_64.tar.gz)** |
+| **[Download ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Windows-x64.zip)** | **[Download app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-macos-arm64-app.zip)** | **[Download tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Linux-x86_64.tar.gz)** |
 | Windows x64 | Apple Silicon · macOS 15+ | Ubuntu 22.04 · x86_64 |
 | `Sorca CM.exe` | `Sorca CM.app` | `Start-Sorca-CM.sh` |
 
-[Release notes & checksums](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1) · [Corresponding source](#source) · [Previous versions](https://chromamatter.app/download#previous-versions)
+[Release notes & checksums](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) · [Corresponding source](#source) · [Previous versions](https://chromamatter.app/download#previous-versions)
 
 Extract the complete archive into a new folder. **Mac is ad-hoc signed, without Apple notarization; Intel Macs are not supported.** Linux needs the system libraries listed in the release notes. This is a development release; keep original projects and check the sliced result.
 
-## New in v1.1
+## New in v1.2
 
-- **Cut, cap and attach:** clearer controls, adjustable flat-centre caps and a choice of which side receives the attached peg.
-- **Keep working after a cut:** improved repeated cuts, bed placement and Full Spectrum colour transfer to compatible cut parts. Fixed false five-material slicing errors when only four materials are used.
-- **Painting:** an always-visible crease-angle slider and **whole-surface fill** to repaint missed islands, including when the clicked face already has the selected colour. The angle threshold limits the area; same-colour fill is still available.
+- **Model Studio** brings painting, cutting, material layers and filament selection into one workspace.
+- **Full Spectrum** builds a palette of up to 64 colours using four filaments. The red, yellow, blue and white ABS set uses Kexcelled and eSUN filaments. Save a four-filament selection under a name and load it for your next model.
+- **Filament library** lets you edit TD and ownership in the list and load a filament into a slot. Loading ABS also selects a matching ABS slicer preset. Export your library and choose merge or overwrite when importing it.
 
-v1.1 packages are available for Windows, macOS and Linux. Validation coverage differs by platform. Whole-surface fill also replaces intentional patterns within its area; use Undo when needed.
+Whole-surface fill also repaints intentional patterns within the selected area. Use Undo to restore them.
 
 
 ## Prints & demos
@@ -65,7 +65,7 @@ Click a photo to open its Reddit post, video and experiment notes.
   </tr>
 </table>
 
-These are examples from different development stages, not print-validation results for v1.1. [More demos on the website](https://chromamatter.app/#demos).
+These examples show work from earlier development stages. [More demos on the website](https://chromamatter.app/#demos).
 
 ## Illustrated manual — Japanese / English
 
@@ -73,7 +73,7 @@ These are examples from different development stages, not print-validation resul
 
 Offline download: **[English ZIP](https://chromamatter.app/manual/download/Sorca-CM-v1.1-Manual-EN.zip)** · **[日本語ZIP](https://chromamatter.app/manual/download/Sorca-CM-v1.1-Manual-JA.zip)**
 
-Updated **2026-11-05** for **Sorca CM v1.1**. Find a feature in [nine categories](docs/sonca-cm/README.md), then follow real screenshots and short **button → result** steps. Includes the current cut, cap and peg controls, whole-surface fill, crease slider and layer tools. The English guide uses English UI.
+Updated **2026-11-05** for **Sorca CM v1.1**. Find a feature in [nine categories](docs/sonca-cm/README.md), then follow real screenshots and short **button → result** steps. Covers the v1.1 cut, cap and peg controls, whole-surface fill, crease slider and layer tools. The English guide uses English UI.
 
 Extract a language ZIP and open `index.html` to read offline. Older UI examples and unverified results are labelled; this manual does not establish new print or optical validation.
 
@@ -88,17 +88,17 @@ Extract a language ZIP and open `index.html` to read offline. Older UI examples 
 | **Prepare parts** | Colour-preserving planar cuts, position/angle controls, protection brushes, connectors and bridges. |
 | **Bring mixed 3MF to U1** | Convert supported Bambu fixed-mixture projects while retaining their plate grouping, paint and recipes. Existing CM projects follow their normal settings-restoration route. |
 
-Partial transparent-coat, colour-lithophane, shape-line cutting and recess-colour experiments are not promoted as v1.1 features. **Specified four-filament import remains available.**
+For features and experiments documented for the previous release, see the [v1.1 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1).
 
 U1 still uses **four physical filaments per plate**. Palette candidates and mixed colours do not add printer tools. A part using too many physical materials needs adjustment; automatic four-colour regrouping is not promised.
 
 <details>
 <summary><strong>Setup, compatibility and verification</strong></summary>
 
-- **Version:** Sorca CM v1.1 is based on Snapmaker Orca 2.4.0, which may appear in the app’s About/file information.
+- **Version:** Sorca CM v1.2 is based on Snapmaker Orca 2.4.0, which may appear in the app’s About/file information.
 - Keep originals, use a new extraction folder and save edited projects under new names. Existing CM editions may share settings; close other editions before switching and back up your settings.
 - Windows web features require Microsoft Edge WebView2 Runtime. Linux targets Ubuntu 22.04 / glibc 2.35 and requires the documented GTK/WebKit/GStreamer/OpenGL libraries; it is not an AppImage.
-- Windows has targeted GUI, save/reload, regression and real-model slicing checks; the final paint additions passed GUI/Undo/Redo/save/reload checks. Mac/Linux have build, CLI and archive checks, but no GUI or real-model slicing validation. Physical printing and connector fit remain unverified on every OS.
+- For platform-specific verification and checksums, see the [v1.2 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2). Physical printing and connector fit are unverified for these packages.
 - Colour previews and TD-based estimates are not optically calibrated. Cutting and protection depend on geometry and do not understand named body parts; complex models can still fail.
 - CM-specific project settings need a compatible CM build. Stock Orca and older CM versions may not reproduce them.
 
@@ -114,9 +114,9 @@ The original submission was a standalone app; development now continues as **Sor
 
 ## Source
 
-[Common source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-source.tar.gz)
+[Common source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-source.tar.gz)
 
-Use the **release-specific corresponding source** for Orca builds; the repository’s older standalone source tree and version records remain historical. The [v1.1 release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1) links the build information. Previous [v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0), [20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022), [dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013) and [other releases](https://github.com/Ponkichi0718/ChromaMatter/releases) remain available.
+Use the **release-specific corresponding source** for Orca builds; the repository’s older standalone source tree and version records remain historical. The [v1.2 release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) links the build information. Previous [v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1), [v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0), [20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022), [dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013) and [other releases](https://github.com/Ponkichi0718/ChromaMatter/releases) remain available.
 
 [License](LICENSE) · [Third-party notices](licenses/) · [Security](SECURITY.md)
 

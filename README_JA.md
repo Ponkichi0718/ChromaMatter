@@ -1,4 +1,4 @@
-# Sorca CM v1.1 — 開発版
+# Sorca CM v1.2
 
 **配色・色編集・混色・スライスをSnapmaker Orcaの中で。**
 
@@ -6,16 +6,16 @@
 
 ChromaMatterはプロジェクト名、Sorca CMはアプリ名です。色処理の単体アプリとして始まったChromaMatterの機能をSnapmaker Orcaへ統合し、Orca with CMを経て、現在はSorca CMとして開発しています。Snapmaker Orca 2.4.0を基にした非公式の開発版です。
 
-## 現行の統合開発版をダウンロード — v1.1
+## Sorca CM v1.2をダウンロード
 
-**現行の統合開発版は[Sorca CM v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)です。** 旧単体版ChromaMatterを別にインストールする必要はありません。
+下の表から、お使いのOSに合うアプリを選んでください。[Sorca CM v1.2のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)。
 
-GitHubの「Latest」と `/releases/latest` APIは、旧単体版ChromaMatter v0.9を示しています。v1.1はPre-releaseとして公開しているため、Latestの対象に含まれません。v1.1を試す方は、下のOS別リンクを使用してください。
+以前のプロジェクト向けに、[v1.1開発版](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)も公開しています。
 
-**開発版・検証範囲**
+**v1.2の検証範囲**
 
-- Windowsでは対象GUI・回帰テスト・保存／再読込を確認しています。実モデルスライスは先行の共通カットビルドで確認し、最終ペイント変更はGUI・Undo／Redo・保存／再読込を確認しています。
-- Mac／Linuxはビルド・CLI・配布物を検査済みですが、GUI操作と実モデルスライスは未検証です。
+- Windowsの実画面でFull Spectrumの色数選択、材料セットの保存・再読込、色付きGLBの読込を確認しました。保存した3MFでU1と4本のABS、4色の設定を照合しました。
+- Linux・macOSではコマンドライン版と同梱の補助プログラムを確認しました。両OSの実画面操作と実モデルのスライスは未検証です。
 - **全OSの実印刷・ダボ嵌合は未検証です。**
 
 原本と旧版を残し、アーカイブ全体を新しいフォルダーへ展開してください。印刷前にスライス結果を確認してください。
@@ -26,21 +26,21 @@ GitHubの「Latest」と `/releases/latest` APIは、旧単体版ChromaMatter v0
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| **[ZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-Windows-x64.zip)** | **[アプリZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-macos-arm64-app.zip)** | **[tar.gzをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-Linux-x86_64.tar.gz)** |
+| **[ZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Windows-x64.zip)** | **[アプリZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-macos-arm64-app.zip)** | **[tar.gzをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Linux-x86_64.tar.gz)** |
 | Windows x64 | Apple Silicon・macOS 15以降 | Ubuntu 22.04・x86_64 |
 | `Sorca CM.exe` | `Sorca CM.app` | `Start-Sorca-CM.sh` |
 
-[更新内容・チェックサム](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1) · [対応ソース](#対応ソース) · [過去版](https://chromamatter.app/download#previous-versions)
+[更新内容・チェックサム](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) · [対応ソース](#対応ソース) · [過去版](https://chromamatter.app/download#previous-versions)
 
 アーカイブ全体を新しいフォルダへ展開してください。**Mac版はad-hoc署名のみで、Apple公証はありません。Intel Macは非対応です。** Linuxにはリリースノート記載の依存ライブラリが必要です。開発版のため、原本を残し、印刷前にスライス結果を確認してください。
 
-## v1.1で強化した機能
+## v1.2で加わった機能
 
-- **カット・ふた・ダボ：** 操作パネルを整理。中央が平らなふたの幅・高さを調整し、一体ダボを付ける側も選べます。
-- **切断後も扱いやすく：** 再切断・接地・対応する切断済みパーツへのFull Spectrum配色貼付を改善。実際は4本なのに5色と判定されてスライスできない不具合を修正しました。
-- **ペイント：** 折り目スライダーを常時表示。**「面全体（塗り残しも）」**で同じ色の上から連続する面を塗り直せます。角度で範囲を制限し、従来の「同じ色」にも戻せます。
+- **Model Studio**で色塗り、カット、層の設定、材料の選択をひとつの画面で進められます。
+- **Full Spectrum**では4本のフィラメントで最大64色のパレットを作れます。赤・黄・青・白のABSセットにはKexcelledとeSUNの材料を使用。選んだ4本に名前を付けて保存し、別のモデルでも呼び出せます。
+- **材料ライブラリ**では一覧でTDと手持ちを編集し、材料をスロットに装填できます。ABSを装填するとスライサーにも対応するABSプリセットが反映されます。ライブラリ全体の保存と、マージ・上書きを選んでの読込もできます。
 
-Windows・macOS・Linux向けのv1.1配布物があります。検証範囲はOSごとに異なります。 「面全体」は範囲内の意図した模様も塗り替えるため、必要ならUndoで戻してください。
+「面全体」で塗りつぶすと、範囲内に描いた模様も塗り替わります。必要に応じて「元に戻す」で戻せます。
 
 
 ## 作例・動画
@@ -65,7 +65,7 @@ Windows・macOS・Linux向けのv1.1配布物があります。検証範囲はOS
   </tr>
 </table>
 
-各作例はそれぞれの開発時点の記録で、v1.1の印刷検証結果ではありません。[公式サイトの作例一覧](https://chromamatter.app/#demos)。
+各作例はそれぞれの開発時点に撮影したものです。[公式サイトの作例一覧](https://chromamatter.app/#demos)。
 
 ## 画像付きマニュアル — 日本語・英語
 
@@ -73,7 +73,7 @@ Windows・macOS・Linux向けのv1.1配布物があります。検証範囲はOS
 
 オフライン保存：**[日本語ZIP](https://chromamatter.app/manual/download/Sorca-CM-v1.1-Manual-JA.zip)** · **[English ZIP](https://chromamatter.app/manual/download/Sorca-CM-v1.1-Manual-EN.zip)**
 
-**2026-11-05更新・Sorca CM v1.1対応。** [9カテゴリ](docs/sonca-cm/README.md)から機能を選び、実画面と短い **ボタン → 結果** で確認できます。現行のカット・ふた・ダボ、面全体の塗りつぶし、折り目スライダー、層の操作を反映。英語版は英語UIです。
+**2026-11-05更新・Sorca CM v1.1対応。** [9カテゴリ](docs/sonca-cm/README.md)から機能を選び、実画面と短い **ボタン → 結果** で確認できます。v1.1のカット・ふた・ダボ、面全体の塗りつぶし、折り目スライダー、層の操作を反映。英語版は英語UIです。
 
 言語別ZIPを展開し、`index.html` を開くとオフラインで読めます。旧UIの作例や未確認結果は本文で区別しています。今回の更新は新たな実印刷・光学検証を示すものではありません。
 
@@ -88,17 +88,17 @@ Windows・macOS・Linux向けのv1.1配布物があります。検証範囲はOS
 | **分割・組み立てを準備する** | 色を保つ平面カット、位置・角度調整、保護ブラシ、ダボ、ブリッジ。 |
 | **混色3MFをU1へ持ち込む** | 対応するBambu固定配合3MFを、プレート分け・塗り分け・配合を保って変換。CMで保存したプロジェクトは通常の設定復元で開きます。 |
 
-部分透明コート・カラーリトファン・形状ラインカット・凹み着色の実験機能は、v1.1の紹介対象から外しています。**指定4本の読込は引き続き使えます。**
+以前の版の機能と実験項目は、[v1.1のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)で確認できます。
 
 U1で使う実フィラメントは、**1プレートにつき4本まで**です。パレット候補や混色の数が増えても、装填本数は増えません。多すぎる材料は調整が必要で、自動で4色のパーツへまとめる機能ではありません。
 
 <details>
 <summary><strong>導入・互換性・検証範囲</strong></summary>
 
-- **バージョン：** Sorca CM v1.1はSnapmaker Orca 2.4.0がベースです。About・ファイル情報にはこのベース版が表示される場合があります。
+- **バージョン：** Sorca CM v1.2はSnapmaker Orca 2.4.0がベースです。About・ファイル情報にはこのベース版が表示される場合があります。
 - 原本を残し、新しいフォルダへ展開して別名保存してください。既存CM版と設定先を共有する場合があります。設定をバックアップし、切り替え前に他のCM版を閉じてください。
 - WindowsのWeb機能にはMicrosoft Edge WebView2 Runtimeが必要です。LinuxはUbuntu 22.04／glibc 2.35向けで、GTK・WebKit・GStreamer・OpenGL等が必要です。AppImageではありません。
-- Windowsは対象GUI・保存／再読込・回帰・実モデルスライスを確認。最後のペイント改善もGUI・Undo／Redo・保存／再読込を確認済み。Mac／Linuxはビルド・CLI・配布物の検査までで、GUI・実モデルスライスは未確認です。全OSの実印刷・ダボ嵌合は未確認です。
+- OS別の検証範囲とチェックサムは[v1.2のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)に記載しています。この配布版での実印刷とダボの嵌合は未検証です。
 - 表示色やTDによる推定は、光学的に校正された印刷色ではありません。カットや保護は形状を扱い、部位の意味を理解する機能ではないため、複雑なモデルでは失敗する場合があります。
 - CM専用設定には互換性のあるCM版が必要です。純正Orcaや過去版で同じ結果になるとは限りません。
 
@@ -114,9 +114,9 @@ U1で使う実フィラメントは、**1プレートにつき4本まで**です
 
 ## 対応ソース
 
-[3OS共通ソースtar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.1/Sorca-CM-v1.1-source.tar.gz)
+[3OS共通ソースtar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-source.tar.gz)
 
-Orca版には、**各リリースに対応するソース**を使ってください。リポジトリ内の旧単体版ソース・バージョン記録は履歴として保持しています。ビルド情報は[v1.1リリース](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)から参照できます。旧[v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0)・[20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022)・[dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013)と[その他のリリース](https://github.com/Ponkichi0718/ChromaMatter/releases)も引き続き利用できます。
+Orca版には、**各リリースに対応するソース**を使ってください。リポジトリ内の旧単体版ソース・バージョン記録は履歴として保持しています。ビルド情報は[v1.2リリース](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)から参照できます。旧[v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)・[v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0)・[20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022)・[dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013)と[その他のリリース](https://github.com/Ponkichi0718/ChromaMatter/releases)も引き続き利用できます。
 
 [ライセンス](LICENSE) · [第三者ライセンス](licenses/) · [セキュリティ](SECURITY.md)
 

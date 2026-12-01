@@ -1,5 +1,22 @@
 # ChromaMatter cross-PC handoff
 
+## Sorca CM v1.2 downloads — 2026-12-01
+
+The owner requested publication of Sorca CM v1.2 for Windows x64, Linux
+x86_64 and Apple Silicon. The five README variants point to the application
+packages, common corresponding source and checksum listing on the
+[v1.2 release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2).
+The linked illustrated manual documents v1.1. Prior releases remain linked.
+
+Windows checks included English Full Spectrum import, named filament sets
+and the U1/ABS settings in a saved 3MF. Linux and macOS checks covered the
+command-line app and helpers. GUI operation on those two systems and physical
+printing on all three remain unverified for this release.
+
+For future download changes, keep the English README triplet and Japanese
+pair identical within each language and compare each download link with the
+published asset list. Standalone v0.9 records describe the older product.
+
 ## Current development download guidance — 2026-11-17
 
 The owner requested applying the reviewed Japanese/English distribution copy
