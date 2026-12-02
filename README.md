@@ -6,7 +6,7 @@
 
 [日本語](README_JA.md) · **[Download](https://chromamatter.app/download)** · **[Manual](docs/sonca-cm/README.md)** · [Website](https://chromamatter.app/) · [Prints & demos](#prints--demos)
 
-**Name update:** Sorca CM is now **Snorca CM**. Published downloads, application filenames and screenshots may still use the previous name. Existing download links are unchanged.
+**Sorca CM v1.2 is now Snorca CM v1.2.** Only the name has changed. The features and file formats are the same. Existing 3MF projects, material libraries and recipes still work.
 
 ChromaMatter is the project name; Snorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Snorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
 
@@ -20,8 +20,9 @@ The [v1.1 pre-release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag
 
 **v1.2 verification**
 
-- Windows GUI checks covered Full Spectrum palette selection, saving and reloading filament sets, and importing a coloured GLB. The saved 3MF was checked for its U1 printer, four ABS filaments and colours.
-- The Linux and macOS packages were checked with the command-line app and bundled helper programs. GUI use and real-model slicing on these platforms remain unverified.
+- Each renamed build saved and reopened five existing 3MF projects and reproduced all 138 thin-sublayer markers in the G-code for the test coupon.
+- Windows also loaded an existing material library and applied a saved recipe. The earlier v1.2 Windows GUI checks covered Full Spectrum, named filament sets and GLB import through saving a 3MF.
+- On Linux, the application window showed the new name, the Snapmaker U1 and four ABS filaments. On macOS, the Apple Silicon app, bundle name and ad-hoc signature were verified. Its main-window title and About dialog have yet to be checked visually.
 - **Physical printing and connector fit remain unverified on every platform.**
 
 Keep original projects and older versions, and extract the complete archive into a new folder. Inspect the sliced result before printing.
@@ -32,9 +33,9 @@ Keep original projects and older versions, and extract the complete archive into
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| **[Download ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Windows-x64.zip)** | **[Download app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-macos-arm64-app.zip)** | **[Download tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Linux-x86_64.tar.gz)** |
+| **[Download ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-Windows-x64.zip)** | **[Download app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-macos-arm64-app.zip)** | **[Download tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-Linux-x86_64.tar.gz)** |
 | Windows x64 | Apple Silicon · macOS 15+ | Ubuntu 22.04 · x86_64 |
-| `Sorca CM.exe` | `Sorca CM.app` | `Start-Sorca-CM.sh` |
+| `Snorca CM.exe` | `Snorca CM.app` | `Start-Snorca-CM.sh` |
 
 [Release notes & checksums](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) · [Corresponding source](#source) · [Previous versions](https://chromamatter.app/download#previous-versions)
 
@@ -120,7 +121,7 @@ The original submission was a standalone app; development now continues as **Sno
 
 ## Source
 
-[Common source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-source.tar.gz)
+[Common source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-source.tar.gz)
 
 Use the **release-specific corresponding source** for Orca builds; the repository’s older standalone source tree and version records remain historical. The [v1.2 release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) links the build information. Previous [v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1), [v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0), [20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022), [dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013) and [other releases](https://github.com/Ponkichi0718/ChromaMatter/releases) remain available.
 

@@ -1,5 +1,26 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.2 application downloads — 2026-12-02
+
+The owner requested the renamed Windows x64, Apple Silicon macOS and Linux
+x86_64 packages and their corresponding source on the existing v1.2 release
+and the official download page. This release changes the application name.
+Features and saved-file formats carry over from Sorca CM v1.2.
+
+The five root README files link to the four Snorca-named archives under the
+existing release tag. They list the launcher for each operating system and
+report compatibility checks from the renamed builds. The Windows GUI checks
+for Full Spectrum, material sets and GLB import took place on the earlier v1.2
+build. The macOS main-window title and About dialog still need visual checks.
+Physical printing and connector fit remain unverified.
+
+The release carries the download checksums. For future publication checks,
+compare all four public assets to those checksums and follow the download
+buttons on the official site. Keep private validation materials outside Git.
+This documentation update covers the English README triplet, the Japanese
+pair and this entry. The README checks cover same-language file identity,
+the four download URLs, the three launcher names and Git diff whitespace.
+
 ## Snorca CM public display name — 2026-12-02
 
 The application’s public display name changes from **Sorca CM** to
