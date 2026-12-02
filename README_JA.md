@@ -6,7 +6,7 @@
 
 [English](README.md) · **[ダウンロード](https://chromamatter.app/download)** · **[マニュアル](docs/sonca-cm/README.md)** · [公式サイト](https://chromamatter.app/) · [作例・動画](#作例動画)
 
-**名称変更：** アプリ名をSorca CMから **Snorca CM** に変更しました。配布済みファイル名やアプリ内の表示、画像には旧名称が残る場合があります。ダウンロード先はこれまでと同じです。
+**Sorca CM v1.2 は Snorca CM v1.2 に改名しました。** 今回の変更は名称のみです。機能とファイル形式は同じで、これまでの3MFプロジェクト・材料ライブラリ・配合レシピを引き続き使えます。
 
 ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処理の単体アプリとして始まったChromaMatterの機能をSnapmaker Orcaへ統合し、Orca with CMを経て、現在はSnorca CMとして開発しています。Snapmaker Orca 2.4.0を基にした非公式の開発版です。
 
@@ -20,8 +20,9 @@ ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処�
 
 **v1.2の検証範囲**
 
-- Windowsの実画面でFull Spectrumの色数選択、材料セットの保存・再読込、色付きGLBの読込を確認しました。保存した3MFでU1と4本のABS、4色の設定を照合しました。
-- Linux・macOSではコマンドライン版と同梱の補助プログラムを確認しました。両OSの実画面操作と実モデルのスライスは未検証です。
+- 改名後のWindows・macOS・Linux各版で、従来の3MFを5件保存して開き直しました。試験片のG-codeでは薄層の指定138件すべてが一致しました。
+- Windowsでは従来の材料ライブラリの読み込みと保存済みレシピの適用も確認しました。改名前のv1.2では、実画面でFull Spectrum、名前付き材料セット、GLBの読み込みから3MFの保存までを確認しています。
+- Linuxの画面には新しいアプリ名、Snapmaker U1、4本のABSが表示されました。macOSではApple Silicon版の動作、アプリ名とad-hoc署名を確認しました。メイン画面のタイトルと「このアプリについて」の表示は目視未確認です。
 - **全OSの実印刷・ダボ嵌合は未検証です。**
 
 原本と旧版を残し、アーカイブ全体を新しいフォルダーへ展開してください。印刷前にスライス結果を確認してください。
@@ -32,9 +33,9 @@ ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処�
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| **[ZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Windows-x64.zip)** | **[アプリZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-macos-arm64-app.zip)** | **[tar.gzをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-Linux-x86_64.tar.gz)** |
+| **[ZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-Windows-x64.zip)** | **[アプリZIPをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-macos-arm64-app.zip)** | **[tar.gzをダウンロード](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-Linux-x86_64.tar.gz)** |
 | Windows x64 | Apple Silicon・macOS 15以降 | Ubuntu 22.04・x86_64 |
-| `Sorca CM.exe` | `Sorca CM.app` | `Start-Sorca-CM.sh` |
+| `Snorca CM.exe` | `Snorca CM.app` | `Start-Snorca-CM.sh` |
 
 [更新内容・チェックサム](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) · [対応ソース](#対応ソース) · [過去版](https://chromamatter.app/download#previous-versions)
 
@@ -120,7 +121,7 @@ U1で使う実フィラメントは、**1プレートにつき4本まで**です
 
 ## 対応ソース
 
-[3OS共通ソースtar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Sorca-CM-v1.2-source.tar.gz)
+[3OS共通ソースtar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-source.tar.gz)
 
 Orca版には、**各リリースに対応するソース**を使ってください。リポジトリ内の旧単体版ソース・バージョン記録は履歴として保持しています。ビルド情報は[v1.2リリース](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)から参照できます。旧[v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)・[v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0)・[20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022)・[dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013)と[その他のリリース](https://github.com/Ponkichi0718/ChromaMatter/releases)も引き続き利用できます。
 
