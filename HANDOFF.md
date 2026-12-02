@@ -21,9 +21,10 @@ filenames, legacy anchors, the changed-file scope and `git diff --check`.
 This is a documentation change; no application, package, GUI, slicing or print
 verification is newly claimed.
 
+On 2026-12-02, the GitHub About description and the v1.2 release title and
+bilingual notice were verified live, with all five release assets preserved.
 The README aliases and manual index go live when this pull request reaches
-the default branch. The GitHub About description, v1.2 release notes and
-official website are published separately.
+the default branch. The official website is published separately.
 
 Preserve repository/domain names, release tags, asset IDs/names/bytes/digests,
 source associations, executable commands, `docs/sonca-cm/`, existing website
