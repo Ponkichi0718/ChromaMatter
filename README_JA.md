@@ -1,14 +1,20 @@
-# Sorca CM v1.2
+<a id="sorca-cm-v12"></a>
+
+# Snorca CM v1.2
 
 **配色・色編集・混色・スライスをSnapmaker Orcaの中で。**
 
 [English](README.md) · **[ダウンロード](https://chromamatter.app/download)** · **[マニュアル](docs/sonca-cm/README.md)** · [公式サイト](https://chromamatter.app/) · [作例・動画](#作例動画)
 
-ChromaMatterはプロジェクト名、Sorca CMはアプリ名です。色処理の単体アプリとして始まったChromaMatterの機能をSnapmaker Orcaへ統合し、Orca with CMを経て、現在はSorca CMとして開発しています。Snapmaker Orca 2.4.0を基にした非公式の開発版です。
+**名称変更：** アプリ名をSorca CMから **Snorca CM** に変更しました。配布済みファイル名やアプリ内の表示、画像には旧名称が残る場合があります。ダウンロード先はこれまでと同じです。
 
-## Sorca CM v1.2をダウンロード
+ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処理の単体アプリとして始まったChromaMatterの機能をSnapmaker Orcaへ統合し、Orca with CMを経て、現在はSnorca CMとして開発しています。Snapmaker Orca 2.4.0を基にした非公式の開発版です。
 
-下の表から、お使いのOSに合うアプリを選んでください。[Sorca CM v1.2のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)。
+<a id="sorca-cm-v12をダウンロード"></a>
+
+## Snorca CM v1.2をダウンロード
+
+下の表から、お使いのOSに合うアプリを選んでください。[Snorca CM v1.2のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)。
 
 以前のプロジェクト向けに、[v1.1開発版](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1)も公開しています。
 
@@ -95,7 +101,7 @@ U1で使う実フィラメントは、**1プレートにつき4本まで**です
 <details>
 <summary><strong>導入・互換性・検証範囲</strong></summary>
 
-- **バージョン：** Sorca CM v1.2はSnapmaker Orca 2.4.0がベースです。About・ファイル情報にはこのベース版が表示される場合があります。
+- **バージョン：** Snorca CM v1.2はSnapmaker Orca 2.4.0がベースです。About・ファイル情報にはこのベース版が表示される場合があります。
 - 原本を残し、新しいフォルダへ展開して別名保存してください。既存CM版と設定先を共有する場合があります。設定をバックアップし、切り替え前に他のCM版を閉じてください。
 - WindowsのWeb機能にはMicrosoft Edge WebView2 Runtimeが必要です。LinuxはUbuntu 22.04／glibc 2.35向けで、GTK・WebKit・GStreamer・OpenGL等が必要です。AppImageではありません。
 - OS別の検証範囲とチェックサムは[v1.2のリリースノート](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2)に記載しています。この配布版での実印刷とダボの嵌合は未検証です。
@@ -110,7 +116,7 @@ U1で使う実フィラメントは、**1プレートにつき4本まで**です
 
 [公式結果](https://www.snapmaker.com/innovation-fund) · [公式フォーラムの発表](https://forum.snapmaker.com/t/built-by-makers-meet-the-20-snapmaker-u1-innovation-fund-winners/43667/1)
 
-応募時は独立アプリでしたが、現在は **Sorca CM** として開発を続けています。受賞は応募したプロジェクトに対するもので、現在の開発版の検証完了や動作保証を意味するものではありません。
+応募時は独立アプリでしたが、現在は **Snorca CM** として開発を続けています。受賞は応募したプロジェクトに対するもので、現在の開発版の検証完了や動作保証を意味するものではありません。
 
 ## 対応ソース
 
