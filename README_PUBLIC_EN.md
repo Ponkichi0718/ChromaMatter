@@ -1,14 +1,20 @@
-# Sorca CM v1.2
+<a id="sorca-cm-v12"></a>
+
+# Snorca CM v1.2
 
 **Colour editing, mixing and slicing inside Snapmaker Orca.**
 
 [日本語](README_JA.md) · **[Download](https://chromamatter.app/download)** · **[Manual](docs/sonca-cm/README.md)** · [Website](https://chromamatter.app/) · [Prints & demos](#prints--demos)
 
-ChromaMatter is the project name; Sorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Sorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
+**Name update:** Sorca CM is now **Snorca CM**. Published downloads, application filenames and screenshots may still use the previous name. Existing download links are unchanged.
 
-## Download Sorca CM v1.2
+ChromaMatter is the project name; Snorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Snorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
 
-Choose the application package for your operating system below. [Sorca CM v1.2 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2).
+<a id="download-sorca-cm-v12"></a>
+
+## Download Snorca CM v1.2
+
+Choose the application package for your operating system below. [Snorca CM v1.2 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2).
 
 The [v1.1 pre-release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1) is also available for earlier projects.
 
@@ -95,7 +101,7 @@ U1 still uses **four physical filaments per plate**. Palette candidates and mixe
 <details>
 <summary><strong>Setup, compatibility and verification</strong></summary>
 
-- **Version:** Sorca CM v1.2 is based on Snapmaker Orca 2.4.0, which may appear in the app’s About/file information.
+- **Version:** Snorca CM v1.2 is based on Snapmaker Orca 2.4.0, which may appear in the app’s About/file information.
 - Keep originals, use a new extraction folder and save edited projects under new names. Existing CM editions may share settings; close other editions before switching and back up your settings.
 - Windows web features require Microsoft Edge WebView2 Runtime. Linux targets Ubuntu 22.04 / glibc 2.35 and requires the documented GTK/WebKit/GStreamer/OpenGL libraries; it is not an AppImage.
 - For platform-specific verification and checksums, see the [v1.2 release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2). Physical printing and connector fit are unverified for these packages.
@@ -110,7 +116,7 @@ U1 still uses **four physical filaments per plate**. Palette candidates and mixe
 
 [Official results](https://www.snapmaker.com/innovation-fund) · [Official announcement](https://forum.snapmaker.com/t/built-by-makers-meet-the-20-snapmaker-u1-innovation-fund-winners/43667/1)
 
-The original submission was a standalone app; development now continues as **Sorca CM**. The award recognizes the submitted project, not validation or a guarantee of the current development builds.
+The original submission was a standalone app; development now continues as **Snorca CM**. The award recognizes the submitted project, not validation or a guarantee of the current development builds.
 
 ## Source
 

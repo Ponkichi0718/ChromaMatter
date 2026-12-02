@@ -1,5 +1,36 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM public display name — 2026-12-02
+
+The application’s public display name changes from **Sorca CM** to
+**Snorca CM**. The name change avoids an unintended meaning in Italian.
+**ChromaMatter** remains the project and repository name. The owner handles
+Innovation Fund posts and will contact the community team about the submission.
+
+This documentation change updates the five root README aliases and the
+illustrated-manual index. A short transition note explains why published
+packages, executable names, screenshots and v1.1 manual content still use the
+previous name. Explicit legacy heading anchors preserve existing README and
+manual fragment links. Historical entries below remain unchanged.
+
+Changed files: `README.md`, `README_EN.md`, `README_PUBLIC_EN.md`,
+`README_JA.md`, `README_PUBLIC_JA.md`, `docs/sonca-cm/README.md`, `HANDOFF.md`.
+The English triplet and Japanese pair remain byte-identical. Verification is
+limited to alias parity, preserved Markdown/HTML link targets and inline-code
+filenames, legacy anchors, the changed-file scope and `git diff --check`.
+This is a documentation change; no application, package, GUI, slicing or print
+verification is newly claimed.
+
+The README aliases and manual index go live when this pull request reaches
+the default branch. The GitHub About description, v1.2 release notes and
+official website are published separately.
+
+Preserve repository/domain names, release tags, asset IDs/names/bytes/digests,
+source associations, executable commands, `docs/sonca-cm/`, existing website
+paths/media/anchors, historical records and `CURRENT_STATE.json`. Do not
+rebuild or replace archives for this rename. Public-page snapshots and the
+external-post edit drafts remain outside the repository.
+
 ## Sorca CM v1.2 downloads — 2026-12-01
 
 The owner requested publication of Sorca CM v1.2 for Windows x64, Linux

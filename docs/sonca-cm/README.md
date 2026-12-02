@@ -1,4 +1,10 @@
-# Sorca CM v1.1 — Illustrated manual / 画像付きマニュアル
+<a id="sorca-cm-v11--illustrated-manual--画像付きマニュアル"></a>
+
+# Snorca CM — Illustrated manual / 画像付きマニュアル
+
+**Name update:** Sorca CM is now **Snorca CM**. This guide still documents v1.1, released under the previous name. Its screenshots, offline ZIP filenames and existing links are unchanged.
+
+**名称変更：** アプリ名をSorca CMから **Snorca CM** に変更しました。このガイドの対象は、旧名称で公開したv1.1のままです。画面画像・オフラインZIPのファイル名・既存リンクは変更していません。
 
 **[日本語で読む](https://chromamatter.app/manual/guide/manual-ja.html)** · **[Read in English](https://chromamatter.app/manual/guide/manual-en.html)**
 
