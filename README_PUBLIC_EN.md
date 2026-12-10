@@ -52,7 +52,28 @@ Whole-surface fill also repaints intentional patterns within the selected area. 
 
 ## Prints & demos
 
-Click a photo to open its Reddit post, video and experiment notes.
+Select a photo to watch the print comparison and see the settings on Reddit.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1ybuj73/printing_with_rybw_abs_results_and_workflow_in/"><img src="publication/images/rybw-cmyk-comparison.png" width="320" alt="Side-by-side photos of the blue-haired figure printed in CMYK and ABS" /><br /><strong>Translucent CMYK and RYBW ABS</strong></a><br />Two prints of the same blue-haired figure. The hair gradient was smoother in the CMYK print.</td>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1y7mzi9/abs_color_mixing_with_rybw_on_a_snapmaker_u1/"><img src="publication/images/rybw-abs-skin-tone.jpg" width="320" alt="Hand holding a printed Zoro bust with green hair" /><br /><strong>Skin tones on a Zoro bust printed in RYBW</strong></a><br />The skin on this Zoro bust uses 5% red, 20% yellow and 75% white. The video shows the layer order and wall offset.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1xy9onr/clear_abs_colored_abs_silk_abs/"><img src="publication/images/clear-abs-shell.png" width="320" alt="Grey ABS sample held beside other samples from the clear-shell test" /><br /><strong>What a clear ABS shell changes</strong></a><br />Compare grey ABS alone, a 0.3 mm clear shell, and the same shell after surface finishing.</td>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1xxjksr/godzilla_mangastyle_vegeta_and_a_preview_of_sorca/"><img src="publication/images/godzilla-dorsal-plates.jpg" width="320" alt="Blue translucent-looking dorsal plates on the dark printed Godzilla figure" /><br /><strong>Godzilla’s dorsal plates and manga-style Vegeta</strong></a><br />Cutting by colour separated the dorsal plates for a blue Full Spectrum mix. Vegeta uses four shades from white to black.</td>
+  </tr>
+</table>
+
+### Workflow videos
+
+- [Inside Model Studio v1.2](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — See how to import, recolour and cut a U1 project.
+- [Colour-based cuts and a hollow egg](https://www.reddit.com/r/snapmaker/comments/1xmuf2g/sorca_cm_v11_is_out_colorbased_cutting_and_a/) — See the Flat Color cut and the clear-shell egg. The post explains how to reuse the cut positions for Full Spectrum.
+- [Painting Vegeta from scratch](https://www.reddit.com/r/snapmaker/comments/1xgvi0u/sorca_cm_v11_preview_painting_tool_improvements/) — Fill, curved boundaries and brush touch-ups.
+- [v1.0 feature tour](https://www.reddit.com/r/snapmaker/comments/1xe84lt/sorca_cm_v10_a_feature_overview_and_user_manual/)
+
+<details>
+<summary>Earlier prints and tool demos</summary>
 
 <table>
   <tr>
@@ -72,7 +93,9 @@ Click a photo to open its Reddit post, video and experiment notes.
   </tr>
 </table>
 
-These examples show work from earlier development stages. [More demos on the website](https://chromamatter.app/#demos).
+</details>
+
+[Latest posts on Reddit](https://www.reddit.com/user/Significant_Town_819/submitted/?sort=new) · [Website gallery](https://chromamatter.app/#demos)
 
 ## Illustrated manual — Japanese / English
 

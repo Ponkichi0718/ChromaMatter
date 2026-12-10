@@ -52,7 +52,28 @@ ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処�
 
 ## 作例・動画
 
-画像をクリックすると、Redditの投稿・動画・実験の説明を開けます。
+写真をクリックすると、印刷条件や仕上がりを紹介するRedditの動画が開きます。
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1ybuj73/printing_with_rybw_abs_results_and_workflow_in/"><img src="publication/images/rybw-cmyk-comparison.png" width="320" alt="半透明CMYKとRYBW ABSで印刷した青髪のフィギュアを並べた写真" /><br /><strong>半透明CMYKとRYBW ABSの比較</strong></a><br />青髪のフィギュアを同じ形状で印刷。髪の色の移り変わりは、この作例では半透明CMYKの方が滑らかでした。</td>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1y7mzi9/abs_color_mixing_with_rybw_on_a_snapmaker_u1/"><img src="publication/images/rybw-abs-skin-tone.jpg" width="320" alt="手に持った緑髪のゾロの胸像" /><br /><strong>RYBWで印刷したゾロの肌色</strong></a><br />ゾロの胸像の肌は赤5％・黄20％・白75％。薄層の積み順と外壁の突出量を動画で確認できます。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1xy9onr/clear_abs_colored_abs_silk_abs/"><img src="publication/images/clear-abs-shell.png" width="320" alt="透明外皮の比較用に印刷したグレーABSの試験片" /><br /><strong>透明ABSの外皮で変わる質感</strong></a><br />グレーABSのみ、透明ABSの外皮0.3 mmを付けたもの、さらに表面処理したものの3点を比較します。</td>
+    <td width="50%" valign="top"><a href="https://www.reddit.com/r/snapmaker/comments/1xxjksr/godzilla_mangastyle_vegeta_and_a_preview_of_sorca/"><img src="publication/images/godzilla-dorsal-plates.jpg" width="320" alt="黒いゴジラの背中に並ぶ青い背びれの実物写真" /><br /><strong>ゴジラの背びれと漫画風ベジータ</strong></a><br />色で切り離した背びれを青系のFull Spectrumで配色。ベジータは光源を指定し、白から黒の4階調で印刷しました。</td>
+  </tr>
+</table>
+
+### 操作と実験の動画
+
+- [動画で見るModel Studio v1.2](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — U1用のモデルを読み込み、色を編集して部品を切り分ける流れ。
+- [色でカットするベジータと中空の卵](https://www.reddit.com/r/snapmaker/comments/1xmuf2g/sorca_cm_v11_is_out_colorbased_cutting_and_a/) — 動画はフラットカラーでの切断と透明外皮の卵を紹介。投稿本文では切断位置をFull Spectrumに引き継ぐ方法にも触れています。
+- [ベジータを一から塗り分ける](https://www.reddit.com/r/snapmaker/comments/1xgvi0u/sorca_cm_v11_preview_painting_tool_improvements/) — 塗りつぶし、曲線で囲む操作、ブラシでの仕上げ。
+- [v1.0の機能紹介](https://www.reddit.com/r/snapmaker/comments/1xe84lt/sorca_cm_v10_a_feature_overview_and_user_manual/)
+
+<details>
+<summary>以前の作例と操作動画を見る</summary>
 
 <table>
   <tr>
@@ -72,7 +93,9 @@ ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処�
   </tr>
 </table>
 
-各作例はそれぞれの開発時点に撮影したものです。[公式サイトの作例一覧](https://chromamatter.app/#demos)。
+</details>
+
+[Redditの新着投稿](https://www.reddit.com/user/Significant_Town_819/submitted/?sort=new) · [公式サイトの作例一覧](https://chromamatter.app/#demos)
 
 ## 画像付きマニュアル — 日本語・英語
 
