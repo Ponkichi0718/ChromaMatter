@@ -85,6 +85,10 @@ publication/images/*
 !publication/images/painting-cutting-demo.png
 !publication/images/cmy-core-shell-demo.png
 !publication/images/clear-shell-demo.png
+!publication/images/rybw-cmyk-comparison.png
+!publication/images/rybw-abs-skin-tone.jpg
+!publication/images/clear-abs-shell.png
+!publication/images/godzilla-dorsal-plates.jpg
 
 # Historical local probes and recovery utilities stay in the private workspace.
 tooling/*

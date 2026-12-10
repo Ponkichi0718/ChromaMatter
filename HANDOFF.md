@@ -1,5 +1,19 @@
 # ChromaMatter cross-PC handoff
 
+## Reddit print gallery — 2026-12-10
+
+The English and Japanese README galleries now link eight public project posts
+published since the Zinogre example. Four print examples have local video
+stills under `publication/images/`. The earlier examples are in a collapsible
+section. The author feed below the gallery links to subsequent posts.
+
+For the next gallery update, check the author feed for original posts and
+skip crossposts. Update the default README and its four language/publication
+copies together. Check their link targets, image files and language parity.
+Only the named public stills are allowlisted in `.gitignore`.
+Both language versions were rendered with GitHub Markdown. Each contains
+four featured photos, eight newer post links and six earlier gallery images.
+
 ## Snorca CM v1.2 application downloads — 2026-12-02
 
 The owner requested the renamed Windows x64, Apple Silicon macOS and Linux
