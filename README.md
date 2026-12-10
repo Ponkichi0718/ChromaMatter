@@ -8,6 +8,10 @@
 
 **Sorca CM v1.2 is now Snorca CM v1.2.** Only the name has changed. The features and file formats are the same. Existing 3MF projects, material libraries and recipes still work.
 
+<a href="https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/"><img src="publication/images/snorca-cm-v12-introduction.png" width="320" alt="Model Studio at the start of the v1.2 introduction" /><br /><strong>Watch the Snorca CM v1.2 introduction on Reddit ↗</strong></a>
+
+See how to import an external 3MF for the U1, edit colours in Model Studio and split a model by colour or with cutting planes.
+
 ChromaMatter is the project name; Snorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Snorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
 
 <a id="download-sorca-cm-v12"></a>
@@ -67,7 +71,7 @@ Select a photo to watch the print comparison and see the settings on Reddit.
 
 ### Workflow videos
 
-- [Inside Model Studio v1.2](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — See how to import, recolour and cut a U1 project.
+- [Snorca CM v1.2 introduction](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — See how to import, recolour and cut a U1 project.
 - [Colour-based cuts and a hollow egg](https://www.reddit.com/r/snapmaker/comments/1xmuf2g/sorca_cm_v11_is_out_colorbased_cutting_and_a/) — See the Flat Color cut and the clear-shell egg. The post explains how to reuse the cut positions for Full Spectrum.
 - [Painting Vegeta from scratch](https://www.reddit.com/r/snapmaker/comments/1xgvi0u/sorca_cm_v11_preview_painting_tool_improvements/) — Fill, curved boundaries and brush touch-ups.
 - [v1.0 feature tour](https://www.reddit.com/r/snapmaker/comments/1xe84lt/sorca_cm_v10_a_feature_overview_and_user_manual/)
