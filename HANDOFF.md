@@ -1,5 +1,12 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.2 introduction video — 2026-12-10
+
+The five root README files feature the original v1.2 announcement above the
+download section and link to the same post from the workflow gallery. The
+thumbnail is the public Reddit video poster. Its opening frame uses the name
+Sorca CM, which was in use when the introduction was published.
+
 ## Reddit print gallery — 2026-12-10
 
 The English and Japanese README galleries now link eight public project posts

@@ -89,6 +89,7 @@ publication/images/*
 !publication/images/rybw-abs-skin-tone.jpg
 !publication/images/clear-abs-shell.png
 !publication/images/godzilla-dorsal-plates.jpg
+!publication/images/snorca-cm-v12-introduction.png
 
 # Historical local probes and recovery utilities stay in the private workspace.
 tooling/*

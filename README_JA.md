@@ -8,6 +8,10 @@
 
 **Sorca CM v1.2 は Snorca CM v1.2 に改名しました。** 今回の変更は名称のみです。機能とファイル形式は同じで、これまでの3MFプロジェクト・材料ライブラリ・配合レシピを引き続き使えます。
 
+<a href="https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/"><img src="publication/images/snorca-cm-v12-introduction.png" width="320" alt="紹介動画の冒頭に映るModel Studioの画面" /><br /><strong>Snorca CM v1.2の紹介動画をRedditで見る ↗</strong></a>
+
+外部3MFのU1向け読み込み、Model Studioでの色編集、色や平面を使ったパーツ分割を紹介します。
+
 ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処理の単体アプリとして始まったChromaMatterの機能をSnapmaker Orcaへ統合し、Orca with CMを経て、現在はSnorca CMとして開発しています。Snapmaker Orca 2.4.0を基にした非公式の開発版です。
 
 <a id="sorca-cm-v12をダウンロード"></a>
@@ -67,7 +71,7 @@ ChromaMatterはプロジェクト名、Snorca CMはアプリ名です。色処�
 
 ### 操作と実験の動画
 
-- [動画で見るModel Studio v1.2](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — U1用のモデルを読み込み、色を編集して部品を切り分ける流れ。
+- [Snorca CM v1.2の紹介動画](https://www.reddit.com/r/snapmaker/comments/1ya3i7e/sorca_cm_v12_is_out_colour_editing_cutting_and/) — U1用のモデルを読み込み、色を編集して部品を切り分ける流れ。
 - [色でカットするベジータと中空の卵](https://www.reddit.com/r/snapmaker/comments/1xmuf2g/sorca_cm_v11_is_out_colorbased_cutting_and_a/) — 動画はフラットカラーでの切断と透明外皮の卵を紹介。投稿本文では切断位置をFull Spectrumに引き継ぐ方法にも触れています。
 - [ベジータを一から塗り分ける](https://www.reddit.com/r/snapmaker/comments/1xgvi0u/sorca_cm_v11_preview_painting_tool_improvements/) — 塗りつぶし、曲線で囲む操作、ブラシでの仕上げ。
 - [v1.0の機能紹介](https://www.reddit.com/r/snapmaker/comments/1xe84lt/sorca_cm_v10_a_feature_overview_and_user_manual/)
