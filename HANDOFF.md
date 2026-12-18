@@ -15,6 +15,16 @@ Check the run result, compile provenance, bundle, and checksum before
 using a build. Developer ID signing, Apple notarization, printer
 communication, physical printing and fit tests remain separate tasks.
 
+The first verified ZIP passed five 3MF round trips and 138 sublayer checks.
+The initial GUI test specified a temporary profile outside the GUI's own
+permitted directory. The 260 × 248 window does not demonstrate editor startup.
+The updated `ci/snorca13/observe_window.py` rechecks the unpacked signature
+and starts the app in a new default profile on the disposable hosted Mac.
+Check `MAC_WINDOW.json` for the startup milestones and three consecutive
+observations of an editor-sized window. Titles may be hidden. No screen
+permissions are requested. A launch check cannot certify manual interaction.
+Keep raw diagnostics off the repository and preserve the data-directory guard.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the
