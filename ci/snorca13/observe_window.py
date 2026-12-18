@@ -27,7 +27,7 @@ def startup(log, data):
               "Failed to parse configuration file", "Switching language failed") if s in text]
     if "PresetBundle::load_presets" in text:
         steps += [s for s in ("load_system_presets_from_json", "load_user_presets",
-                              "load_selections", "update_compatible")
+                              "post_load_selection")
                   if "PresetBundle::load_presets step=" + s + " " in text]
     return {"steps": steps, "errors": errors}
 
@@ -77,7 +77,30 @@ def crash_frames(pid, exe):
 def debug_retry(args, env, work):
     # One normal debugger launch on this build after a crash. Do not attach
     # to any running service. Filter the debugger log before reporting it.
-    cmd = ["xcrun", "lldb", "--no-lldbinit", "--batch", "-o", "run",
+    # Record exceptions raised while constructing the frame, before wxWidgets
+    # destroys partially initialised children. Reproduce only on the test app.
+    module = work / "window_events.py"
+    module.write_text('''import json
+from pathlib import Path
+
+def event(frame, location, data):
+    stack = [f.GetFunctionName() or "" for f in list(frame.GetThread())[:23]]
+    with Path(__file__).with_suffix(".jsonl").open("a") as out:
+        out.write(json.dumps(stack)+"\\n")
+    return False
+
+def __lldb_init_module(debugger, data):
+    target = debugger.GetSelectedTarget()
+    for fn in ("__cxa_throw", "objc_exception_throw"):
+        stop = target.BreakpointCreateByName(fn)
+        stop.SetScriptCallbackFunction("window_events.event")
+''')
+    trace = module.with_suffix(".jsonl")
+    trace.write_bytes(b"")
+    cmd = ["xcrun", "lldb", "--no-lldbinit", "--batch",
+           "-o", "breakpoint set -n _ZN6Slic3r3GUI9MainFrame13init_tabpanelEv",
+           "-o", "run", "-o", "breakpoint delete --force 1",
+           "-o", "command script import " + str(module), "-o", "continue",
            "-k", "thread backtrace -c 26", "-k", "quit", "--", *args]
     stream = work / "retry.log"
     try:
@@ -90,7 +113,12 @@ def debug_retry(args, env, work):
                 sub.wait(timeout=6)
         text = stream.read_text(errors="replace")
         names = [safe_frame(s) for s in re.findall(r"frame #\d+:\s*(.+)", text)]
-        return {"frames": names[:26], "exit": sub.returncode}
+        events = [[safe_frame(fn) for fn in json.loads(line)] for line in trace.read_text().splitlines() if line]
+        observed = [row[:14] for row in events if any("MainFrame" in fn for fn in row)]
+        notes = [s for s in ("no locations", "error:", "SyntaxError", "ModuleNotFoundError", "AttributeError",
+                              "TypeError", "NameError", "Traceback", "1 location", "stop reason = breakpoint") if s in text]
+        return {"frames": names[:14], "exit": sub.returncode, "observations": notes,
+                "throws": len(events), "recent": (observed or events)[-5:]}
     except (OSError, subprocess.SubprocessError):
         return {}
 
@@ -189,7 +217,7 @@ def trial(args, output, data, work, probe, mode):
                     app.wait(timeout=5)
     if report.get("exit_code", 0) < 0:
         report["crash"] = crash_frames(app.pid, Path(args[0]))
-        if mode == "project" or not report["crash"].get("frames"):
+        if mode == "project":
             report["replay"] = debug_retry(args, env, work)
     return report
 

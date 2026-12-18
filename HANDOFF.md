@@ -30,7 +30,10 @@ during startup with a test profile. Withhold those builds. The GUI gate now
 requires two successful launches from the extracted ZIP, once on a clean
 profile without arguments and once using the CMYK fixture. Only filtered
 symbols from the tested process may appear in the build log. Keep the raw
-reports on the disposable runner. Investigate a failing stack before retesting.
+reports on the disposable runner. Both launches in run 4 reached the main
+frame constructor and failed inside wxAUI while tearing down the plate.
+The next hosted test records the originating exception stack before the
+teardown so that fixing the cleanup alone cannot conceal the cause.
 
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
