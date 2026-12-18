@@ -148,7 +148,14 @@ def observe(bundle, output, work):
     query = work / "windows.swift"
     query.write_text('''import CoreGraphics
 import Foundation
+import AppKit
 let pid = Int(CommandLine.arguments[1])!
+if CommandLine.arguments.count == 3 && CommandLine.arguments[2] == "--request-quit" {
+    let app = NSRunningApplication(processIdentifier: pid_t(pid))
+    let target = app?.executableURL?.lastPathComponent == "Snapmaker_Orca"
+    print(target && app?.terminate() == true ? "requested" : "unavailable")
+    exit(0)
+}
 let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String:Any]] ?? []
 let windows = all.filter { $0[kCGWindowOwnerPID as String] as? Int == pid && $0[kCGWindowLayer as String] as? Int == 0 }
 let rows: [[String:Any]] = windows.map { w in
@@ -207,6 +214,17 @@ def trial(args, output, data, work, probe, mode):
                         report["capture"] = capture.name
                     break
             report["startup"] = startup(logfile, data)
+            if report["mainWindowObserved"]:
+                # Ask just this test process to close normally. A modal first-use
+                # prompt may defer the request. An actual crash is always fatal.
+                report["quit"] = subprocess.check_output(
+                    [str(probe), str(app.pid), "--request-quit"], timeout=8, text=True).strip()
+                try:
+                    report["exit_code"] = app.wait(timeout=10)
+                    if app.returncode:
+                        report["mainWindowObserved"] = False
+                except subprocess.TimeoutExpired:
+                    report["quit"] = "deferred"
         finally:
             if app.poll() is None:
                 app.terminate()

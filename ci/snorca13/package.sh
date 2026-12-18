@@ -18,6 +18,8 @@ if [[ -L "$res" ]]; then unlink "$res"; fi
 ditto "$native/resources" "$res"
 test -d "$extras/resources/printers"
 ditto "$extras/resources/printers" "$res/printers"
+test -d "$extras/resources/images"
+ditto "$extras/resources/images" "$res/images"
 for name in Docs Guide; do
   test -d "$extras/$name"
   ditto "$extras/$name" "$res/$name"

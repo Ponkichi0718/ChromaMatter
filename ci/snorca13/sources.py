@@ -156,7 +156,7 @@ def restore(job, cache):
     require(len(table) == spec['count'] and sha(manifest) == spec['sourceManifest'], 'Source identity')
     (job/'SOURCE_FILES.json').write_bytes(manifest)
 
-    print('Restoring documentation, notices and two verified printer templates from the prior public Mac ZIP', flush=True)
+    print('Restoring documentation, notices, printer templates and UI assets from the prior public Mac ZIP', flush=True)
     with zipfile.ZipFile(download(cache, docs, BASE+docs, release[docs])) as z:
         # Printer templates ship with the binaries and are outside the compiler inputs.
         # These two pinned files are identical in all three platform packages.
@@ -168,6 +168,29 @@ def restore(job, cache):
             raw = z.read('Snorca CM.app/Contents/Resources/printers/' + name)
             require(sha(raw) == pin, name)
             p = safe(job, 'extras/resources/printers/' + name)
+            p.parent.mkdir(exist_ok=True, parents=True)
+            p.write_bytes(raw)
+        # These runtime images are omitted from the source archive. A missing
+        # calibration result bitmap can abort construction of the main window.
+        images = {
+            'images/fd_calibration_manual_result.png': '37aa3d8a642eeb613fb33fec8ab4c65deb9e7d68b0b88d3e93a0c4da12b4061e',
+            'images/fd_calibration_manual_result_CN.png': 'e7048c309c872c5b7a3fb8e7daf68f33991cf578ad760757c476b3284ea255d2',
+            'images/fd_pattern_manual_result.png': '1b0985953ed8493dba9b94d4aa3833ba94f3f969d21d766f4be63013efff6ccc',
+            'images/fd_pattern_manual_result_CN.png': 'cdc765a1f247f0f9c8e77616f66ffb6f277208960c68380706cc0b21823a6b4b',
+            'images/flow_rate_calibration_coarse_result.png': 'ac92c078f5fb122779e26e9e4d61c741f174b0eddf9d85e4dd158635b3b5514a',
+            'images/flow_rate_calibration_coarse_result_CN.png': 'c6de233199262908be1925ba4dff84e20b0e1788099242c6734699a8fd9f5aa8',
+            'images/flow_rate_calibration_fine_result.png': '24dc624d43f1638eef9380b3162d5a25b72327aa5b3e63334be1961e81f71cae',
+            'images/flow_rate_calibration_fine_result_CN.png': '8d76d5c4f92807592a0b826a0fabe063ca07ae1f2dd64946d1fccfe85ee7cdbb',
+            'images/monitor_status_empty.svg': '363ca4ecdea28ed45233c7a1db0ab206bcc2c3b006b95c482741c83b7578267d',
+            'images/printer_status_busy.svg': 'ac18ee2c4450a8b7e38470e5ab7d369ad566e4885cb0150dcc33121f70d8f778',
+            'images/printer_status_idle.svg': '5441558805a0db55236871db41606d27b97a67d7b0ce092466540a1c46a5890b',
+            'images/printer_status_lock.svg': '0e954d18b3399cfe84c3e5c8bbb10e4e9acfe744345499dc5cd6fd0c295b4575',
+            'images/printer_status_offline.svg': '6cdb2f97a93faf2e5efc3a9ab76f3bc599523f49c3f51f3075d571e753a1cb1a',
+        }
+        for name, pin in images.items():
+            raw = z.read('Snorca CM.app/Contents/Resources/' + name)
+            require(sha(raw) == pin, name)
+            p = safe(job, 'extras/resources/' + name)
             p.parent.mkdir(exist_ok=True, parents=True)
             p.write_bytes(raw)
         for k, row in spec['extras'].items():

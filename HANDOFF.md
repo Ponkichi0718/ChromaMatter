@@ -35,6 +35,13 @@ frame constructor and failed inside wxAUI while tearing down the plate.
 The next hosted test records the originating exception stack before the
 teardown so that fixing the cleanup alone cannot conceal the cause.
 
+Run 5 traced the first C++ exception to the pressure calibration result
+bitmap. Eight calibration PNGs and five status icons were missing. The
+packager now restores these from the checksum-pinned public v1.2 Mac ZIP
+and checks all 2,611 UI images against the Windows and Linux inventory.
+The hosted launch checks also request normal shutdown from each tested
+process. A deferred request can indicate an open prompt, not a clean exit.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the
