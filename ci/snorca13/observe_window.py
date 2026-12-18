@@ -181,7 +181,17 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
     (data / "ChromaMatter_Orca_Dev.conf").write_text(json.dumps(config, indent=4))
     report = trial([str(exe), "--no-single-instance", str(sample)], output, data, work, probe, "project")
     report["freshProfile"] = fresh
+    print("Project launch", json.dumps(report, sort_keys=True), flush=True)
+    if clean(fresh) and clean(report):
+        # Reopen the same on-disk profile and saved layout with no file argument.
+        report["reopened"] = trial([str(exe)], output, data, work, probe, "reopened")
     return report
+
+
+def clean(result):
+    return (result.get("mainWindowObserved") and result.get("quit") == "requested"
+            and result.get("exit_code") == 0 and not result.get("startup", {}).get("errors")
+            and result.get("consecutiveSamples", 0) >= 3 and result.get("extractedSignatureVerified"))
 
 
 def trial(args, output, data, work, probe, mode):
@@ -206,7 +216,7 @@ def trial(args, output, data, work, probe, mode):
                 if seen >= 3 and app.poll() is None:
                     report["mainWindowObserved"] = True
                     report["consecutiveSamples"] = seen
-                    if mode == "fresh" or not info["canCapture"]:
+                    if mode != "project" or not info["canCapture"]:
                         break
                     capture = output / "MAC_WINDOW.png"
                     result = subprocess.run(["screencapture", "-x", "-o", "-l", str(win["id"]), str(capture)], timeout=12)
@@ -220,7 +230,7 @@ def trial(args, output, data, work, probe, mode):
                 report["quit"] = subprocess.check_output(
                     [str(probe), str(app.pid), "--request-quit"], timeout=8, text=True).strip()
                 try:
-                    report["exit_code"] = app.wait(timeout=10)
+                    report["exit_code"] = app.wait(timeout=22)
                     if app.returncode:
                         report["mainWindowObserved"] = False
                 except subprocess.TimeoutExpired:
@@ -251,5 +261,5 @@ if __name__ == "__main__":
             result = {"capture": None, "mainWindowObserved": False, "observation_error": type(error).__name__}
     print("ZIP launch observation", json.dumps(result, sort_keys=True))
     (output / "MAC_WINDOW.json").write_text(json.dumps(result, indent=2) + "\n")
-    if not result["mainWindowObserved"] or not result.get("freshProfile", {}).get("mainWindowObserved"):
-        raise SystemExit("Both ZIP launch checks must pass before uploading an app")
+    if not all(clean(row) for row in (result, result.get("freshProfile", {}), result.get("reopened", {}))):
+        raise SystemExit("The fresh launch, project launch and reopen must each show the editor and exit normally")

@@ -81111,6 +81111,20 @@
   "    void slice_for_mixlab();\n",
   [
    11386,
+   11442
+  ],
+  "#ifdef __APPLE__\n",
+  "    // Cocoa can tear down sibling windows before this panel on exit or failed startup.\n",
+  "    wxWeakRef<ChromaMatterWorkspace> cm_workspace;\n",
+  "    wxWeakRef<wxWindow> cm_bound_tabpanel;\n",
+  "#else\n",
+  [
+   11442,
+   11443
+  ],
+  "#endif\n",
+  [
+   11443,
    11511
   ],
   "    bool studio_output_idle();\n",
@@ -81148,6 +81162,13 @@
   "        \"wipe_tower_filament\", \"wipe_tower_wall_gap\", \"prime_tower_enable_framework\",\n",
   [
    12159,
+   12227
+  ],
+  "#ifdef __APPLE__\n",
+  "    cm_bound_tabpanel = main_frame->m_tabpanel;\n",
+  "#endif\n",
+  [
+   12227,
    12234
   ],
   "    cm_studio->set_cut_target_dispatch([this](ChromaMatterStudio::Target target) {\n",
@@ -81185,6 +81206,35 @@
   "    mixlab.reset();\n",
   [
    12788,
+   12800
+  ],
+  "#ifdef __APPLE__\n",
+  "        // OnDestroy may already have cleared the manager's host. Detaching a\n",
+  "        // floating pane then asks Cocoa to embed the window in a null parent.\n",
+  "        if (m_aui_mgr.GetManagedWindow() == q && !q->IsBeingDeleted())\n",
+  "            m_aui_mgr.DetachPane(cm_workspace.get());\n",
+  "        delete cm_workspace.get();\n",
+  "#else\n",
+  [
+   12800,
+   12802
+  ],
+  "#endif\n",
+  [
+   12802,
+   12808
+  ],
+  "#ifdef __APPLE__\n",
+  "    if (cm_bound_tabpanel)\n",
+  "        cm_bound_tabpanel->Unbind(wxEVT_NOTEBOOK_PAGE_CHANGING, &priv::on_tab_selection_changing, this);\n",
+  "#else\n",
+  [
+   12808,
+   12809
+  ],
+  "#endif\n",
+  [
+   12809,
    12900
   ],
   "        return _L(\"The filament is too hard for the current nozzle. Please use a harder nozzle or a softer filament to avoid nozzle wear.\");\n",

@@ -16,6 +16,8 @@ before the build and does not install the application.
 * The base consists of the three code directories in the public Snorca CM
   v1.2 source. The older Mac ZIP supplies notices, documentation and
   two pinned AMS templates matching the Windows and Linux packages.
+  It also supplies 13 pinned calibration and status images. Packaging
+  verifies the names and SHA-256 hashes of all 2,611 UI images.
   The templates are static resources. The build does not send them to a printer.
 * The selected upstream files come from the pinned Snapmaker Orca commit.
   The Connect distribution comes from the version and SHA-256 pins in
@@ -37,6 +39,9 @@ before the build and does not install the application.
   checks recipe, tool, ratio, height and multiplicity in the G-code.
   The window probe uses a synthetic cube created during the importer test.
   Inspect the recorded window result separately from the CLI assertions.
+  An extracted ZIP must show the editor on a clean launch, with the cube,
+  and when reopening the saved profile. Each process must exit normally
+  when asked to quit. A window size alone is insufficient.
 
 Use the application only after checking the printer, material assignments
 and slicing settings. Printer communication and physical output are outside

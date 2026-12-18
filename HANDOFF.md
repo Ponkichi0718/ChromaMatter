@@ -42,6 +42,13 @@ and checks all 2,611 UI images against the Windows and Linux inventory.
 The hosted launch checks also request normal shutdown from each tested
 process. A deferred request can indicate an open prompt, not a clean exit.
 
+Run 6 reached a 1200 × 800 editor in both cases. Normal shutdown triggered
+the same wxAUI crash previously seen during error recovery. The Apple-only
+Plater change weakly tracks the workspace and the exact notebook it bound.
+It skips native reparenting after teardown of the pane host. The ZIP gate
+now requires clean termination on both launches and on a third launch that
+reuses the saved profile. Consult MAC_WINDOW.json for the three results.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the

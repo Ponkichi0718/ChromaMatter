@@ -7373,9 +7373,9 @@
    "sha256": "5574780ce3afcf52912a8c807f82ba2716527e84df41240763d5160c430470f9"
   },
   "native/src/slic3r/GUI/Plater.cpp": {
-   "bytes": 2026423,
+   "bytes": 2027216,
    "origin": "text",
-   "sha256": "017c7b6003d2d091a6e057466d2a0822974ba15296940641af486724183b3ecb"
+   "sha256": "778a547b646872b8184450088e7eb6150e57bfd024d25d60bd91279440ac4b68"
   },
   "native/src/slic3r/GUI/Plater.hpp": {
    "bytes": 54424,
@@ -8225,5 +8225,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0-beta",
- "sourceManifest": "be32f71890a7478fe342cd4650baf1e7d4a9441101f8c9c196620cc95cabb2b3"
+ "sourceManifest": "977d69012c684a5fe483a4224922796907eb0e621bbb69e02ae1bbb5599623e5"
 }
