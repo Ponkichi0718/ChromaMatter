@@ -1,10 +1,30 @@
+<a id="snorca-cm-v13-beta"></a>
+
+# Snorca CM v1.3β + Mix Lab 1.10.1
+
+[日本語](README_JA.md) · **[Download the beta](https://chromamatter.app/download#beta)** · [GitHub release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/snorca-cm-v1.3-beta) · [Video guides](https://chromamatter.app/manual#guides) · [Stable v1.2](#download-sorca-cm-v12)
+
+**Paint just the scarf, split a part along its colour boundary and check the fit.** Start with the [four-colour practice model](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Pico-Practice.zip) and [watch the controls in action](https://chromamatter.app/v13/cm/en/index.html#mode=0&t=0).
+
+**Carry a colour from one print to the next.** Open a 3MF and its matching G-code in [Mix Lab](https://chromamatter.app/v13/mix/en/index.html#mode=0&t=0). Adjust the blend and wall outset, check predicted colours against the toolpaths, then save a fixed-cycle blend as a `.mix-recipe.json` file. [Compare six prints made with one recipe](https://chromamatter.app/v13/outset/index.html#en).
+
+| Windows x64 | macOS 15+ · Apple Silicon | Linux x86_64 | Browser only |
+| --- | --- | --- | --- |
+| [Windows ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-Windows-x64.zip) | [Mac app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-macos-arm64-app.zip) | [Linux tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-Linux-x86_64.tar.gz) | [Mix Lab ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Mix-Lab-1.10.1-20261218.zip) |
+
+Snorca CM v1.3β is based on Snapmaker Orca 2.4.2. All three desktop builds include Mix Lab. Keep v1.2 separate and try the beta with copies of your projects. The Mac build is ad hoc signed and has no Apple notarization. Testing of these packages covered re-slicing on all three systems, with macOS checked in CI. Live printer operation remains unverified.
+
+[Complete v1.3β source and build instructions](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-source.zip) · [SHA-256](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/SHA256SUMS.txt) · [Prints and demos](#prints--demos)
+
+---
+
 <a id="sorca-cm-v12"></a>
 
-# Snorca CM v1.2
+## Snorca CM v1.2 · Stable
 
 **Colour editing, mixing and slicing inside Snapmaker Orca.**
 
-[日本語](README_JA.md) · **[Download](https://chromamatter.app/download)** · **[Manual](docs/sonca-cm/README.md)** · [Website](https://chromamatter.app/) · [Prints & demos](#prints--demos)
+[日本語](README_JA.md) · **[Download](https://chromamatter.app/download#orca-trial)** · **[Manual](docs/sonca-cm/README.md)** · [Website](https://chromamatter.app/) · [Prints & demos](#prints--demos)
 
 **Sorca CM v1.2 is now Snorca CM v1.2.** Only the name has changed. The features and file formats are the same. Existing 3MF projects, material libraries and recipes still work.
 
@@ -12,7 +32,7 @@
 
 See how to import an external 3MF for the U1, edit colours in Model Studio and split a model by colour or with cutting planes.
 
-ChromaMatter is the project name; Snorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Snorca CM. This is an unofficial development edition based on Snapmaker Orca 2.4.0.
+ChromaMatter is the project name; Snorca CM is the application. ChromaMatter began as a standalone colour-processing app. Its workflows were integrated into Snapmaker Orca as Orca with CM, and development now continues as Snorca CM. Snorca CM v1.2 is an independent build based on Snapmaker Orca 2.4.0.
 
 <a id="download-sorca-cm-v12"></a>
 

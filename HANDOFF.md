@@ -1,5 +1,25 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 beta and Mix Lab 1.10.1 publication — 2026-12-19
+
+Publish the three-platform beta and its bilingual guides on GitHub and
+chromamatter.app. The new pre-release is tagged snorca-cm-v1.3-beta at
+a3acf0d9dc341bc1c2db3e9bf7704c2458cca450, the Apple Silicon build commit.
+Use the attached Snorca-CM-v1.3-beta-source.zip for the corresponding
+source, resources and platform build instructions. The Windows packaging
+step normalizes the OpenCV build path in a diagnostic string. Its executable
+sections and the toolpath commands for all 29 replayed projects matched
+the previous package from the same build. All ten uploaded asset digests
+matched. Stable v1.2 remains Latest. The older standalone app is unchanged.
+
+This documentation change updates README.md, README_EN.md, README_JA.md,
+README_PUBLIC_EN.md, README_PUBLIC_JA.md and this handoff. Check language
+parity, public downloads, guide links, git diff and the working tree. The
+next verification is hands-on use of the Mac app and testing on a printer.
+Keep private projects, raw recordings, local verification logs, personal
+settings and credentials off the branch. Do not replace the stable assets
+or infer connector fit or printed colour accuracy from slicing checks.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the
