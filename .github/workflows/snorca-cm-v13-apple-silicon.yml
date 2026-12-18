@@ -1,0 +1,151 @@
+name: Snorca CM v1.3 beta · Apple Silicon
+on:
+  push:
+    branches: [build/snorca-cm-v1.3-beta-macos-arm64]
+    paths: ['.github/workflows/snorca-cm-v13-apple-silicon.yml', 'ci/snorca13/**']
+permissions:
+  contents: read
+concurrency:
+  group: snorca-cm-v13-apple-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'Ponkichi0718/ChromaMatter' && github.ref == 'refs/heads/build/snorca-cm-v1.3-beta-macos-arm64'
+    runs-on: macos-15
+    timeout-minutes: 345
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.2.app/Contents/Developer
+      MACOSX_DEPLOYMENT_TARGET: '12.0'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      BUILD_APP: 'true'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13.14'
+          architecture: arm64
+      - name: Reconstruct and verify public source files
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test -d "$DEVELOPER_DIR"
+          python ci/snorca13/sources.py "$RUNNER_TEMP/snorca13"
+          python ci/snorca13/source_keys.py
+      - name: Install build tools
+        run: |
+          python -m pip install cmake==3.31.10 ninja==1.11.1.4
+          brew install automake texinfo libtool gettext ccache
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix texinfo)/bin" >> "$GITHUB_PATH"
+          if brew list zstd >/dev/null 2>&1; then brew unlink zstd; fi
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: helpers
+        with:
+          path: ${{ runner.temp }}/snorca13/helper-build/dist
+          key: snorca13-arm64-python31314-helpers-${{ env.HELPERS_KEY }}-${{ hashFiles('ci/snorca13/helpers.spec', 'ci/snorca13/requirements.txt') }}
+      - name: Freeze importer, editor and root fit
+        if: steps.helpers.outputs.cache-hit != 'true'
+        run: bash ci/snorca13/helpers.sh
+      - name: Test all three frozen workers
+        run: bash ci/snorca13/build.sh preflight
+      - name: Preserve verified helper bundles
+        if: steps.helpers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/snorca13/helper-build/dist
+          key: ${{ steps.helpers.outputs.cache-primary-key }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: deps
+        with:
+          path: |
+            ${{ runner.temp }}/snorca13/cm-build/deps-install
+            ${{ runner.temp }}/snorca13/cm-build/deps-notices
+          key: snorca13-xcode162-arm64-deps-${{ env.DEPS_KEY }}-${{ hashFiles('ci/snorca13/deps.sh', 'ci/snorca13/collect_notices.py') }}
+      - name: Compile native dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: bash ci/snorca13/build.sh deps
+      - name: Preserve verified dependency installation
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ runner.temp }}/snorca13/cm-build/deps-install
+            ${{ runner.temp }}/snorca13/cm-build/deps-notices
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+      - name: Restore compiled native application
+        if: env.BUILD_APP == 'true'
+        id: native
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ runner.temp }}/snorca13/cm-build/app/src/Snapmaker_Orca.app
+            ${{ runner.temp }}/snorca13/cm-build/NATIVE_BUILD.json
+          key: snorca13-xcode162-arm64-native-${{ env.DEPS_KEY }}-${{ hashFiles('ci/snorca13/inputs.json','ci/snorca13/build.sh','ci/snorca13/compat.cmake','ci/snorca13/deps.sh','ci/snorca13/collect_notices.py','ci/snorca13/native_cache.py') }}
+      - name: Restore bounded compiler cache
+        if: env.BUILD_APP == 'true' && steps.native.outputs.cache-hit != 'true'
+        id: objects
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/snorca13/compiler-cache
+          key: snorca13-xcode162-arm64-objects-${{ env.DEPS_KEY }}-${{ github.sha }}
+          restore-keys: snorca13-xcode162-arm64-objects-${{ env.DEPS_KEY }}-
+      - name: Compile native application
+        id: compile
+        if: env.BUILD_APP == 'true' && steps.native.outputs.cache-hit != 'true'
+        env:
+          NATIVE_CACHE_KEY: ${{ steps.native.outputs.cache-primary-key }}
+          CCACHE_DIR: ${{ runner.temp }}/snorca13/compiler-cache
+          CCACHE_MAXSIZE: 1536M
+          CCACHE_COMPILERCHECK: content
+        run: |
+          bash ci/snorca13/build.sh app
+          python ci/snorca13/native_cache.py record
+      - name: Preserve completed compilations
+        if: "!cancelled() && (steps.compile.outcome == 'success' || steps.compile.outcome == 'failure') && steps.objects.outputs.cache-hit != 'true'"
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/snorca13/compiler-cache
+          key: ${{ steps.objects.outputs.cache-primary-key }}
+      - name: Verify compiled native application
+        if: env.BUILD_APP == 'true'
+        env:
+          NATIVE_CACHE_KEY: ${{ steps.native.outputs.cache-primary-key }}
+        run: python ci/snorca13/native_cache.py verify
+      - name: Preserve compiled native application
+        if: env.BUILD_APP == 'true' && steps.native.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ runner.temp }}/snorca13/cm-build/app/src/Snapmaker_Orca.app
+            ${{ runner.temp }}/snorca13/cm-build/NATIVE_BUILD.json
+          key: ${{ steps.native.outputs.cache-primary-key }}
+      - name: Package, ad-hoc sign and open the generated CMYK model
+        if: env.BUILD_APP == 'true'
+        run: bash ci/snorca13/package.sh
+      - name: Verify signed bundle ZIP and runner evidence
+        run: |
+          cd "$RUNNER_TEMP/snorca13/artifacts"
+          shasum -a 256 -c SHA256SUMS
+          unzip -tq Snorca-CM-v1.3-beta-macos-arm64-app.zip
+          python - <<'PY'
+          from pathlib import Path
+          import json, os
+          r = json.loads(Path("BUILD_RECORD.json").read_bytes())
+          assert r["arch"] == "arm64" and r["commit"] == os.environ["GITHUB_SHA"]
+          tests = json.loads(Path("MAC_HEADLESS.json").read_bytes())
+          assert tests["status"] == "PASS" and tests["matched_sublayer_markers"] == 138
+          print("Apple Silicon · 5 project round trips · 138 sublayer markers")
+          PY
+      - name: Upload verified Apple Silicon app and test results
+        if: env.BUILD_APP == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Snorca-CM-v1.3-beta-macos-arm64
+          path: ${{ runner.temp }}/snorca13/artifacts/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
