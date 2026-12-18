@@ -25,6 +25,10 @@ def startup(log, data):
     errors = [s for s in ("cannot share --datadir", "requires its own absolute user data directory",
               "data directory resolves to another application", "OnInit Got Fatal error",
               "Failed to parse configuration file", "Switching language failed") if s in text]
+    if "PresetBundle::load_presets" in text:
+        steps += [s for s in ("load_system_presets_from_json", "load_user_presets",
+                              "load_selections", "update_compatible")
+                  if "PresetBundle::load_presets step=" + s + " " in text]
     return {"steps": steps, "errors": errors}
 
 
@@ -37,6 +41,58 @@ def main_window(windows, trace):
             win["branded"] or "mainframe->Show" in trace["steps"]):
             return win
     return None
+
+
+def safe_frame(symbol):
+    # Public source symbol names only, never argument values or file paths.
+    name = symbol.rsplit("\x60", 1)[-1].split(" + ")[0].split("(", 1)[0].split("<", 1)[0]
+    return name[:100] if re.fullmatch(r"[A-Za-z0-9_:.~ -]+", name) else "other"
+
+
+def crash_frames(pid, exe):
+    # Inspect only a fresh report with the exact PID of the tested application.
+    folder = Path.home() / "Library/Logs/DiagnosticReports"
+    for _ in range(8):
+        for path in folder.glob("*.ips"):
+            if not path.name.startswith(("Snapmaker_Orca", "Snorca CM")) or path.is_symlink():
+                continue
+            try:
+                data = json.loads(path.read_bytes().split(b"\n", 1)[1])
+                if data.get("pid") != pid or data.get("procName") != exe.name:
+                    continue
+                index = data["faultingThread"]
+                frames = data["threads"][index]["frames"][:26]
+                answer = []
+                for f in frames:
+                    img = data["usedImages"][f["imageIndex"]]
+                    answer.append([safe_frame(img.get("name", "")), safe_frame(f.get("symbol", "")), int(f["imageOffset"])])
+                if answer:
+                    return {"mainThread": index == 0, "frames": answer}
+            except (OSError, KeyError, IndexError, TypeError, ValueError):
+                continue
+        time.sleep(1)
+    return {}
+
+
+def debug_retry(args, env, work):
+    # One normal debugger launch on this build after a crash. Do not attach
+    # to any running service. Filter the debugger log before reporting it.
+    cmd = ["xcrun", "lldb", "--no-lldbinit", "--batch", "-o", "run",
+           "-k", "thread backtrace -c 26", "-k", "quit", "--", *args]
+    stream = work / "retry.log"
+    try:
+        with stream.open("wb") as fd:
+            sub = subprocess.Popen(cmd, env=env, stdout=fd, stderr=fd, start_new_session=True)
+            try:
+                sub.wait(timeout=50)
+            except subprocess.TimeoutExpired:
+                os.killpg(sub.pid, 9)
+                sub.wait(timeout=6)
+        text = stream.read_text(errors="replace")
+        names = [safe_frame(s) for s in re.findall(r"frame #\d+:\s*(.+)", text)]
+        return {"frames": names[:26], "exit": sub.returncode}
+    except (OSError, subprocess.SubprocessError):
+        return {}
 
 
 def observe(bundle, output, work):
@@ -61,7 +117,6 @@ def observe(bundle, output, work):
         "filaments": ["Generic ABS", "Generic PLA"],
         "presets": {"machine": "Snapmaker U1 (0.4 nozzle)", "filaments": ["Generic PLA @U1 0.4 nozzle"]},
     }
-    (data / "ChromaMatter_Orca_Dev.conf").write_text(json.dumps(config, indent=4))
     query = work / "windows.swift"
     query.write_text('''import CoreGraphics
 import Foundation
@@ -80,11 +135,27 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
     subprocess.run(["xcrun", "swiftc", str(query), "-o", str(probe)], check=True, timeout=70)
     sample = output.parent / "checks" / "importer" / "catalogue_cmyk.3mf"
     exe = bundle / "Contents/MacOS/Snapmaker_Orca"
+    fresh = trial([str(exe)], output, data, work, probe, "fresh")
+    print("Fresh launch", json.dumps(fresh, sort_keys=True), flush=True)
+    # This directory was created above, exclusively on the disposable runner.
+    saved = data.with_name(data.name + "-first-launch")
+    if data.is_symlink() or saved.exists() or saved.is_symlink():
+        raise ValueError("Unrecognised profile directory")
+    data.rename(saved)
+    data.mkdir()
+    (data / "ChromaMatter_Orca_Dev.conf").write_text(json.dumps(config, indent=4))
+    report = trial([str(exe), "--no-single-instance", str(sample)], output, data, work, probe, "project")
+    report["freshProfile"] = fresh
+    return report
+
+
+def trial(args, output, data, work, probe, mode):
     report = {"windows": [], "capture": None, "mainWindowObserved": False, "extractedSignatureVerified": True,
-              "scope": "Launch of the ZIP-extracted app with a generated CMYK model on hosted macOS"}
+              "scope": "Launch of the ZIP-extracted app on hosted macOS", "mode": mode}
     env = dict(os.environ, ORCA_STARTUP_PROFILE="1", LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
-    with (work / "gui.log").open("wb") as log:
-        app = subprocess.Popen([str(exe), str(sample)], env=env, stdout=log, stderr=log)
+    logfile = work / (mode + ".log")
+    with logfile.open("wb") as log:
+        app = subprocess.Popen(args, env=env, stdout=log, stderr=log)
         seen = 0
         try:
             for _ in range(15):
@@ -94,20 +165,20 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
                     break
                 info = json.loads(subprocess.check_output([str(probe), str(app.pid)], timeout=8))
                 report["windows"] = info["windows"]
-                report["startup"] = startup(work / "gui.log", data)
+                report["startup"] = startup(logfile, data)
                 win = main_window(info["windows"], report["startup"])
                 seen = seen + 1 if win else 0
                 if seen >= 3 and app.poll() is None:
                     report["mainWindowObserved"] = True
                     report["consecutiveSamples"] = seen
-                    if not info["canCapture"]:
+                    if mode == "fresh" or not info["canCapture"]:
                         break
                     capture = output / "MAC_WINDOW.png"
                     result = subprocess.run(["screencapture", "-x", "-o", "-l", str(win["id"]), str(capture)], timeout=12)
                     if result.returncode == 0 and capture.is_file():
                         report["capture"] = capture.name
                     break
-            report["startup"] = startup(work / "gui.log", data)
+            report["startup"] = startup(logfile, data)
         finally:
             if app.poll() is None:
                 app.terminate()
@@ -116,6 +187,10 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
                 except subprocess.TimeoutExpired:
                     app.kill()
                     app.wait(timeout=5)
+    if report.get("exit_code", 0) < 0:
+        report["crash"] = crash_frames(app.pid, Path(args[0]))
+        if mode == "project" or not report["crash"].get("frames"):
+            report["replay"] = debug_retry(args, env, work)
     return report
 
 
@@ -130,3 +205,5 @@ if __name__ == "__main__":
             result = {"capture": None, "mainWindowObserved": False, "observation_error": type(error).__name__}
     print("ZIP launch observation", json.dumps(result, sort_keys=True))
     (output / "MAC_WINDOW.json").write_text(json.dumps(result, indent=2) + "\n")
+    if not result["mainWindowObserved"] or not result.get("freshProfile", {}).get("mainWindowObserved"):
+        raise SystemExit("Both ZIP launch checks must pass before uploading an app")

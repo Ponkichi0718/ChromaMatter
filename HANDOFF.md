@@ -25,6 +25,13 @@ observations of an editor-sized window. Titles may be hidden. No screen
 permissions are requested. A launch check cannot certify manual interaction.
 Keep raw diagnostics off the repository and preserve the data-directory guard.
 
+Run 3 verified the extracted signature but the application exited with signal 11
+during startup with a test profile. Withhold those builds. The GUI gate now
+requires two successful launches from the extracted ZIP, once on a clean
+profile without arguments and once using the CMYK fixture. Only filtered
+symbols from the tested process may appear in the build log. Keep the raw
+reports on the disposable runner. Investigate a failing stack before retesting.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the
