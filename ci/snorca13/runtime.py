@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,sys,shutil,hashlib
+root,res=map(Path,sys.argv[1:])
+assert res==root/'package/Snorca CM.app/Contents/Resources'and res.resolve()==res
+old=res/'snapmaker_control_windows_x64.exe'
+assert old.is_file() and not old.is_symlink()
+old.unlink()
+cli='snapmaker_control_macos_arm64'
+shutil.copyfile(root/'connect'/cli,res/cli);(res/cli).chmod(0o755)
+files=json.loads((root/'SOURCE_FILES.json').read_bytes())
+ix={}
+for k,entry in files.items():
+ if k.startswith('native/resources/snorca-mixlab/'):
+  p=res/k.removeprefix('native/resources/')
+  ix[p.relative_to(res).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+  assert ix[p.relative_to(res).as_posix()]==entry['sha256']
+assert len(ix)==334 and not list(res.glob('snapmaker_control_windows*'))
+assert (res/'web/flutter_web/version.json').read_bytes()==(root/'connect/web/flutter_web/version.json').read_bytes()
+ix[cli]=hashlib.sha256((res/cli).read_bytes()).hexdigest()
+(root/'artifacts/FEATURES.json').write_text(json.dumps(ix,indent=2))

@@ -1,0 +1,3 @@
+Snorca CM v1.3β + Mix Lab  ·  macOS 15+  /  Apple Silicon
+使い方はアプリ内の Guide/index-ja.html を参照してください。
+For instructions, see Guide/index-en.html inside the application resources.

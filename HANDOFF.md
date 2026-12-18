@@ -1,5 +1,20 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 beta Apple Silicon build, 2026-12-18
+
+The owner requested an Apple Silicon build in this public repository.
+This branch adds a build-only workflow and the source changes under
+`ci/snorca13/`. It does not update the download page, default branch,
+latest release, or desktop configuration. There is no release job.
+
+The build reconstructs the application from the reviewed v1.2 source,
+upstream files and the current edits. It verifies every required file,
+builds the three helpers and the native app, signs the bundle locally and
+tests the packaged CLI. Keep any local inspection output out of Git.
+Check the run result, compile provenance, bundle, and checksum before
+using a build. Developer ID signing, Apple notarization, printer
+communication, physical printing and fit tests remain separate tasks.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the
