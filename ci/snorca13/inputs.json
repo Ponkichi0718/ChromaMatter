@@ -6582,6 +6582,11 @@
    "origin": "text",
    "sha256": "5086edcd5feb841e307296f3963fcc4a0665392ef535bf2b6ac22c6b0e1adbcf"
   },
+  "native/src/slic3r/GUI/AMSMaterialsSetting.cpp": {
+   "bytes": 71342,
+   "origin": "text",
+   "sha256": "f5187fae5bef21614bf8e2ea7c671d5b2ea84d3335396a9c284c3bccb3e43893"
+  },
   "native/src/slic3r/GUI/AboutDialog.cpp": {
    "bytes": 20354,
    "origin": "text",
@@ -6601,6 +6606,11 @@
    "bytes": 1740,
    "origin": "upstream",
    "sha256": "f4137913cf6b3793287ce5df8f73049afea9db392c39a57ad9b55586f918a489"
+  },
+  "native/src/slic3r/GUI/CalibrationWizardPresetPage.cpp": {
+   "bytes": 70861,
+   "origin": "text",
+   "sha256": "6c11daf7032a2c3d4bccbbdb3246b72d322bfdcd93752b375f42c421c33a51e0"
   },
   "native/src/slic3r/GUI/ChromaMatterAssignmentMergePanel.hpp": {
    "bytes": 20826,
@@ -6873,14 +6883,14 @@
    "sha256": "091a7e83548734a5d4bcace6b37817c56f5167b88a9f502e271b4c921073b2c6"
   },
   "native/src/slic3r/GUI/GLCanvas3D.cpp": {
-   "bytes": 617457,
+   "bytes": 618253,
    "origin": "text",
-   "sha256": "1f677877ee41fa714e464a8a2e84164cff51c93044202e1bc01a2452e2ceeb02"
+   "sha256": "ff1f0a4ac2becda9fe86bd8d517e852ad124efd4bef72292e76d63a52cd00893"
   },
   "native/src/slic3r/GUI/GLCanvas3D.hpp": {
-   "bytes": 69139,
+   "bytes": 68807,
    "origin": "text",
-   "sha256": "10e5b2f0c1ad43b678ab52d215325c5a89111b52607406135ebc2e57032221df"
+   "sha256": "b9006e8907e2d83d64196c70a123f83356c44f789a3052e0dffb3d2d24b158e9"
   },
   "native/src/slic3r/GUI/GLModel.cpp": {
    "bytes": 63800,
@@ -8225,5 +8235,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0-beta",
- "sourceManifest": "977d69012c684a5fe483a4224922796907eb0e621bbb69e02ae1bbb5599623e5"
+ "sourceManifest": "036adaf3b1c7deebebec84b742772708de90672b7a0c43b658c37b764b32a0f1"
 }

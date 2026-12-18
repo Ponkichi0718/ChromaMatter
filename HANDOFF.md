@@ -49,6 +49,17 @@ It skips native reparenting after teardown of the pane host. The ZIP gate
 now requires clean termination on both launches and on a third launch that
 reuses the saved profile. Consult MAC_WINDOW.json for the three results.
 
+### Arrangement and material selection checks · 2026-12-19
+
+Run 7 displayed the editor and exited cleanly on all three launches.
+The next source update keeps that macOS fix. It makes the read-only
+layout query select the same printer profile as the editable query,
+checks whether a material slot still exists after a dialog returns,
+and validates calibration selections before accessing the profile list.
+The first two calibration range fields still allow three decimal places.
+The other fields still allow four. The slicing and mixing rules are unchanged.
+The hardware checks use simulated printer state and do not send commands.
+
 ## Snorca CM v1.2 introduction video — 2026-12-10
 
 The five root README files feature the original v1.2 announcement above the

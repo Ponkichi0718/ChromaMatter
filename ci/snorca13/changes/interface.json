@@ -3447,6 +3447,147 @@
   "\n",
   "#endif\n"
  ],
+ "native/src/slic3r/GUI/AMSMaterialsSetting.cpp": [
+  [
+   0,
+   14
+  ],
+  "\r\n",
+  "// Tray information can disappear while a modal warning or the material editor\r\n",
+  "// is open. A lookup must never create a new slot in the device's maps.\r\n",
+  "static const AmsTray* cm_material_tray(const MachineObject* machine, int unit, int slot)\r\n",
+  "{\r\n",
+  "    if (!machine || machine->m_extder_data.extders.empty())\r\n",
+  "        return nullptr;\r\n",
+  "    if (unit == VIRTUAL_TRAY_ID)\r\n",
+  "        return &machine->vt_tray;\r\n",
+  "    const auto ams = machine->amsList.find(std::to_string(unit));\r\n",
+  "    if (ams == machine->amsList.end() || !ams->second)\r\n",
+  "        return nullptr;\r\n",
+  "    const auto& trays = ams->second->trayList;\r\n",
+  "    const auto tray = trays.find(std::to_string(slot));\r\n",
+  "    return tray == trays.end() ? nullptr : tray->second;\r\n",
+  "}\r\n",
+  "\r\n",
+  "static bool cm_pa_index_valid(int index, size_t count)\r\n",
+  "{\r\n",
+  "    return index >= 0 && static_cast<size_t>(index) < count;\r\n",
+  "}\r\n",
+  "\r\n",
+  "static void cm_material_unavailable()\r\n",
+  "{\r\n",
+  "    const bool ja = wxGetApp().current_language_code_safe().StartsWith(\"ja\");\r\n",
+  "    MessageDialog dialog(nullptr, ja ? wxString::FromUTF8(\"材料スロットの情報を取得できません。接続と材料を確認してから、設定を開き直してください。\")\r\n",
+  "                                     : _L(\"Material slot unavailable. Check the connection and material, then reopen the settings.\"),\r\n",
+  "                         _L(\"Warning\"), wxICON_WARNING | wxOK);\r\n",
+  "    dialog.ShowModal();\r\n",
+  "}\r\n",
+  [
+   14,
+   471
+  ],
+  "    if (!cm_material_tray(obj, ams_id, slot_id)) {\r\n",
+  "        cm_material_unavailable();\r\n",
+  "        return;\r\n",
+  "    }\r\n",
+  [
+   471,
+   609
+  ],
+  "    long nozzle_temp_min_int = 0, nozzle_temp_max_int = 0;\r\n",
+  "    const bool valid_temperatures = nozzle_temp_min.ToLong(&nozzle_temp_min_int) &&\r\n",
+  "                                    nozzle_temp_max.ToLong(&nozzle_temp_max_int);\r\n",
+  [
+   612,
+   616
+  ],
+  "    if (!valid_temperatures || ams_filament_id.empty() || nozzle_temp_min.empty() || nozzle_temp_max.empty() || m_filament_type.empty()) {\r\n",
+  [
+   617,
+   624
+  ],
+  "    if (!cm_material_tray(obj, ams_id, slot_id)) {\r\n",
+  "        cm_material_unavailable();\r\n",
+  "        return;\r\n",
+  "    }\r\n",
+  "    const int cali_select_id = m_comboBox_cali_result->GetSelection();\r\n",
+  "    if (obj->cali_version >= 0 && cali_select_id != wxNOT_FOUND &&\r\n",
+  "        !cm_pa_index_valid(cali_select_id, m_pa_profile_items.size())) {\r\n",
+  "        cm_material_unavailable();\r\n",
+  "        return;\r\n",
+  [
+   627,
+   641
+  ],
+  "    // set filament\r\n",
+  "    if (m_is_third) {\r\n",
+  "        obj->command_ams_filament_settings(ams_id, slot_id, ams_filament_id, ams_setting_id, std::string(col_buf), m_filament_type, nozzle_temp_min_int, nozzle_temp_max_int);\r\n",
+  "    }\r\n",
+  "\r\n",
+  [
+   641,
+   670
+  ],
+  "            if (cm_pa_index_valid(cali_select_id, m_pa_profile_items.size())) {\r\n",
+  [
+   672,
+   711
+  ],
+  "            if (cali_select_id > 0 && cm_pa_index_valid(cali_select_id, m_pa_profile_items.size())) {\r\n",
+  [
+   713,
+   854
+  ],
+  "    if (!cm_material_tray(obj, ams_id, slot_id) || !wxGetApp().preset_bundle) {\r\n",
+  "        cm_material_unavailable();\r\n",
+  "        return;\r\n",
+  "    }\r\n",
+  [
+   855,
+   1021
+  ],
+  "    if (cm_pa_index_valid(m_pa_cali_select_id, m_pa_profile_items.size())) {\r\n",
+  [
+   1022,
+   1034
+  ],
+  "    if (!cm_material_tray(obj, ams_id, slot_id)) {\r\n",
+  "        m_button_confirm->Disable();\r\n",
+  "        m_pa_profile_items.clear();\r\n",
+  "        m_comboBox_cali_result->Clear();\r\n",
+  "        m_input_k_val->GetTextCtrl()->ChangeValue(wxEmptyString);\r\n",
+  "        m_input_n_val->GetTextCtrl()->ChangeValue(wxEmptyString);\r\n",
+  "        return;\r\n",
+  "    }\r\n",
+  [
+   1034,
+   1102
+  ],
+  [
+   1105,
+   1173
+  ],
+  "        const AmsTray* tray = cm_material_tray(obj, ams_id, slot_id);\r\n",
+  "        if (!tray || m_pa_profile_items.empty()) {\r\n",
+  "            m_button_confirm->Disable();\r\n",
+  "            m_pa_profile_items.clear();\r\n",
+  "            m_comboBox_cali_result->Clear();\r\n",
+  "            m_input_n_val->GetTextCtrl()->ChangeValue(wxEmptyString);\r\n",
+  "            return;\r\n",
+  "        }\r\n",
+  "        // The default profile is always the first row. An old device index\r\n",
+  "        // can outlive its corresponding profile after refreshing materials.\r\n",
+  "        const int requested = CalibUtils::get_selected_calib_idx(m_pa_profile_items, tray->cali_idx);\r\n",
+  "        const int row = cm_pa_index_valid(requested, m_pa_profile_items.size()) ? requested : 0;\r\n",
+  "        const auto profile = m_pa_profile_items[row];\r\n",
+  "        m_comboBox_cali_result->SetSelection(row);\r\n",
+  "        m_input_k_val->GetTextCtrl()->SetValue(float_to_string_with_precision(profile.k_value));\r\n",
+  "        m_input_n_val->GetTextCtrl()->SetValue(float_to_string_with_precision(profile.n_coef));\r\n",
+  [
+   1209,
+   1695
+  ]
+ ],
  "native/src/slic3r/GUI/AboutDialog.cpp": [
   [
    0,
@@ -3476,6 +3617,17 @@
   [
    438,
    443
+  ]
+ ],
+ "native/src/slic3r/GUI/CalibrationWizardPresetPage.cpp": [
+  [
+   0,
+   334
+  ],
+  "                const int max_decimal_length = i <= 1 ? 3 : 4;\r\n",
+  [
+   339,
+   1930
   ]
  ],
  "native/src/slic3r/GUI/ChromaMatterAssignmentMergePanel.hpp": [
@@ -21684,23 +21836,33 @@
   "    m_arrange_settings_fff_seq_print.is_seq_print = true;\n",
   "}\n",
   "\n",
+  "// Both overloads select the same profile. Only the read-only snapshot applies\n",
+  "// the sequential clearance, without overwriting the user's stored spacing.\n",
+  "template<class Settings>\n",
+  "static Settings& cm_arrange_profile(PrinterTechnology technology, Settings& filament,\n",
+  "                                    Settings& sequential, Settings& resin)\n",
+  "{\n",
+  "    if (technology == ptSLA)\n",
+  "        return resin;\n",
+  "    if (technology == ptFFF && wxGetApp().global_print_sequence() == PrintSequence::ByObject)\n",
+  "        return sequential;\n",
+  "    return filament;\n",
+  "}\n",
+  "\n",
   "GLCanvas3D::ArrangeSettings& GLCanvas3D::get_arrange_settings()\n",
   "{\n",
-  "    PrinterTechnology ptech = current_printer_technology();\n",
+  "    return cm_arrange_profile(current_printer_technology(), m_arrange_settings_fff,\n",
+  "                              m_arrange_settings_fff_seq_print, m_arrange_settings_sla);\n",
+  "}\n",
   "\n",
-  "    auto* ptr = &m_arrange_settings_fff;\n",
-  "\n",
-  "    if (ptech == ptSLA) {\n",
-  "        ptr = &m_arrange_settings_sla;\n",
-  "    }\n",
-  "    else if (ptech == ptFFF) {\n",
-  "        if (wxGetApp().global_print_sequence() == PrintSequence::ByObject)\n",
-  "            ptr = &m_arrange_settings_fff_seq_print;\n",
-  "        else\n",
-  "            ptr = &m_arrange_settings_fff;\n",
-  "    }\n",
-  "\n",
-  "    return *ptr;\n",
+  "GLCanvas3D::ArrangeSettings GLCanvas3D::get_arrange_settings() const\n",
+  "{\n",
+  "    const auto& selected = cm_arrange_profile(current_printer_technology(), m_arrange_settings_fff,\n",
+  "                                              m_arrange_settings_fff_seq_print, m_arrange_settings_sla);\n",
+  "    ArrangeSettings result = selected;\n",
+  "    if (&selected == &m_arrange_settings_fff_seq_print && m_config)\n",
+  "        result.distance = std::max(result.distance, float(min_object_distance(*m_config)));\n",
+  "    return result;\n",
   "}\n",
   "\n",
   "int GLCanvas3D::GetHoverId()\n",
@@ -33875,6 +34037,11 @@
   "    void UpdateGizmosForSelectionChange();\n",
   [
    1104,
+   1183
+  ],
+  "    ArrangeSettings get_arrange_settings() const;\n",
+  [
+   1193,
    1244
   ],
   "    /** Releases painter-owned GL resources while this canvas and the shared context are valid. */\n",
