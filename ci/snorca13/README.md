@@ -14,7 +14,9 @@ with Xcode and curl. Choose a new directory. Inspect the resulting
 before the build and does not install the application.
 
 * The base consists of the three code directories in the public Snorca CM
-  v1.2 source. The older Mac ZIP supplies only notices and documentation.
+  v1.2 source. The older Mac ZIP supplies notices, documentation and
+  two pinned AMS templates matching the Windows and Linux packages.
+  The templates are static resources. The build does not send them to a printer.
 * The selected upstream files come from the pinned Snapmaker Orca commit.
   The Connect distribution comes from the version and SHA-256 pins in
   that source. The Windows client in the shared resource tree is replaced

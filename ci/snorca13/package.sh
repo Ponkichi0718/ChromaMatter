@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+trap 'printf "Packaging failed on line %s\n" "$LINENO" >&2' ERR
 root="$RUNNER_TEMP/snorca13"
 ci="$GITHUB_WORKSPACE/ci/snorca13"
 native="$root/portable/native"
@@ -15,7 +16,8 @@ mkdir -p "$root/package" "$root/artifacts"
 ditto "$src" "$app"
 if [[ -L "$res" ]]; then unlink "$res"; fi
 ditto "$native/resources" "$res"
-if [[ -d "$extras/resources" ]]; then ditto "$extras/resources" "$res"; fi
+test -d "$extras/resources/printers"
+ditto "$extras/resources/printers" "$res/printers"
 for name in Docs Guide; do
   test -d "$extras/$name"
   ditto "$extras/$name" "$res/$name"
@@ -32,7 +34,7 @@ for po in "$native"/localization/i18n/*/Snapmaker_Orca*.po; do
 done
 for resource in i18n/ja/Snapmaker_Orca.mo chromamatter/filament-catalogue.json Guide/index-ja.html Guide/index-en.html \
     images/ms_diagram_studio_handoff_en_dark.png images/ms_diagram_studio_handoff_ja_dark.png printers/ams_load.gcode printers/ams_unload.gcode; do
-  test -s "$res/$resource"
+  test -s "$res/$resource" || { echo "Required resource not found: $resource" >&2; exit 1; }
 done
 python "$GITHUB_WORKSPACE/ci/snorca13/runtime.py" "$root" "$res"
 lipo "$res/snapmaker_control_macos_arm64" -verify_arch arm64
@@ -73,7 +75,10 @@ for language in ("ja","en"):
     assert "Snorca CM" in (app/f"Contents/Resources/Guide/index-{language}.html").read_text(encoding="utf-8")
 PY
 codesign --force --sign - "$app"
-codesign --verify --deep --strict --verbose=2 "$app" 2>"$root/artifacts/codesign.txt"
+codesign --verify --deep --strict --verbose=2 "$app" 2>"$root/artifacts/codesign.txt" || {
+  tail -n 15 "$root/artifacts/codesign.txt" >&2
+  exit 1
+}
 codesign -dv --verbose=4 "$app" 2>>"$root/artifacts/codesign.txt"
 lipo "$app/Contents/MacOS/Snapmaker_Orca" -verify_arch arm64
 file "$app/Contents/MacOS/Snapmaker_Orca" > "$root/artifacts/macho.txt"

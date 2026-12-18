@@ -156,8 +156,20 @@ def restore(job, cache):
     require(len(table) == spec['count'] and sha(manifest) == spec['sourceManifest'], 'Source identity')
     (job/'SOURCE_FILES.json').write_bytes(manifest)
 
-    print('Restoring only documentation and license notices from the prior public Mac ZIP', flush=True)
+    print('Restoring documentation, notices and two verified printer templates from the prior public Mac ZIP', flush=True)
     with zipfile.ZipFile(download(cache, docs, BASE+docs, release[docs])) as z:
+        # Printer templates ship with the binaries and are outside the compiler inputs.
+        # These two pinned files are identical in all three platform packages.
+        templates = {
+            'ams_load.gcode': '6c124e7ebc77f03330982ecbf42ff264c6871f69f2068fe3fca9f75d85a469be',
+            'ams_unload.gcode': '1f8c3a0e32f922001272bcf80bb7556ea5127aea7499182c2471bff65005e5d6',
+        }
+        for name, pin in templates.items():
+            raw = z.read('Snorca CM.app/Contents/Resources/printers/' + name)
+            require(sha(raw) == pin, name)
+            p = safe(job, 'extras/resources/printers/' + name)
+            p.parent.mkdir(exist_ok=True, parents=True)
+            p.write_bytes(raw)
         for k, row in spec['extras'].items():
             require(k.startswith(('extras/Guide/', 'extras/Docs/', 'extras/licenses/')) or
                     k in ('extras/LICENSE.txt', 'extras/THIRD_PARTY_NOTICES.txt'), k)
