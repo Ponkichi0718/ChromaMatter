@@ -11529,6 +11529,31 @@
    13
   ]
  ],
+ "native/src/slic3r/GUI/BackgroundSlicingProcess.cpp": [
+  [
+   0,
+   3
+  ],
+  "#include \"ChromaMatterLanguageUI.hpp\"\r\n",
+  "#include \"libslic3r/GCode/U1ToolPrime.hpp\"\r\n",
+  [
+   3,
+   91
+  ],
+  "        if (GUI::ChromaMatterLanguageUI::is_japanese()) {\r\n",
+  "            if (error.rfind(U1ToolPrime::tower_shift, 0) == 0)\r\n",
+  "                error = \"プライムタワーがプレート外です。「準備」で下記を目安にタワーを移動し、モデルとのすき間を確認して再スライスしてください。\\n\" +\r\n",
+  "                        error.substr(sizeof(U1ToolPrime::tower_shift) - 1);\r\n",
+  "            else if (error == U1ToolPrime::tower_too_large)\r\n",
+  "                error = \"プライムタワーがプレートに収まりません。タワーの向きを変えるか、プレートを分けて再スライスしてください。\";\r\n",
+  "            else if (error == U1ToolPrime::tower_invalid)\r\n",
+  "                error = \"プライムタワーの経路を確認できません。プリンターの設定を確認して再スライスしてください。\";\r\n",
+  "        }\r\n",
+  [
+   91,
+   966
+  ]
+ ],
  "native/src/slic3r/GUI/ChromaMatterCoatPaintDialog.cpp": [
   "// SPDX-License-Identifier: AGPL-3.0-only\n",
   "#include \"ChromaMatterCoatPaintDialog.hpp\"\n",

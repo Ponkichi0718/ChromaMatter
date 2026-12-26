@@ -17,12 +17,21 @@ whole plate without unlocking recipe edits or print colour recording.
 If a tangent trim leaves a hole detached from its outer contour, the
 slicer recomputes the unpainted substrate from the original operands.
 Valid contours and the material direction checks stay in place.
+On U1 projects the final export now checks deposited prime tower paths
+against the configured bed limits. A tower that crosses the edge stops
+the export and reports a suggested move when possible. The process
+does not reposition the model, alter the dose or remove wipe moves.
+This changes GCode.cpp, U1ToolPrime.hpp, BackgroundSlicingProcess.cpp
+and the native regression test.
+The Mac check opens two independent empty profiles in addition to the
+sample and a saved profile. It records when each main window is visible
+and requires normal exit on all four launches from the extracted ZIP.
 The workflow packages Mix Lab 1.11.0, checks the recovered files, slices
 procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-fb1ebb71fbdd437ca445d320312660d34bec368404334e1d23fc626d0652293b.
+43a474ce1d994d2e9b5f13d73370b9c05b2b3dc042b20c270296bb1c5d6c8049.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,

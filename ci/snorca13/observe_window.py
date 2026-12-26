@@ -178,11 +178,19 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
         raise ValueError("Unrecognised profile directory")
     data.rename(saved)
     data.mkdir()
+    second = trial([str(exe)], output, data, work, probe, "fresh_repeat")
+    print("Independent empty profile", json.dumps(second, sort_keys=True), flush=True)
+    saved_repeat = data.with_name(data.name + "-first-launch-repeat")
+    if data.is_symlink() or saved_repeat.exists() or saved_repeat.is_symlink():
+        raise ValueError("Unrecognised second profile directory")
+    data.rename(saved_repeat)
+    data.mkdir()
     (data / "ChromaMatter_Orca_Dev.conf").write_text(json.dumps(config, indent=4))
     report = trial([str(exe), "--no-single-instance", str(sample)], output, data, work, probe, "project")
     report["freshProfile"] = fresh
+    report["freshRepeat"] = second
     print("Project launch", json.dumps(report, sort_keys=True), flush=True)
-    if clean(fresh) and clean(report):
+    if clean(fresh) and clean(second) and clean(report):
         # Reopen the same on-disk profile and saved layout with no file argument.
         report["reopened"] = trial([str(exe)], output, data, work, probe, "reopened")
     return report
@@ -199,6 +207,7 @@ def trial(args, output, data, work, probe, mode):
               "scope": "Launch of the ZIP-extracted app on hosted macOS", "mode": mode}
     env = dict(os.environ, ORCA_STARTUP_PROFILE="1", LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
     logfile = work / (mode + ".log")
+    start = time.monotonic()
     with logfile.open("wb") as log:
         app = subprocess.Popen(args, env=env, stdout=log, stderr=log)
         seen = 0
@@ -213,7 +222,10 @@ def trial(args, output, data, work, probe, mode):
                 report["startup"] = startup(logfile, data)
                 win = main_window(info["windows"], report["startup"])
                 seen = seen + 1 if win else 0
+                if win and "firstSeenSeconds" not in report:
+                    report["firstSeenSeconds"] = round(time.monotonic() - start, 2)
                 if seen >= 3 and app.poll() is None:
+                    report["stableSeconds"] = round(time.monotonic() - start, 2)
                     report["mainWindowObserved"] = True
                     report["consecutiveSamples"] = seen
                     if mode != "project" or not info["canCapture"]:
@@ -224,6 +236,28 @@ def trial(args, output, data, work, probe, mode):
                         report["capture"] = capture.name
                     break
             report["startup"] = startup(logfile, data)
+            if not report["mainWindowObserved"] and app.poll() is None:
+                report["timeoutSeconds"] = round(time.monotonic() - start, 2)
+                # Only in the failing case. The report may include function labels
+                # from this fixed list, never addresses, paths, raw logs or stacks.
+                sample_path = work / (mode + "-timeout.txt")
+                markers = ("GUI_App::load_language", "GUI_App::start_gateway_service",
+                           "GUI_App::log_version_info", "Http::tls_global_init",
+                           "AppConfig::save", "NSRunAlertPanel", "wxDialog::ShowModal",
+                           "GUI_App::on_init_inner", "MainFrame::MainFrame",
+                           "dispatch_sync", "semaphore_wait", "pthread_cond_wait",
+                           "CFPreferences", "SecTrustEvaluate", "NSApplicationMain",
+                           "CTFontManager", "CTFontDescriptor", "WebKit")
+                try:
+                    sample = subprocess.run(["/usr/bin/sample", str(app.pid), "1", "10",
+                                             "-file", str(sample_path)], timeout=10,
+                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    if not sample.returncode and sample_path.is_file():
+                        body = sample_path.read_text(errors="replace").partition("Call graph:")[2]
+                        main = body.partition("Thread_")[2].partition("Thread_")[0]
+                        report["startupHints"] = [name for name in markers if name in main]
+                except (OSError, subprocess.SubprocessError):
+                    report["startupHints"] = []
             if report["mainWindowObserved"]:
                 # Ask just this test process to close normally. A modal first-use
                 # prompt may defer the request. An actual crash is always fatal.
@@ -261,5 +295,5 @@ if __name__ == "__main__":
             result = {"capture": None, "mainWindowObserved": False, "observation_error": type(error).__name__}
     print("ZIP launch observation", json.dumps(result, sort_keys=True))
     (output / "MAC_WINDOW.json").write_text(json.dumps(result, indent=2) + "\n")
-    if not all(clean(row) for row in (result, result.get("freshProfile", {}), result.get("reopened", {}))):
-        raise SystemExit("The fresh launch, project launch and reopen must each show the editor and exit normally")
+    if not all(clean(row) for row in (result, result.get("freshProfile", {}), result.get("freshRepeat", {}), result.get("reopened", {}))):
+        raise SystemExit("Both fresh launches, project launch and reopen must each show the editor and exit normally")

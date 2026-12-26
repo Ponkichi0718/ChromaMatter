@@ -42152,6 +42152,11 @@
   "#include \"libslic3r/ChromaMatterStructureTools.hpp\"\n",
   [
    27,
+   43
+  ],
+  "#include \"libslic3r/GCode/U1ToolPrime.hpp\"\n",
+  [
+   43,
    78
   ],
   "#include \"slic3r/GUI/ChromaMatterWindowSelection.hpp\"\n",
@@ -42231,6 +42236,37 @@
   "        rejected = true;\n",
   "    }\n",
   "    check(rejected, \"reversed source contour was converted to positive material\");\n",
+  "}\n",
+  "\n",
+  "void tower_bed_limits_retain_printable_paths()\n",
+  "{\n",
+  "    using namespace U1ToolPrime;\n",
+  "    TowerBounds bed, tower;\n",
+  "    bed.add(.5, 1.); bed.add(270.5, 271.);\n",
+  "    check(tower.problem(bed).empty(), \"missing tower blocked a print\");\n",
+  "    tower.add(.75, 1.25, .5); tower.add(270.25, 270.75, .5);\n",
+  "    check(tower.problem(bed).empty(), \"bed contact rejected\");\n",
+  "    tower.add(.75, 1.25, .52);\n",
+  "    check(tower.problem(bed) == tower_too_large, \"oversize tower got an unsafe move suggestion\");\n",
+  "\n",
+  "    TowerBounds brim;\n",
+  "    brim.add(269.98, 12., .5);\n",
+  "    brim.add(270.4, 1.1, .5);\n",
+  "    const std::string correction = brim.problem(bed);\n",
+  "    check(correction.find(tower_shift) == 0 && correction.find(\"X -\") != std::string::npos &&\n",
+  "          correction.find(\"Y +\") != std::string::npos, \"a bead edge outside the plate was missed\");\n",
+  "    TowerBounds over;\n",
+  "    over.add(210.468, 184.988, .5); over.add(277.048, 251.846, .5);\n",
+  "    check(over.problem(bed) == std::string(tower_shift) + \"X -7.80 mm\", \"mistaken direction or offset for a rib tower\");\n",
+  "    TowerBounds left;\n",
+  "    left.add(.65, 271., .5);\n",
+  "    check(left.problem(bed).find(\"X +\") != std::string::npos && left.problem(bed).find(\"Y -\") != std::string::npos,\n",
+  "          \"opposite corner produced an invalid direction\");\n",
+  "    TowerBounds tight;\n",
+  "    tight.add(1., 3.); tight.add(270.7, 5.);\n",
+  "    check(tight.problem(bed) == std::string(tower_shift) + \"X -0.50 mm\", \"offset would cross the opposite edge\");\n",
+  "    tight.add(0., 0., -1.);\n",
+  "    check(tight.problem(bed) == tower_invalid, \"invalid dimensions accepted\");\n",
   [
    310,
    650
@@ -42687,6 +42723,7 @@
    2021
   ],
   "        run(\"unpainted_tangent_retains_hole\", unpainted_tangent_retains_hole);\n",
+  "        run(\"tower_bed_limits_retain_printable_paths\", tower_bed_limits_retain_printable_paths);\n",
   [
    2021,
    2040
