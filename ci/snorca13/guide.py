@@ -65,10 +65,12 @@ def new_pages(lang):
         return f'<figure>{image}<figcaption><strong>{heading}</strong>{description}</figcaption></figure>'
     title = tr('Model Studio guide','Model Studio 操作ガイド')
     badge = tr('OFFLINE GUIDE   /   MIX LAB 1.11.0','オフラインガイド　/　Mix Lab 1.11.0')
-    intro = tr('Choose a part on the plate. Open Model Studio to edit its colours and structure.',
-               'プレート上で部品を選び、Model Studioで色や構造を編集します。')
+    intro = tr('Choose a part on the plate to edit colour and structure in Model Studio. For an existing mixed project, start with Quick optimization in Mix Lab.',
+               '色や構造はプレート上で部品を選んでModel Studioで編集します。混色済みのプロジェクトはMix Labの一括最適化から試せます。')
     nav = [('coat13',tr('Clear coat','透明コート')),('palette13',tr('Mix Lab palettes','Mix Lab の色を使う')),
-           ('detail13',tr('Panel lines and stringing','墨入れ・糸引き対策'))]
+           ('detail13',tr('Panel lines and stringing','墨入れ・糸引き対策')),
+           ('quick13',tr('Quick optimization','一括最適化')),('hex13',tr('Hex cells','六角セル')),
+           ('fit13',tr('Split and fit','色分けと接合'))]
     links = ''.join(f'<a href="#{k}">{s}</a>\n' for k,s in nav)
     first = tr('Hide the coat to check the colour beneath it. Show it again to inspect the outer path.',
                '下地の色はコートを隠して確認し、外周の経路はコートを表示して確認します。')
@@ -144,6 +146,68 @@ def new_pages(lang):
         'Open <b>Stringing</b> by the filament list. Compare the proposed changes for each material. Choose <b>Auto by material</b> for supported PLA and ABS profiles or <b>Motion only</b> to retain your temperature settings. Re-slice to check the result.',
         'フィラメント一覧の「糸引き対策」で材料ごとの変更案を確認します。対応するPLA・ABSには「材料に合わせて自動」、調整した温度を保ちたい場合は「動作のみ（温度を維持）」を選んで再スライスします。')+'</p>'
     body += block('detail13',tr('03  /  DETAILS','03　/　細部の調整'),tr('Keep fine details clean','細部をきれいに仕上げる'),detail)
+    def fig(art, name, alt):
+        return '<figure><svg viewBox="0 0 320 115" role="img" aria-label="'+escape(alt,quote=True)+'" xmlns="http://www.w3.org/2000/svg">'+art+'</svg><figcaption><strong>'+name+'</strong>'+alt+'</figcaption></figure>'
+    def strata(thin):
+        art = ''
+        for i in range(8 if thin else 4):
+            art += f'<rect x="42" y="{10+(12 if thin else 24)*i}" width="205" height="{10 if thin else 22}" rx="3" fill="{["#126488","#df782d"][i%2]}"/>'
+        for y in range(10,108,24):
+            art += f'<path d="M25 {y}h11 M253 {y}h13" stroke="#1c4249" stroke-width="2"/>'
+        art += '<path d="M275 10h6v24h-6" stroke="#1c4249" fill="none" stroke-width="2"/><text x="288" y="28" font-size="17" fill="#1c4249">1</text>'
+        return fig(art,tr('Optimize with sublayers','薄層で最適化') if thin else tr('Optimize with normal mixing','通常混色で最適化'),
+            tr('The bracket marks one parent layer. Stack the colours inside it for finer bands. More tool changes may be needed.',
+               '括弧が主層の1層分です。その中で色を重ね、色の縞を細かくします。材料交換が増える場合があります。') if thin else
+            tr('Change colours between layers. Start here to compare time and tool changes. Both diagrams show equal shares.',
+               '主層ごとに色を切り替えます。造形時間と交換回数を抑えたいときはこちらから。図はどちらも等分の例です。'))
+    quick = '<p class="path">Mix Lab → '+tr('Optimize','最適化')+'</p>'
+    quick += step(1,'Open a Full Spectrum project 3MF. Add the G-code from the same plate and slice to include checks of short outer strokes and tool changes. A 3MF alone lets you start with a recipe and settings estimate.',
+                    'Full Spectrumのプロジェクト3MFを開きます。3MFだけでも配合と設定を試せます。同じ状態でスライスした同じプレートのG-codeも開くと、短い外壁や交換回数を照合できます。')
+    quick += step(2,'Choose one button. It creates a draft with the mixing mode, recipes and supported print settings. Switch modes to compare both from the same starting point.',
+                    'どちらか一方を押すと、混色方式・配合・対応する印刷設定をまとめて調整します。続けてもう一方を押すと、同じ出発点から試せます。')
+    quick += '<div class="twin">'+strata(True)+strata(False)+'</div>'
+    quick += step(3,'Open <b>See what changed and what stayed</b>. Check the short strokes in the input, any layer pairs and the tower. Use <b>Undo optimization</b> to discard the draft before making manual changes.',
+                    '「変更した設定と維持した設定」を開き、元の短い線、2層配分、タワーの扱いを確認します。やり直すときは手動で編集する前に「最適化前に戻す」を押します。')
+    quick += step(4,'Choose <b>Apply and re-slice</b> when linked, or <b>Save 3MF</b> in standalone mode and re-slice in Snorca CM. Check the new paths, the predicted colours and the print time.',
+                    '連携中は「反映して再スライス」を押します。単体で開いた場合は「3MFを保存」し、Snorca CMで開いて再スライスします。経路・予測色・印刷時間を見比べます。')
+    quick += '<h3>'+tr('Read the three results','3つの結果の見方')+'</h3><ul><li>'+tr(
+        '<b>Mean predicted ΔE76</b> estimates how far the recipes are from the target on the selected face. Lower is closer. Each recipe has equal weight. When the two predictions conflict, the automatic sublayer search can keep the existing ratio.',
+        '<b>予測の平均 ΔE76</b> は選んだ面での目標色との距離です。全配合を同じ重みで平均し、小さいほど目標に近くなります。薄層の一括最適化では、経路からの予測と配合一覧の予測が食い違うとき、元の比率を残すことがあります。')+'</li><li>'+tr(
+        '<b>Short outer strokes in input</b> counts isolated outer strokes up to 0.20 mm long after the first layer. The count up to 0.08 mm is included. To check the new paths, open the saved project together with its new G-code.',
+        '<b>入力時の短い外壁</b> は初層を除く長さ0.20 mm以下の独立した外壁です。0.08 mm以下の本数も内数で示します。変更後を調べるには、保存した3MFと再スライス後のG-codeを一緒に開きます。')+'</li><li>'+tr(
+        '<b>Stringing control</b> shows how material settings are handled. Motion only keeps the current temperatures. Existing per-filament overrides may take priority.',
+        '<b>糸引き対策</b> で材料ごとの扱いを確認します。「動作のみ」は元の温度を保ちます。フィラメントに個別の設定がある場合は、その値が優先されることがあります。')+'</li></ul>'
+    quick += '<p class="check">'+tr('<strong>Keep small details.</strong> On an uncoated model, quick optimization keeps Arachne if you use it. The slicer can join supported outer strokes at a shared point. In a tight hairpin it can print the same lines in a different order to avoid a restart. It can also combine nearly straight moves within one wall. Use the count of short strokes to guide your inspection of a print. It cannot predict the number of blemishes.',
+                                   '<strong>細部を残して短い線を整理</strong>　コートのない造形物でアラクネを使っているときは、壁の方式を保ちます。端点が一致し、支えのある外壁は、短い折り返しも含めて描く順番を整理し、押し出しの再開を減らします。同じ壁のほぼ直線上にある細切れの命令もまとめます。短い線の数は実物で確認する場所の目安です。粒の数とは一致しません。')+'</p>'
+    quick += '<p>'+tr(
+        '<strong>Compare fine mixed walls.</strong> On a supported U1 with a 0.4 mm nozzle, a single uncoated object and Arachne, the shortcut can compare two ways of building a fine wall. It looks for at least 32 isolated outer strokes up to 0.20 mm, at least 5% of the measured total. Custom wall and short-path settings take priority. The comparison can take longer. For a normal mix with verified settings but unknown layer assignments, G-code can supply the stroke count and the 3MF supplies color.',
+        '<strong>微細な混色壁を比較</strong>　U1の0.4 mmノズルでコートのない単品をアラクネで印刷するとき、初層を除き、0.20 mm以下の独立した外壁が32本以上かつ外壁の5％以上あると、条件に応じて細部の壁の作り方を比べます。壁や短経路の個別設定を優先します。比較には少し時間がかかります。通常混色でモデルと設定は一致しても各層の配合が特定できないとき、外壁の集計にはG-code、色の計算には3MFを使います。')+'</p>'
+    body += block('quick13','04  /  MIX LAB',tr('Compare two ways to mix','2つの混色方式を試す'),quick)
+    def cells(together):
+        a,b=(110,210) if together else (92,228)
+        parts='<g stroke-width="4" stroke-linejoin="round" stroke="#175760" fill="#d7eeef">'
+        for x in (a,b):
+            parts+=f'<path d="M{x} 3l50 27v55l-50 27-50-27V30z"/>'
+        parts+='</g>'
+        for x in sorted({a+50,b-50}):
+            parts+=f'<path d="M{x} 30v55" stroke="#bd5b1c" stroke-width="7" stroke-linecap="round"/>'
+        return parts
+    tower='<p class="path">'+tr('Multimaterial → Prime tower → Wall type → Hex cells','複数材料 → プライムタワー → タワーの壁形状 → 六角セル')+'</p>'
+    tower+='<div class="twin">'+fig(cells(False),tr('Two separate cells','独立したセル'),tr('In this sketch each cell needs its own walls. The two orange sides face one another.','模式図です。独立したセルでは、向かい合うオレンジの壁もそれぞれ必要です。'))+fig(cells(True),tr('One wall does two jobs','隣り合う壁を共有'),tr('The orange edge holds up both cells. Material extruded to prime a nozzle builds part of the tower itself.','オレンジの1辺が両方の壁になります。交換時にノズルから出す材料でタワー自体も組み上げます。'))+'</div>'
+    tower+='<p>'+tr('Sharing walls can reduce the extra material needed for the tower. Use independent heads, automatic tower material and non-soluble filaments. Keep the proven prime volume and wiping routine. Slice again and check tower weight, the brim and clearance from the part and its supports.',
+                   '壁を共有すると、タワーを支えるために足す材料を減らせる場合があります。独立ヘッドで、タワー材料が自動割り当ての非水溶性材料を使います。実績のあるプライム量と拭き取りを保ち、再スライス後にタワーの重量とブリム、モデルやサポートとの間隔を確認します。')+'</p>'
+    tower+='<p class="check">'+tr('<strong>Check both axes.</strong> In one U1 PLA slice at 0.12 mm with 60 changes and a setting of 15 mm³ per change, the rectangular tower used an estimated 2.05 g and the hex tower 1.74 g. The hex paths spanned 3.6 mm more in Y. A lighter tower can still need more space.',
+                   '<strong>縦と横の両方を確認</strong>　U1・PLA・積層0.12 mm・交換60回・設定15 mm³の例で、タワーの推定使用量は長方形2.05 g、六角1.74 gでした。一方、六角の経路はY方向に3.6 mm広がりました。軽くなっても配置スペースが増える場合があります。')+'</p>'
+    body+=block('hex13',tr('05  /  PRIME TOWER','05　/　プライムタワー'),tr('What shared walls save','六角で節約できるもの'),tower)
+    cut='<p class="path">Model Studio → '+tr('Cut → Split along a pull direction','カット → 抜く方向を決めて分ける')+'</p>'
+    cut+=step(1,'Start from a saved copy. Select the coloured region you want to lift out. If it tucks under another detail, compare the automatic pull direction with a direction you set by hand.',
+              '別名保存してから、抜きたい色の範囲を選びます。隣の部品の奥まで入り込む形では、自動で探した方向と手動で決めた方向を比べます。')
+    cut+=step(2,'Rotate the preview. Pink marks colour left on the other part. Inspect both the coloured side and the joint. Set the direction and repair choices before adding connectors.',
+              'プレビューを回し、相手側に残る色を示すピンクと接合面を確認します。ダボを付ける前に方向と補修の設定を決めます。')
+    cut+=step(3,'An insert held on two sides may only need glue. Try a peg on a neck, hand or foot. For a narrow fin use a tab and a mating slot. If the fit check fails, undo and reconsider the size, direction or split.',
+              '両側に挟まれ位置が決まる部品は接着のみ、首・手・足は原則ダボ、細長いフィンは根元の板状延長と受け溝が目安です。収まらないときは戻して寸法・向き・分け方を見直します。')
+    cut+='<p class="sub">'+tr('Arrange pieces on the bed before slicing. Check the receiving side in Preview and test the fit on a sample.','確定後に部品をベッドへ並べます。スライス後は穴や溝も確認し、試験片で実物のはまり具合を確かめます。')+'</p>'
+    body+=block('fit13',tr('06  /  ASSEMBLY','06　/　組み立て'),tr('Where will the part pull out?','色境界に沿って分け、抜ける向きを選ぶ'),cut)
     ref = tr('Illustrated reference from v1.2 and earlier. Some labels and layouts have changed in v1.3.',
              'この先はv1.2以前の画面を使った基本操作です。v1.3で名称や配置が変わった項目があります。')
     header = f'<div class="badge">{badge}</div><h1>Snorca CM v1.3 — {title}</h1><p class="lead">{intro}</p></header>'

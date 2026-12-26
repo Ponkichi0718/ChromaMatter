@@ -1168,9 +1168,9 @@
    "sha256": "70a793cafeb942d3ed6cf9a11b362948be29c081d5792600712e69efdb00431a"
   },
   "native/localization/i18n/Snapmaker_Orca.pot": {
-   "bytes": 339415,
+   "bytes": 339497,
    "origin": "text",
-   "sha256": "f3f511f2b28ed564662da489b457d502cac258de1c0d1c8750cbc60908622e76"
+   "sha256": "153340580b91eca2fdf97c9fa6edfd31f0aafcefc8e24b9238c572df38e0d4d0"
   },
   "native/localization/i18n/ca/Snapmaker_Orca_ca.po": {
    "bytes": 626186,
@@ -1188,9 +1188,9 @@
    "sha256": "6a19ff1f85c065d9c583bf0192a3ce0ac936508d2bc3434a879bd0c3b142db3c"
   },
   "native/localization/i18n/en/Snapmaker_Orca_en.po": {
-   "bytes": 390987,
+   "bytes": 391069,
    "origin": "text",
-   "sha256": "21ddaf6e257677eefe48297cdd4df49597233dd3957357122e5b3ec778cee7d4"
+   "sha256": "1a2cd460c387fb7033c4b213737c6f15fca5fd01eae1fccb27dcdd43e11a4195"
   },
   "native/localization/i18n/es/Snapmaker_Orca_es.po": {
    "bytes": 700643,
@@ -1213,9 +1213,9 @@
    "sha256": "594a2e7025119bc91350d14eb969a7ed8c0d93b679c34404cd60b1c328084165"
   },
   "native/localization/i18n/ja/Snapmaker_Orca_ja.po": {
-   "bytes": 491278,
+   "bytes": 491483,
    "origin": "text",
-   "sha256": "40a8a54edb8e483b513e53112d6750dae9c67577b3ef0a4da39e51f9f4c7648d"
+   "sha256": "dbb73ac1de2087b279b93178a186125d83d3d200138937897409873992790ee9"
   },
   "native/localization/i18n/ko/Snapmaker_Orca_ko.po": {
    "bytes": 661600,
@@ -3428,19 +3428,19 @@
    "sha256": "cd5152334552e27d1c7204eec4b623327be35e810c8815bacf36c5cbb6a41a84"
   },
   "native/resources/snorca-mixlab/app/model-draft.js": {
-   "bytes": 61633,
+   "bytes": 72851,
    "origin": "text",
-   "sha256": "d1f33f17347c8bbd21231182121712553678ea31c74362cd821d035b032d1b65"
+   "sha256": "050f1c370b46b637c7a99fae219c1a474ac97086eb5aab3cd64f220dd66c80ce"
   },
   "native/resources/snorca-mixlab/app/model-editor.css": {
-   "bytes": 17333,
+   "bytes": 19946,
    "origin": "text",
-   "sha256": "d9637ae167db0463e50446b83468d933f26ca09412187dcc9173bb905765a81d"
+   "sha256": "ecc89df1d8bcd4fa2dcaea9f8331e6c7099a83c696fc5f494c6e4162528bca92"
   },
   "native/resources/snorca-mixlab/app/model-editor.js": {
-   "bytes": 65494,
+   "bytes": 83481,
    "origin": "text",
-   "sha256": "77966c336196d93b9d6bccd35a5efa662a7271057e114f3954c6844065e78e48"
+   "sha256": "2113f9bec4c2d416e5c81509777229e2a4decf313b5e0a2bcf35fe0cd86b30cd"
   },
   "native/resources/snorca-mixlab/app/model-object-view.js": {
    "bytes": 24221,
@@ -3523,9 +3523,9 @@
    "sha256": "29e28bc601019016d37dddfb153edb70edef4253de1689a52b025731132a4da0"
   },
   "native/resources/snorca-mixlab/app/pair-order.js": {
-   "bytes": 8750,
+   "bytes": 16202,
    "origin": "text",
-   "sha256": "aca4d4147148b1f14282b3b2a7389490cdbe2bbb3c840a248c0cb166fd306d95"
+   "sha256": "4cf73f9ef5372898eaf8ee60d1b2c57d4614833e2390d159faa5db8d6e8aa433"
   },
   "native/resources/snorca-mixlab/app/pair-render.js": {
    "bytes": 14109,
@@ -3533,9 +3533,9 @@
    "sha256": "b23ba92c7c0b4a2e009cc39f569fb47598df839e3d17b2ea16e6666779c8be4e"
   },
   "native/resources/snorca-mixlab/app/palette-batch.js": {
-   "bytes": 24098,
+   "bytes": 25013,
    "origin": "text",
-   "sha256": "36bc26d064c5a77308a8b00627f895093a7aba8b7c0559b1ffc6400bb0787d13"
+   "sha256": "31b09fc3ca9fb4aa6460e417b36c9afa6b41587995810836748790b1c14f180a"
   },
   "native/resources/snorca-mixlab/app/palette-color.js": {
    "bytes": 36625,
@@ -3628,9 +3628,9 @@
    "sha256": "3bde92f7975f6843dfc558cc5b27264d07dba86f6f27afeacd5a2c10822d27be"
   },
   "native/resources/snorca-mixlab/app/quick-en.js": {
-   "bytes": 12145,
+   "bytes": 12108,
    "origin": "text",
-   "sha256": "53bd6591ac70bdccefafd0a9670bfecd1f3f6719dc3a4816c4ec408136e95578"
+   "sha256": "1ddaf2005d76801c0bde8d0fe7104a93a31006598652691342f41e81471277f1"
   },
   "native/resources/snorca-mixlab/app/quick-errors-en.js": {
    "bytes": 24997,
@@ -3643,14 +3643,14 @@
    "sha256": "234378c18466b8cab53e2a629e15e6215b8b7cb253f4cb33822f1397345a3755"
   },
   "native/resources/snorca-mixlab/app/quick-prime.js": {
-   "bytes": 13286,
+   "bytes": 16557,
    "origin": "text",
-   "sha256": "5c21080f3d4e153782763ccfe4fddb953510636f5bc16ae626e6d8502368c832"
+   "sha256": "fcdd198384ce95c69be75c730af105813887059727572bc72fc1e22ddc588af1"
   },
   "native/resources/snorca-mixlab/app/quick-print-settings.js": {
-   "bytes": 23126,
+   "bytes": 31383,
    "origin": "text",
-   "sha256": "f979bbe122645a50b1af549de4ecaebb760bfa6dabd1817b5f7c26fef3dcefdb"
+   "sha256": "9f6b5acbd556b20b41251fed9ac1164f947d2b9cdf0d3b2d44873fecc2e01f7b"
   },
   "native/resources/snorca-mixlab/app/quick.css": {
    "bytes": 16609,
@@ -3658,19 +3658,19 @@
    "sha256": "400dfc97cd9e05662f335bf1ec463df4e8ad1d31835cd4780cdc0a0a80164eca"
   },
   "native/resources/snorca-mixlab/app/quick.html": {
-   "bytes": 16207,
+   "bytes": 16236,
    "origin": "text",
-   "sha256": "2b5b731b66054702f97f3aa7eb1ddb3415f0dc57c7c709acb167848f104eafb8"
+   "sha256": "f8be224210e492122f199dc4b68b73d0cc6ad7393f330ff9b837f2b53667517e"
   },
   "native/resources/snorca-mixlab/app/quick.js": {
-   "bytes": 55723,
+   "bytes": 60879,
    "origin": "text",
-   "sha256": "efd5410d9fddecf5f2ae355d225c31a7f31e63c648db038690bf195889961202"
+   "sha256": "df0e26a45fbdd1251f53813b8db899c638370f92aecf02560f7ce111c14857c3"
   },
   "native/resources/snorca-mixlab/app/recipe-improve.js": {
-   "bytes": 33297,
+   "bytes": 33965,
    "origin": "text",
-   "sha256": "fb173eadbd411ec17fef1140a9bdf468a43379115fcaebd10ee0ee414a7f3799"
+   "sha256": "73c0b3a188df655316e89f24eecd22d5e77e69fdc82e6e3ed53426eb31499e8c"
   },
   "native/resources/snorca-mixlab/app/recipe-output.js": {
    "bytes": 31386,
@@ -3678,9 +3678,9 @@
    "sha256": "e4a4bb71a80c52bdcd5fd74c452d0a77b35afbd7997df5203c0cf2712d78e48a"
   },
   "native/resources/snorca-mixlab/app/recipe-project.js": {
-   "bytes": 75125,
+   "bytes": 79800,
    "origin": "text",
-   "sha256": "277f86c8ba01ee5fb079f3a6fefa8c60a39573c5ccd0212bb15816cd406a31f4"
+   "sha256": "bf5d450e9a8e0a8558ae9822ea3d9d4d073771dd5377129b63b39c2603680f48"
   },
   "native/resources/snorca-mixlab/app/recommended-surface.js": {
    "bytes": 4070,
@@ -4148,9 +4148,9 @@
    "sha256": "bfde2d692ac11ef2f5abba8854b19dda0da7052d8fae4424e72da4943b17e640"
   },
   "native/resources/snorca-mixlab/app/tests/model-draft-test.cjs": {
-   "bytes": 39615,
+   "bytes": 50473,
    "origin": "text",
-   "sha256": "8e31fbb6765c053cf3796ed169d57d8883bcdbb40a792736eb0c0c51fc64f384"
+   "sha256": "83951241f5b48b91db3cf6eea6adc7129a0ba1a47d402fd7bcc53d8bdfc3eab7"
   },
   "native/resources/snorca-mixlab/app/tests/model-object-pick-test.cjs": {
    "bytes": 6024,
@@ -4258,9 +4258,9 @@
    "sha256": "5e493bb89aba005f997e3e67d4c3879262374f3d57db32e0ce20933c9f6a17cd"
   },
   "native/resources/snorca-mixlab/app/tests/recipe-improve-test.cjs": {
-   "bytes": 12996,
+   "bytes": 13936,
    "origin": "text",
-   "sha256": "182d7db2aed84bdbb2e3cc95fb6c0e19d748ffa84ae969e40cb30445d56c74db"
+   "sha256": "d75aba012caa73e21b4a88869863989c2375381c31c24c9baf4bb8d66a9f43e1"
   },
   "native/resources/snorca-mixlab/app/tests/recipe-output-test.cjs": {
    "bytes": 3663,
@@ -4358,14 +4358,14 @@
    "sha256": "425ae1f3c8c3d730bc6ff796f3ba52284359844ecec65c9605bfa58dbcecf6e4"
   },
   "native/resources/snorca-mixlab/app/tests/tower-analysis-test.cjs": {
-   "bytes": 9215,
+   "bytes": 10145,
    "origin": "text",
-   "sha256": "23171e523f47a2829bcd8463451057fa4a97cd01a327f0624423a85ad15b97ac"
+   "sha256": "aa05705507d29902c2b9d9226ea4ccba4b97764d698c40cfc26fcf2e014f750d"
   },
   "native/resources/snorca-mixlab/app/tests/tower-compact-test.cjs": {
-   "bytes": 6472,
+   "bytes": 7799,
    "origin": "text",
-   "sha256": "e41b876c9560fd123053d56ec2c182651ee5c08743237333c37fbfda0d2c81c7"
+   "sha256": "0d75a418e6ed96e0eae23ac5065e779fd68f62e57239d1f5fb699ec161cde489"
   },
   "native/resources/snorca-mixlab/app/tests/tower-compact-write-test.cjs": {
    "bytes": 9816,
@@ -4388,14 +4388,14 @@
    "sha256": "750f2a32730cf1eb850ddef107d80328ebd29da3e2d0a6465bebd441bdc90718"
   },
   "native/resources/snorca-mixlab/app/tower-analysis.js": {
-   "bytes": 26759,
+   "bytes": 29339,
    "origin": "text",
-   "sha256": "87bd757448fdceffbe507a6117a7879c0140d30841b908d204952f43df1a4acd"
+   "sha256": "66cc1cbaed537a948c1c11631574233e90f127fcdf3bb70ad85dca30ec775665"
   },
   "native/resources/snorca-mixlab/app/tower-compact.js": {
-   "bytes": 20508,
+   "bytes": 23553,
    "origin": "text",
-   "sha256": "61d5af308942ff5994d05b4282a0db9541551ce9124da6bdae1fa9e79f898774"
+   "sha256": "3090aeed5f2904809927c35e7fde0249be97dabf09345dd3a59f2086b7b8fba7"
   },
   "native/resources/snorca-mixlab/app/tower-project.js": {
    "bytes": 16029,
@@ -4408,9 +4408,9 @@
    "sha256": "541201a6212a6f1aff5274cf15edf4110d929ad305a145993ffd546401aa286a"
   },
   "native/resources/snorca-mixlab/app/tower-view.js": {
-   "bytes": 23043,
+   "bytes": 24058,
    "origin": "text",
-   "sha256": "e44f4b0eb26ae105fb3d265107b1e4a926477a5afd9b5ff5101dd68a85d11af9"
+   "sha256": "fa8bcdd317e669eab450a83f86110371a736f2649a1ffcbedc46845f3503590e"
   },
   "native/resources/snorca-mixlab/app/tower.css": {
    "bytes": 4321,
@@ -5868,9 +5868,9 @@
    "sha256": "daa92b0a3c8abe8c5f41f1fe4e96b797bd14c5b244907aa4a336b997542ba0b5"
   },
   "native/src/libslic3r/ChromaMatterLayerStack.cpp": {
-   "bytes": 103551,
+   "bytes": 103424,
    "origin": "text",
-   "sha256": "4f94ff27ea6e107dcefca5e12c3b9957f9a46cf099bd68f722dd599bb2384e46"
+   "sha256": "22d185f67b6ebf93b0c4fa4f5cefd6b40f1872d2eb27513ec2668099c90c5eac"
   },
   "native/src/libslic3r/ChromaMatterLayerStack.hpp": {
    "bytes": 7754,
@@ -5878,14 +5878,14 @@
    "sha256": "585714dad1f3f9349e9319f02fbc1c25fe577d158d412c8302dbabab9be1a5a4"
   },
   "native/src/libslic3r/ChromaMatterMaterialDomain.cpp": {
-   "bytes": 8275,
+   "bytes": 9256,
    "origin": "text",
-   "sha256": "af7ca809e35bd3bdc267f17cd8c17620636b910820d662b22cdc2b831e7b3363"
+   "sha256": "983081b51318f9f66f28b2227d76e24a5ddda7e4d4abc9f1625943b2c50801a6"
   },
   "native/src/libslic3r/ChromaMatterMaterialDomain.hpp": {
-   "bytes": 888,
+   "bytes": 1147,
    "origin": "text",
-   "sha256": "90988299b38f154b63f7bbce505f617d1b53ed2c26ec07cf07a912c64f7a98d3"
+   "sha256": "6ba0bbaa7df46b234f7ac75c3ae20bc4fd00e914f8488151f4594e573bdfe688"
   },
   "native/src/libslic3r/ChromaMatterNativePaint.cpp": {
    "bytes": 101615,
@@ -6133,9 +6133,9 @@
    "sha256": "9fe3d3c080dc7168654914f6681a2b52d9c4f354f286cbe7937d9b72ae73a3f0"
   },
   "native/src/libslic3r/ColorLift/Lift.cpp": {
-   "bytes": 65578,
+   "bytes": 77874,
    "origin": "text",
-   "sha256": "dac9b508b78cf519be58cdc672429694f3e96a92672c66de0a51627f7fcf134f"
+   "sha256": "32d3a86e62da15fc760470467b54e2c5d5a3a776f790952901e58f2ab3339758"
   },
   "native/src/libslic3r/ColorLift/LocalRepair.inc": {
    "bytes": 29890,
@@ -6223,9 +6223,9 @@
    "sha256": "6bada9eaf39e9a04adb20a01fdf28a8d9cf66f9f4e2be06516a7deaf428ec3c0"
   },
   "native/src/libslic3r/ColorLift/Tighten.inc": {
-   "bytes": 15445,
+   "bytes": 17031,
    "origin": "text",
-   "sha256": "fc6d33061e4199015016fd8b136162e3295da08d7a7e28b18bdd54f8c9ae1092"
+   "sha256": "4ac3258c243403463444f59bcc1c877214057433cdf01b6f2c2dc5d9f159cd3b"
   },
   "native/src/libslic3r/ColorLift/UnionCoverage.inc": {
    "bytes": 5003,
@@ -6353,9 +6353,9 @@
    "sha256": "f0744a629b6dad71168679eb3088db91eef8d158873e62dfe5c70da5f1d3c474"
   },
   "native/src/libslic3r/GCode.cpp": {
-   "bytes": 592520,
+   "bytes": 599084,
    "origin": "text",
-   "sha256": "9e44e890747a2ccb89f9f664a50fa4d494da5dae5e9bc13ac94d1e634b9eeb6a"
+   "sha256": "3329ed145dd61924d43bd69311a0a3356b92885d57c035fee6911ba8ae6420cf"
   },
   "native/src/libslic3r/GCode.hpp": {
    "bytes": 35367,
@@ -6423,9 +6423,9 @@
    "sha256": "1aff5ef30af71240b8664dba1fadca814822358bc8740e6da9e41b7c0c4209a5"
   },
   "native/src/libslic3r/GCode/ShortWallReturn.hpp": {
-   "bytes": 8257,
+   "bytes": 19276,
    "origin": "text",
-   "sha256": "e537a6a4acae2f5eb70d713ba26d2c81a30f5d14ba5d903b49a439958d1bd2a9"
+   "sha256": "20c7e99182113be1269e4c8b8941207ebad98c8acd08d935d44e311d021cde37"
   },
   "native/src/libslic3r/GCode/SublayerPassScope.hpp": {
    "bytes": 1068,
@@ -6453,9 +6453,9 @@
    "sha256": "5fa229c686e6e4bcaf9a3eecbca40ef266e4b74cac3daab124e588a33ea72d9b"
   },
   "native/src/libslic3r/GCode/WipeTower2.cpp": {
-   "bytes": 264702,
+   "bytes": 267341,
    "origin": "text",
-   "sha256": "083bf2159970da51ade09a3bd9a5eaee5d0b14328c1ab6d8bf9d694bc85f9111"
+   "sha256": "a7cb1f6fcf6a9a429cf11aa4f80c9c93639551cd5cfd91cfc17a8c8d0aafcff4"
   },
   "native/src/libslic3r/GCode/WipeTower2.hpp": {
    "bytes": 24690,
@@ -6488,9 +6488,9 @@
    "sha256": "ad2735de00177fa02b0428587611014ac4e8f96d21d744ae7c76ced81e128140"
   },
   "native/src/libslic3r/GCodeWriter.hpp": {
-   "bytes": 13622,
+   "bytes": 13810,
    "origin": "text",
-   "sha256": "74ca9bf215fa169585c77670c172ede103535be56284d57fe903c0a2b3de7e0d"
+   "sha256": "9d02e1f5f4e65fb5ecfd32f81db6c8eda3633490e3f77c1db22763ae4f950c70"
   },
   "native/src/libslic3r/Geometry/MedialAxis.cpp": {
    "bytes": 36416,
@@ -6508,14 +6508,14 @@
    "sha256": "18d198750bcb02b4fd2f6c51237dc8b598f9319fc51a0fbef34e13dc54bdac8b"
   },
   "native/src/libslic3r/Layer.cpp": {
-   "bytes": 41180,
+   "bytes": 43217,
    "origin": "text",
-   "sha256": "a1f1cc4bfec3cc379d4e8020c9baab9bef65c297e62e6a723ce9d1e6f419d6f4"
+   "sha256": "a6d8926af5cfeb5b52a0fd3f9b507e830dabf14cd33195247298fcf0673c4140"
   },
   "native/src/libslic3r/Layer.hpp": {
-   "bytes": 17415,
+   "bytes": 17585,
    "origin": "text",
-   "sha256": "b8a62f60b7a2017c5c687f214740d397d7952ecb9697809dad39d8488608e884"
+   "sha256": "ef33b604f2fee0ae1bebaff1aa2f328a75195ecc8e909a929649de7362b206a4"
   },
   "native/src/libslic3r/LayerRegion.cpp": {
    "bytes": 64556,
@@ -6643,9 +6643,9 @@
    "sha256": "ed3a5b62c190c2f6d28bceda2de98148b9ae327421e72f8d6377c7d3d1f5c2c1"
   },
   "native/src/libslic3r/PrintConfig.cpp": {
-   "bytes": 477572,
+   "bytes": 477654,
    "origin": "text",
-   "sha256": "50b355bcea8a9089450463f7bba866fbe30599e192f48a4474aa6f80c79d7c10"
+   "sha256": "f54246ec2a56aec4be04b00c11f418210dd11a6d254f78999d086be1b8645c7e"
   },
   "native/src/libslic3r/PrintConfig.hpp": {
    "bytes": 93250,
@@ -6653,14 +6653,14 @@
    "sha256": "d3df140ac5107333ff51edeac295ce256f61a8fd1f8f093cab76fa57253b9e01"
   },
   "native/src/libslic3r/PrintObject.cpp": {
-   "bytes": 294534,
+   "bytes": 295303,
    "origin": "text",
-   "sha256": "9d30add7381cec5aea894e53fc3b958f0c7880cc36ca9c22f22567e1b5ebd178"
+   "sha256": "666bc4c3b9fb488ac454bb3e934dcce24f632f70ea7e892f2d6b6980d8e84ee1"
   },
   "native/src/libslic3r/PrintObjectSlice.cpp": {
-   "bytes": 320273,
+   "bytes": 320931,
    "origin": "text",
-   "sha256": "db36ce88f7f146ce4dedccd26f44d369db00522b095e1bee08250f85bbccc61f"
+   "sha256": "0923489cd1869aae032c7873a7bf0f4131f0f936a61ecde58eb7b00dac17af04"
   },
   "native/src/libslic3r/SSWCPProtocol.cpp": {
    "bytes": 7302,
@@ -6968,14 +6968,14 @@
    "sha256": "c05959f8bc13d98e36cef3ec304112ff8b916d0e5bd6c95a3955e3a0ed2451eb"
   },
   "native/src/slic3r/GUI/ChromaMatterLampModeUI.hpp": {
-   "bytes": 98065,
+   "bytes": 99054,
    "origin": "text",
-   "sha256": "4661d602a52d436290d2e0922d71fe97f4926a3b17eeb96a2723089d0dd5ff84"
+   "sha256": "372330bbfce1bb0ec981d0a52335acc3e8417ac8f4860bfe4da7d8d0a749059d"
   },
   "native/src/slic3r/GUI/ChromaMatterLayerStackUI.hpp": {
-   "bytes": 228241,
+   "bytes": 225819,
    "origin": "text",
-   "sha256": "701b3253095de1421e90c93cfa783cbfd27eafc3ee12ed4aea09ddb707233248"
+   "sha256": "7a07582c7ed6e3d69a92206aa28ce9a52f0a99ccc28b82e7328c088c4d4b26f8"
   },
   "native/src/slic3r/GUI/ChromaMatterLayerSummary.hpp": {
    "bytes": 1641,
@@ -7107,6 +7107,11 @@
    "origin": "text",
    "sha256": "a8f5bf73c64613f9cfbce5c4bbb9b10249bffc045fb183db2052e4e8e96d3ed3"
   },
+  "native/src/slic3r/GUI/ChromaMatterStudioFormNumber.hpp": {
+   "bytes": 13039,
+   "origin": "text",
+   "sha256": "09e52abc5ab9dcea9c26aa72d80110f6ec6ce8060ae3afeb4799eda548506eba"
+  },
   "native/src/slic3r/GUI/ChromaMatterStudioImportPage.hpp": {
    "bytes": 10616,
    "origin": "text",
@@ -7183,9 +7188,9 @@
    "sha256": "8442276f99416b9d571e5caf7623b2387045c06c280cff09ca73afc105bc6241"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioShell.hpp": {
-   "bytes": 224991,
+   "bytes": 227470,
    "origin": "text",
-   "sha256": "198274a244444d9d0948437a294df93651eeda19f0f0e29f627c2c4204a7a1a2"
+   "sha256": "51e816c4555081a6ac4c645bed3a1ba06b7af0391a04f0d62420925d9ce4130b"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioStructurePanel.hpp": {
    "bytes": 25963,
@@ -7458,9 +7463,9 @@
    "sha256": "5edc471bcce5c8d4c6d61a106a116e177b0f58ced31b9226191db1cd5c886c04"
   },
   "native/src/slic3r/GUI/Gizmos/ChromaMatterAutoPlaneUI.hpp": {
-   "bytes": 5551,
+   "bytes": 5404,
    "origin": "text",
-   "sha256": "74880457b07d12a880afcce27fcfb7ac1dd1c3ce367f3d62e41f832f6428d986"
+   "sha256": "f0042f3c30151c5b3d54a29f61966443abb18d5c412f27a33831bd2702e29f21"
   },
   "native/src/slic3r/GUI/Gizmos/ChromaMatterContourI18n.hpp": {
    "bytes": 73976,
@@ -7918,9 +7923,9 @@
    "sha256": "14b5a87498cbe3fe647f0dd0a542a2b761467c20892974ff3300223f467a6d80"
   },
   "native/src/slic3r/GUI/SnorcaMixLabApply.hpp": {
-   "bytes": 63965,
+   "bytes": 70060,
    "origin": "text",
-   "sha256": "f2c9a5f3d48e24d358f8650688bd6e76abd30ffa3c36b057d3578677d10b1317"
+   "sha256": "974df97488b990bd9a5a96614f5dcaf3eb029bb9cf0c57fe5666552ca9732011"
   },
   "native/src/slic3r/GUI/SnorcaMixLabBaselineOutput.hpp": {
    "bytes": 3024,
@@ -8378,9 +8383,9 @@
    "sha256": "4ff2c118ab63fd345ae6772cfe981621e2c74533f1d777d771f1d695fcbc0e8b"
   },
   "native/tests/cm_short_path_regression.hpp": {
-   "bytes": 12394,
+   "bytes": 21018,
    "origin": "text",
-   "sha256": "04c46656de0afc06435a8a9fb47a91941538a5c004623888e64befe25d819143"
+   "sha256": "ac0ce15fbf23438b81f8ca2c0b60e2a8fc8deb9e9a318cd6007544d867fbbd7f"
   },
   "native/tests/cm_stl_import_regression.hpp": {
    "bytes": 18463,
@@ -8755,5 +8760,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "147de9220aaa508a8cdebb9905e84ec1d8e05b288e0bc88295633b013eea30fb"
+ "sourceManifest": "cccb8a6f9e0df5f0e3c1bfbcd6bdeffc5fa0f8f02d0487ed3f038f6aa17f55b6"
 }

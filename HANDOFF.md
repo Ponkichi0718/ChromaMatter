@@ -1,5 +1,43 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 unified build, 2026-12-27
+
+The owner requested a three-platform build with the latest changes, using
+the public macOS 15 runner for Apple Silicon. This build-only branch keeps
+the reviewed workflow and the release, site and default branch in place.
+
+The two Mix Lab actions now prepare recipes and print settings together.
+Outer strokes are counted by continuous deposition. Unverified layer phase
+never supplies per-recipe color or order. On an eligible U1, many isolated
+strokes can trigger a local wall comparison. Clear coats and explicit wall
+overrides stay separate. The slicer also revises supported short returns,
+near-straight moves, travel and tool-change settings, hex tower paths,
+clear coat contact, cut search and empty segmentation work. The guide now
+distinguishes coating depth, layer pitch and mix scheduling.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+cccb8a6f9e0df5f0e3c1bfbcd6bdeffc5fa0f8f02d0487ed3f038f6aa17f55b6.
+Local tests covered Mix Lab decisions and undo, native return checks,
+slicing regressions, sample geometry and both interface languages.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/interface.json
+* ci/snorca13/changes/mix-lab-app.json
+* ci/snorca13/changes/mix-lab-tests.json
+* ci/snorca13/changes/native.json
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/changes/translations.json
+* ci/snorca13/changes/v13.json
+* ci/snorca13/guide.py
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 Apple Silicon build, 2026-12-26
 
 The owner requested a v1.3 build on a public macOS 15 runner. This
