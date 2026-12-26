@@ -39,6 +39,7 @@ material percentages and keeps the example values in their own guide.
 Model Studio records recipe edits, creation, merge and deletion in the
 project undo history. Recipes assigned to mixed shells stay protected.
 Refresh the recipe list explicitly when switching plates.
+Keep narrow clear walls in Classic with slope correction off.
 Plater.cpp and ChromaMatterStudioMaterialsPanel.hpp keep inactive recipes
 out of the print-channel numbering and identify the assigned shell recipe.
 The slicing code and build workflow remain unchanged.
@@ -47,7 +48,7 @@ procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-531fd60ddbad136ca4c85745e1ad8da19f65050e4ac553992deb8382ef2698dd.
+147de9220aaa508a8cdebb9905e84ec1d8e05b288e0bc88295633b013eea30fb.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,

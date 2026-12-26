@@ -6353,9 +6353,9 @@
    "sha256": "f0744a629b6dad71168679eb3088db91eef8d158873e62dfe5c70da5f1d3c474"
   },
   "native/src/libslic3r/GCode.cpp": {
-   "bytes": 592442,
+   "bytes": 592520,
    "origin": "text",
-   "sha256": "c6033d1d8b14deb0ae172a353f6d16535233b152f824865a01f169cdc1a736e8"
+   "sha256": "9e44e890747a2ccb89f9f664a50fa4d494da5dae5e9bc13ac94d1e634b9eeb6a"
   },
   "native/src/libslic3r/GCode.hpp": {
    "bytes": 35367,
@@ -6518,9 +6518,9 @@
    "sha256": "b8a62f60b7a2017c5c687f214740d397d7952ecb9697809dad39d8488608e884"
   },
   "native/src/libslic3r/LayerRegion.cpp": {
-   "bytes": 64010,
+   "bytes": 64556,
    "origin": "text",
-   "sha256": "7750233a871f057ae31aae3cae5246a44e8c8c8ce5fb2ddf4656145152d0a582"
+   "sha256": "ac073707759c3728f925afe28bf2a474ec18ee018c700935ebd84d9d17835d5d"
   },
   "native/src/libslic3r/LocalZOrderOptimizer.hpp": {
    "bytes": 7530,
@@ -8755,5 +8755,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "531fd60ddbad136ca4c85745e1ad8da19f65050e4ac553992deb8382ef2698dd"
+ "sourceManifest": "147de9220aaa508a8cdebb9905e84ec1d8e05b288e0bc88295633b013eea30fb"
 }
