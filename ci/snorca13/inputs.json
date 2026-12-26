@@ -6508,9 +6508,9 @@
    "sha256": "18d198750bcb02b4fd2f6c51237dc8b598f9319fc51a0fbef34e13dc54bdac8b"
   },
   "native/src/libslic3r/Layer.cpp": {
-   "bytes": 43217,
+   "bytes": 44353,
    "origin": "text",
-   "sha256": "a6d8926af5cfeb5b52a0fd3f9b507e830dabf14cd33195247298fcf0673c4140"
+   "sha256": "253827143654b13751a438530a0654fd6b382d1bd93b77776688176509913da8"
   },
   "native/src/libslic3r/Layer.hpp": {
    "bytes": 17585,
@@ -7023,9 +7023,14 @@
    "sha256": "e1bf954f9616fc6b80e1358eb7b3b8aeb4b9a4aedc28d18b96199abe40916e5b"
   },
   "native/src/slic3r/GUI/ChromaMatterPortableLibraryUI.hpp": {
-   "bytes": 21328,
+   "bytes": 26360,
    "origin": "text",
-   "sha256": "6bca8403755c4b2ab63199d758f0757a7de6ed9a77f9f75db9fb110f3db83d3f"
+   "sha256": "cd8bb8f043a23ec3697d1886be6b000b26a4bf0fa2e70ed5dfb124f8355bc714"
+  },
+  "native/src/slic3r/GUI/ChromaMatterPortableSpoolMatch.hpp": {
+   "bytes": 4435,
+   "origin": "text",
+   "sha256": "420cfff29ae18c3825ece42aca54703d85f4559986067a1fd0d9953e9c078727"
   },
   "native/src/slic3r/GUI/ChromaMatterPreviewLayout.hpp": {
    "bytes": 3342,
@@ -7188,9 +7193,9 @@
    "sha256": "8442276f99416b9d571e5caf7623b2387045c06c280cff09ca73afc105bc6241"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioShell.hpp": {
-   "bytes": 227470,
+   "bytes": 230672,
    "origin": "text",
-   "sha256": "51e816c4555081a6ac4c645bed3a1ba06b7af0391a04f0d62420925d9ce4130b"
+   "sha256": "eabe6692ee660c617ab0ff380a15d0864cec683ad45664a437be92f5d75f5ed2"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioStructurePanel.hpp": {
    "bytes": 25963,
@@ -7983,9 +7988,9 @@
    "sha256": "d40094a09e1cbd67588d9e14b0adc872fb6bbebffcb88e0f1ccf9e6929f63ef9"
   },
   "native/src/slic3r/GUI/SnorcaPaletteBatch.inc": {
-   "bytes": 7071,
+   "bytes": 7124,
    "origin": "text",
-   "sha256": "353fa828834e4439c0a5a329f7c0e5257580575a6445ce2c1a766b6105fc570d"
+   "sha256": "5c80c92e939fb85a248b0cb24d8353d18ea7b33c06e02453051358b973241dd1"
   },
   "native/src/slic3r/GUI/SnorcaPreviewPlate.hpp": {
    "bytes": 1251,
@@ -8760,5 +8765,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "cccb8a6f9e0df5f0e3c1bfbcd6bdeffc5fa0f8f02d0487ed3f038f6aa17f55b6"
+ "sourceManifest": "a1395847b325954f61f85a9c42875cdae76c17b3f7285db5d86ed6e14b3efc48"
 }

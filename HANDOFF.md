@@ -1,5 +1,41 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 contact and palette checks, 2026-12-27
+
+The owner requested a three-platform build with the latest changes, using
+the public macOS 15 runner for Apple Silicon. This build-only branch keeps
+the reviewed workflow and the release, site and default branch in place.
+
+The palette importer now pairs source colours with loaded slots using
+colour chips and hex values. For unlabelled profiles the dialog may
+suggest a single matching name, colour and transparency. All palette
+assignments still need review. Duplicate slots or transparency conflicts
+keep the confirm button disabled. Single-recipe auto-matching rules
+and the Mix Lab package remain unchanged. GTK uses native swatch buttons
+so that keyboard focus and scrolling keep the selected colour visible.
+
+The clear contact pass checks for bends, suspended strokes and changes
+of side near an open end. These features keep a longer run-in. A smooth
+wall can extend inward sooner. Limit the ramp in both directions.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+a1395847b325954f61f85a9c42875cdae76c17b3f7285db5d86ed6e14b3efc48.
+Local tests covered Mix Lab decisions and undo, native return checks,
+slicing regressions, sample geometry and both interface languages.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/interface.json
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/changes/v13.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 unified build, 2026-12-27
 
 The owner requested a three-platform build with the latest changes, using

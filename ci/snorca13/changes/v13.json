@@ -14422,6 +14422,40 @@
    224
   ]
  ],
+ "native/src/slic3r/GUI/ChromaMatterPortableSpoolMatch.hpp": [
+  [
+   0,
+   65
+  ],
+  "\n",
+  "// Suggest a row in the *interactive* palette dialog only. This never makes a\n",
+  "// spool identity claim. Product-bearing entries still require unique_slot.\n",
+  "inline unsigned palette_hint(const Json &m,const std::vector<Material> &slots)\n",
+  "{\n",
+  "    const auto value=[](const Json &j,const char *key){\n",
+  "        const auto it=j.find(key);\n",
+  "        return it!=j.end() && it->is_string()?normalize(it->get<std::string>()):std::string();\n",
+  "    };\n",
+  "    for(const auto &item:m.at(\"product\").items())\n",
+  "        if(!item.value().is_null() && (!item.value().is_string() || !normalize(item.value().get<std::string>()).empty()))return 0;\n",
+  "    const auto name=value(m,\"display_name\"),hex=value(m.at(\"display\"),\"hex\");\n",
+  "    if(name.empty() || hex.size()!=7 || hex.front()!='#' || hex.find_first_not_of(\"abcdef0123456789\",1)!=std::string::npos)return 0;\n",
+  "    const auto optical=value(m,\"optical_class\");\n",
+  "    unsigned match=0;\n",
+  "    for(size_t i=0;i<slots.size();++i){\n",
+  "        const Material &s=slots[i];\n",
+  "        if(hex!=normalize(s.hex) || name!=normalize(s.name) || !s.catalog_id.empty() ||\n",
+  "           optical!=normalize(s.optical_class))continue;\n",
+  "        if(match)return 0;\n",
+  "        match=unsigned(i+1);\n",
+  "    }\n",
+  "    return match;\n",
+  [
+   65,
+   66
+  ],
+  "}\n"
+ ],
  "native/src/slic3r/GUI/ChromaMatterPreviewLayout.hpp": [
   "// SPDX-License-Identifier: AGPL-3.0-only\n",
   "#ifndef slic3r_ChromaMatterPreviewLayout_hpp_\n",
@@ -22516,6 +22550,7 @@
   "    const auto add=[&](wxWindow *item,int proportion,int gap){\n",
   "        root->Add(item,proportion,wxLEFT|wxRIGHT|wxBOTTOM|wxEXPAND,dlg.FromDIP(gap));};\n",
   "    auto *header=new wxStaticText(&dlg,wxID_ANY,wxString::Format(\n",
+  "        count==1?text(\"%u mix    /    %u new    /    %u already in the project\",\"%u 配合　／　追加 %u 色　／　登録済み %u 色\"):\n",
   "        text(\"%u mixes    /    %u new    /    %u already in the project\",\"%u 配合　／　追加 %u 色　／　登録済み %u 色\"),\n",
   "        count,unsigned(batch.appended),count-unsigned(batch.appended)));\n",
   "    header->SetFont(header->GetFont().Bold().Larger());\n",
@@ -22553,8 +22588,8 @@
   "    }\n",
   "    add(list,1,12);\n",
   "    auto *note=new wxStaticText(&dlg,wxID_ANY,text(\n",
-  "        \"Add these colours to the plate, then choose a swatch in Paint. Existing paint, layer order, offsets and coat settings stay as they are.\",\n",
-  "        \"このプレートのパレットに追加します。ペイントで色を選んで塗れます。現在の塗装、積み順、突出、コート設定は変わりません。\"));\n",
+  "        \"Adds these swatches to Paint.\\nCurrent paint, layer order, offsets and coat settings stay the same.\",\n",
+  "        \"ペイントの色見本に追加します。\\n今の塗装、積み順、突出、コート設定は変わりません。\"));\n",
   "    note->Wrap(dlg.FromDIP(682));add(note,0,14);\n",
   "    auto *buttons=dlg.CreateStdDialogButtonSizer(wxOK|wxCANCEL);\n",
   "    root->Add(buttons,0,wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND,dlg.FromDIP(12));\n",
