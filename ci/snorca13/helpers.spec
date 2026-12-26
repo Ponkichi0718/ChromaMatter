@@ -1,4 +1,4 @@
-"""Freeze the three v1.3 beta helpers as nested Apple Silicon applications."""
+"""Freeze the three v1.3 helpers as nested Apple Silicon applications."""
 from pathlib import Path
 import importlib.metadata
 import os

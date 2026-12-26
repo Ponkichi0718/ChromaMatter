@@ -8,7 +8,7 @@ src="$root/cm-build/app/src/Snapmaker_Orca.app"
 app="$root/package/Snorca CM.app"
 res="$app/Contents/Resources"
 extras="$root/extras"
-artifact="Snorca-CM-v1.3-beta-macos-arm64-app.zip"
+artifact="Snorca-CM-v1.3-macos-arm64-app.zip"
 test "$(uname -m)" = arm64
 test -d "$src"
 test ! -e "$app"
@@ -38,6 +38,7 @@ for resource in i18n/ja/Snapmaker_Orca.mo chromamatter/filament-catalogue.json G
     images/ms_diagram_studio_handoff_en_dark.png images/ms_diagram_studio_handoff_ja_dark.png printers/ams_load.gcode printers/ams_unload.gcode; do
   test -s "$res/$resource" || { echo "Required resource not found: $resource" >&2; exit 1; }
 done
+python "$ci/guide.py" "$res/Guide"
 python "$GITHUB_WORKSPACE/ci/snorca13/runtime.py" "$root" "$res"
 lipo "$res/snapmaker_control_macos_arm64" -verify_arch arm64
 test -x "$res/snapmaker_control_macos_arm64"
@@ -72,9 +73,10 @@ app=Path(sys.argv[1])
 info=plistlib.loads((app/"Contents/Info.plist").read_bytes())
 assert app.name == "Snorca CM.app"
 assert info["CFBundleDisplayName"] == info["CFBundleName"] == "Snorca CM"
-assert "Snorca CM v1.3β".encode("utf-8") in (app/"Contents/MacOS"/info["CFBundleExecutable"]).read_bytes()
+program = (app/"Contents/MacOS"/info["CFBundleExecutable"]).read_bytes()
+assert b"Snorca CM v1.3" in program and "Snorca CM v1.3β".encode("utf-8") not in program
 for language in ("ja","en"):
-    assert "Snorca CM" in (app/f"Contents/Resources/Guide/index-{language}.html").read_text(encoding="utf-8")
+    assert "Snorca CM v1.3" in (app/f"Contents/Resources/Guide/index-{language}.html").read_text(encoding="utf-8")
 PY
 codesign --force --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app" 2>"$root/artifacts/codesign.txt" || {
@@ -102,5 +104,6 @@ cp "$root/checks/importer/SMOKE_RESULT.json" "$root/artifacts/IMPORTER.json"
 cp "$root/checks/editor/summary.json" "$root/artifacts/EDITOR.json"
 cp "$root/checks/root-fit/summary.json" "$root/artifacts/CUT_HELPER.json"
 python "$ci/regression.py" "$app/Contents/MacOS/Snapmaker_Orca" "$root"
+python "$ci/wedge.py" "$app/Contents/MacOS/Snapmaker_Orca" "$root"
 python "$ci/observe_window.py" "$app" "$root/artifacts"
 python "$ci/build_record.py" "$root/artifacts"

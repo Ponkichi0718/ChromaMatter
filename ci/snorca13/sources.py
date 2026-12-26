@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 BASE = 'https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/'
 UPSTREAM = 'https://codeload.github.com/Snapmaker/OrcaSlicer/tar.gz/'
 CONNECT = 'https://github.com/Snapmaker/snapmaker_control/releases/download/'
-VERSION = '1.3.0-beta'
+VERSION = '1.3.0'
 DIRECTORIES = ('native/', 'helpers/', 'tools/')
 
 

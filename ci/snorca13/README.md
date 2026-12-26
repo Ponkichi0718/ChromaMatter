@@ -1,6 +1,6 @@
-# Snorca CM v1.3 beta for Apple Silicon
+# Snorca CM v1.3 for Apple Silicon
 
-This branch produces an Actions build of Snorca CM with Mix Lab 1.10.1.
+This branch produces an Actions build of Snorca CM with Mix Lab 1.11.0.
 Use macOS 15 or later on Apple Silicon. The build has an ad-hoc signature
 and no Apple notarization. The workflow can read the repository and cannot
 publish a release. Download the ZIP from a successful run and check the
@@ -31,7 +31,7 @@ before the build and does not install the application.
   without committing source archives or vendor executables. The artwork
   files are the original application icons and built-in interface examples.
 * `inputs.json` fixes the hashes for changed files and the final sorted
-  inventory. The verification includes all 17,422 build inputs before
+  inventory. The verification includes all 17,481 build inputs before
   normalizing line endings on third-party patches. The native compiler
   cache is keyed by the input list and the Apple toolchain.
 * `regression.py` creates its test walls from dimensions and uses the
@@ -42,6 +42,18 @@ before the build and does not install the application.
   An extracted ZIP must show the editor on a clean launch, with the cube,
   and when reopening the saved profile. Each process must exit normally
   when asked to quit. A window size alone is insufficient.
+
+* The Japanese and English offline guides include a new section on
+  transparent walls and the role of substrate contact. The previous
+  illustrated reference remains available at its original anchors.
+* The coating check builds a sloped face on a procedural coupon. It
+  samples toolpaths for both mixed materials across three sections and
+  15 layers. It compares two unpainted coupons with identical material
+  assignments, one with a pending sublayer setting. See COAT_CHECK.json
+  for the toolpath widths and estimated overlap in millimetres. A second
+  series checks the actual Z moves in both passes of a clear layer with
+  a solid or mixed interior and the lower bound on nozzle layer height.
+  The two passes follow the same contour. The inner recipe is retained.
 
 Use the application only after checking the printer, material assignments
 and slicing settings. Printer communication and physical output are outside

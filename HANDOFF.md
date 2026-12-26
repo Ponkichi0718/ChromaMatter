@@ -1,5 +1,51 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 Apple Silicon build, 2026-12-26
+
+The owner requested a v1.3 build on a public macOS 15 runner. This
+build branch carries the workflow and the corresponding source edits.
+It keeps the published releases, tags, web site and default branch in
+place. Publication is a separate decision.
+
+The build retains mixed sublayers when applying a clear coat. A separate,
+optional two-pass setting lets the clear perimeter use shorter steps on
+eligible layers. The new guides cover thickness, contact and pitch.
+The workflow packages Mix Lab 1.11.0, checks the recovered files, slices
+procedural coupons and checks the extracted application on the runner.
+
+Local reconstruction matched all 17,481 common source entries and
+15 runtime-only resources. The expected sorted input digest is
+273e9d6f6fa7f0ce8811248b12b1e6a2c4503998e1be490276214a41c78fea3b.
+The local checks of the algorithm used Windows and Linux, with manual
+UI trials on Windows. These checks do not qualify the new Mac binary.
+Next, inspect the CI build record, ad-hoc signature, window observations,
+round trips and coat test results. Keep all private workspaces, user models,
+profiles, build output and detailed test evidence outside this branch.
+The job neither notarizes nor publishes the application and never sends
+jobs to a printer. Do not promote it without checking the artifacts.
+
+Files changed in addition to this handoff
+
+* .github/workflows/snorca-cm-v13-apple-silicon.yml
+* ci/snorca13/README.md
+* ci/snorca13/build_record.py
+* ci/snorca13/changes/interface.json
+* ci/snorca13/changes/mix-lab-app.json
+* ci/snorca13/changes/mix-lab-tests.json
+* ci/snorca13/changes/native.json
+* ci/snorca13/changes/resources.json
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/changes/v13.json
+* ci/snorca13/guide-note.txt
+* ci/snorca13/guide.py
+* ci/snorca13/helpers.spec
+* ci/snorca13/inputs.json
+* ci/snorca13/observe_window.py
+* ci/snorca13/package.sh
+* ci/snorca13/runtime.py
+* ci/snorca13/sources.py
+* ci/snorca13/wedge.py
+
 ## Snorca CM v1.3 beta Apple Silicon build, 2026-12-18
 
 The owner requested an Apple Silicon build in this public repository.

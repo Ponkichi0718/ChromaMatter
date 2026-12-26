@@ -129,7 +129,7 @@ def observe(bundle, output, work):
             output.resolve() != Path(os.environ["RUNNER_TEMP"]).resolve() / "snorca13/artifacts"):
         raise ValueError("Observation requires a disposable hosted Mac")
     # Validate the same ZIP a user would extract, including symlinks.
-    package = output / "Snorca-CM-v1.3-beta-macos-arm64-app.zip"
+    package = output / "Snorca-CM-v1.3-macos-arm64-app.zip"
     subprocess.run(["ditto", "-x", "-k", str(package), str(work)], check=True, timeout=120)
     bundle = work / bundle.name
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(bundle)], check=True, timeout=90)

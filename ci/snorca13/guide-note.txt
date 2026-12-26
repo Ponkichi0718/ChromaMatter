@@ -1,3 +1,9 @@
-Snorca CM v1.3β + Mix Lab  ·  macOS 15+  /  Apple Silicon
-使い方はアプリ内の Guide/index-ja.html を参照してください。
-For instructions, see Guide/index-en.html inside the application resources.
+Snorca CM v1.3  +  Mix Lab 1.11.0  ·  macOS 15+  /  Apple Silicon
+
+アプリに同梱した Guide/index-ja.html で「透明コート」を開くと、
+均一化・密着補助・積層ピッチ・スライス後の確認を断面図で見られます。
+このアプリはアドホック署名のみで、Appleの公証は受けていません。
+
+Open the Clear coat section in Guide/index-en.html for the section
+drawings, the two wall controls, layer heights and Preview.
+This app has an ad hoc signature and has not been notarized by Apple.

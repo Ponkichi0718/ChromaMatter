@@ -21,7 +21,10 @@ for k,entry in files.items():
   p=res/k.removeprefix('native/resources/')
   ix[p.relative_to(res).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
   assert ix[p.relative_to(res).as_posix()]==entry['sha256']
-assert len(ix)==334 and not list(res.glob('snapmaker_control_windows*'))
+assert len(ix)==347 and not list(res.glob('snapmaker_control_windows*'))
+packaged={p.relative_to(res).as_posix() for p in (res/'snorca-mixlab').rglob('*') if p.is_file()}
+assert packaged==set(ix)
+assert 'Mix Lab v1.11.0' in (res/'snorca-mixlab/app/NOTICE.txt').read_text(encoding='utf-8')
 assert (res/'web/flutter_web/version.json').read_bytes()==(root/'connect/web/flutter_web/version.json').read_bytes()
 ix[cli]=hashlib.sha256((res/cli).read_bytes()).hexdigest()
 (root/'artifacts/FEATURES.json').write_text(json.dumps(ix,indent=2))
