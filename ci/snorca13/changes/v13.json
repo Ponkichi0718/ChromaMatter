@@ -14127,15 +14127,15 @@
   "            }\n",
   "            const auto &coat = saved->coated_recipe;\n",
   "            if (coat.enabled()) {\n",
-  "                auto composite=wxString::Format(tr(\"F%u core · %.2f mm mixed shell on selected paint\",\n",
-  [
-   133,
-   134
-  ],
-  "                    const auto clear=coat_text(effective);\n",
-  "                    if (!clear.empty()) composite += \"\\n\" + clear;\n",
-  "                    return composite;\n",
-  "                }\n",
+  "                const auto *height=effective.option<ConfigOptionFloat>(\"layer_height\");\n",
+  "                wxString composite=wxString::Format(tr(\"Core F%u\",\"芯 F%u\"),coat.core_slot);\n",
+  "                if (height && height->value>0. && std::isfinite(height->value))\n",
+  "                    composite+=wxString::Format(\"   Z %g mm\",height->value);\n",
+  "                composite+=wxString::Format(tr(\"\\nMixed shell %.2f mm deep\",\"\\n薄層外皮　厚み %.2f mm\"),coat.thickness_mm);\n",
+  "                const auto clear=coat_text(effective);\n",
+  "                if (!clear.empty()) composite += \"\\n\" + clear;\n",
+  "                return composite;\n",
+  "            }\n",
   "            wxString summary = tr(\"Sublayer mixing\", \"薄層混色\");\n",
   "            const unsigned count = ChromaMatterLayerSummary::paired_count(*saved);\n",
   "            if (count == 1)\n",
@@ -14436,9 +14436,20 @@
    0,
    20
   ],
-  "struct Band { wxColour colour; double fraction; bool second_layer = false; };\n",
+  "struct Band {\n",
+  "    wxColour colour;\n",
+  "    double fraction;\n",
+  "    bool second_layer = false;\n",
+  "    // Only a one-colour core spans the entire height next to the mixed bands.\n",
+  "    wxColour core_colour{};\n",
+  "};\n",
   [
    21,
+   25
+  ],
+  "    wxString clear_summary;\n",
+  [
+   25,
    32
   ],
   "    unsigned base_channel=0;\n",
@@ -15274,8 +15285,19 @@
   "        m_stack_title = title;\n",
   [
    242,
+   244
+  ],
+  "        auto *top_label = m_stack_top = make_text(m_thin, tr(\"Top · printed last\", \"上側・最後に重ねる\"));\n",
+  [
+   245,
+   248
+  ],
+  "        auto *bottom_label = m_stack_bottom = make_text(m_thin, tr(\"Bottom · printed first\", \"下側・最初に敷く\"));\n",
+  [
+   249,
    328
   ],
+  "            m_mixed_shell_graph=false;\n",
   "            m_guide_title->SetLabel(tr(\"Review the sublayer stack\", \"色の積み方を確認\"));\n",
   [
    329,
@@ -15283,20 +15305,41 @@
   ],
   "            m_raw_note = tr(\"The diagram shows the requested stack. If a colour is too thin for one layer, check the two-layer option on the right. Inspect the actual paths after slicing.\",\n",
   "                            \"断面は設定の目安です。1層で薄すぎる色は「2層で配分」を確認してください。実際の経路はスライス後に確認できます。\");\n",
+  "            m_plain_steps=m_raw_guide;\n",
+  "            m_plain_note=m_raw_note;\n",
   [
    333,
    367
   ],
   "        const bool paired = !bands.empty() && bands.back().second_layer;\n",
-  "        m_stack_title->SetLabel(paired ? tr(\"Two layers · A then B\",\"2層の断面　A → B\") :\n",
+  "        const bool shell = !paired && !bands.empty() && bands.front().core_colour.IsOk();\n",
+  "        if (shell!=m_mixed_shell_graph) {\n",
+  "            m_mixed_shell_graph=shell;\n",
+  "            m_guide_title->SetLabel(shell ? tr(\"One painted region, two roles\",\"塗った範囲を芯と外皮に分ける\") :\n",
+  "                                             tr(\"Review the sublayer stack\",\"色の積み方を確認\"));\n",
+  "            m_raw_guide=shell ? tr(\"1. Pick the painted region.\\n2. Choose a core filament and a shell mix.\\n3. Set the shell depth and apply.\",\n",
+  "                \"1. 塗り色で範囲を指定します。\\n2. 芯の材料と外皮の配合を選びます。\\n3. 外皮の厚さを決めて適用します。\") : m_plain_steps;\n",
+  "            m_raw_note=shell ? tr(\"Depth sets how far the shell reaches inward. The mix divides one layer vertically. The diagram shows the Z steps. Check the actual widths in Preview.\",\n",
+  "                \"外皮の厚さは表面から内側への距離です。配合で1層を上下に分けます。図は高さの目安です。実際の幅はプレビューで確認してください。\") : m_plain_note;\n",
+  "        }\n",
+  "        m_stack_top->SetLabel(shell ? tr(\"Core (left)   /   Mixed shell (right)\",\"左は芯　右は混色の外皮\") :\n",
+  "                                      tr(\"Top · printed last\", \"上側・最後に重ねる\"));\n",
+  "        m_stack_bottom->SetLabel(shell ? tr(\"Shell order runs from bottom to top.\",\"外皮は下から順に積みます。\") :\n",
+  "                                         tr(\"Bottom · printed first\", \"下側・最初に敷く\"));\n",
+  "        m_stack_title->SetLabel(shell ? tr(\"One layer · core and mixed shell\",\"1層の断面・芯と薄層外皮\") : paired ? tr(\"Two layers · A then B\",\"2層の断面　A → B\") :\n",
   "                                         tr(\"This recipe · one layer in cross-section\",\"選んだ配合・1層の断面\"));\n",
-  "        m_columns_label->SetLabel(paired ? tr(\"Material and thickness by layer\",\"層ごとの材料と厚さ\") :\n",
+  "        m_columns_label->SetLabel(shell ? tr(\"Shell shares and Z steps\",\"外皮の配合率と積層ピッチ（Z）\") : paired ? tr(\"Material and thickness by layer\",\"層ごとの材料と厚さ\") :\n",
   "            tr(\"Slot   Share   Thickness   Bottom → top Z\",\"材料    体積比    要求厚さ    底 → 上端Z\"));\n",
   [
    367,
    373
   ],
-  "        const int bar = paired ? FromDIP(34) : 0;\n",
+  "        const int bar = paired ? FromDIP(34) : shell ? size.x/2 : 0;\n",
+  "        if (shell) {\n",
+  "            dc.SetBrush(wxBrush(bands.front().core_colour));\n",
+  "            dc.SetPen(*wxTRANSPARENT_PEN);\n",
+  "            dc.DrawRectangle(0,0,bar-std::max(1,FromDIP(2)),size.y);\n",
+  "        }\n",
   [
    373,
    378
@@ -15332,8 +15375,15 @@
   "            tr(\"Choose a method and review its settings.\", \"方式と設定を確認してください。\");\n",
   [
    411,
-   512
+   506
   ],
+  "    bool m_normal_subdivision=false, m_mixed_shell_graph=false;\n",
+  "    wxString m_plain_steps, m_plain_note;\n",
+  [
+   507,
+   511
+  ],
+  "    wxStaticText *m_table=nullptr, *m_stack_top=nullptr, *m_stack_bottom=nullptr;\n",
   "    wxStaticText *m_columns_label=nullptr, *m_stack_title=nullptr;\n",
   [
    513,
@@ -15371,8 +15421,26 @@
   "        };\n",
   [
    75,
-   182
+   90
   ],
+  "        if (form.coat.enabled && !form.settings.composite.enabled()) {\n",
+  "            form.clear_summary=wxString::Format(text(\"Clear F%u   %.2f mm thick\\n\",\"透明 F%u　厚み %.2f mm\\n\"),\n",
+  "                unsigned(form.coat.slot),form.coat.thickness_mm)\n",
+  "                + SnorcaCoatGuide::pitch_text(cfg,int(form.coat.slot),form.coat.half_pitch,true)\n",
+  "                + text(\"\\nChange coat pitch in Structure → Clear coat.\",\n",
+  "                       \"\\n透明のピッチは「構造」のコート調整で変更します。\");\n",
+  "        }\n",
+  [
+   90,
+   166
+  ],
+  "                        form.shell_rows.push_back({channel,std::move(effective),edit_ids.count(row->stable_id)!=0});\n",
+  [
+   167,
+   180
+  ],
+  "            }\n",
+  "        }\n",
   "        form.base_channel=plain_base(object,count);\n",
   "        if(form.base_channel) {\n",
   "            const auto &usage=object.volumes.front()->mmu_segmentation_facets.get_data().used_states;\n",
@@ -15383,10 +15451,8 @@
   "                if(!form.base_choices.count(form.base_channel)) form.base_channel=0;\n",
   "                else for(unsigned i=1;i<=count && i<usage.size();++i)\n",
   "                    if(!usage[i]) form.base_choices.insert(i);\n",
-  "            }\n",
-  "        }\n",
   [
-   182,
+   180,
    188
   ],
   "        form.commit_reviewed=[host,target,cfg,count,plain_base,base=form.base_channel,allowed=form.base_choices](const Thin::Settings &settings,unsigned coat_slot,double coat_mm,bool weave_confirmed,uint64_t edited_recipe,unsigned base_change,std::string &reason) {\n",
@@ -15409,6 +15475,38 @@
   "            }\n",
   [
    203,
+   234
+  ],
+  "            // A normal sublayer stack can sit under a separately configured clear coat.\n",
+  "            // Check the proposed settings before opening Undo or mutating the project.\n",
+  "            // The copy also needs named materials for imported multi-part objects.\n",
+  "            if (!settings.composite.enabled() && ChromaMatterTransparentShell::options(cfg).enabled &&\n",
+  "                (previous.empty() || !Thin::decode(previous).composite.enabled())) {\n",
+  "                auto proposal=cfg;\n",
+  "                proposal.apply(next_object);\n",
+  "                Model scratch;\n",
+  "                for (const auto *volume:selected->volumes) {\n",
+  "                    if (!volume || volume->material_id().empty() || scratch.get_material(volume->material_id())) continue;\n",
+  "                    const auto *material=volume->material();\n",
+  "                    if (!material) {\n",
+  "                        reason=into_u8(text(\"A material is missing. Check Materials before applying.\",\n",
+  "                                           \"材料が見つかりません。材料画面で割り当てを確認してください。\"));\n",
+  "                        return false;\n",
+  "                    }\n",
+  "                    scratch.add_material(volume->material_id(),*material);\n",
+  "                }\n",
+  "                auto *sample=scratch.add_object(*selected);\n",
+  "                sample->config.assign_config(next_object);\n",
+  "                try {\n",
+  "                    ChromaMatterTransparentShell::validate_configuration(proposal,*sample);\n",
+  "                } catch (const std::exception &ex) {\n",
+  "                    reason=into_u8(text(\"Check the clear coat in Structure.\\n\",\"「構造」で透明コートを確認してください。\\n\")\n",
+  "                                   + ChromaMatterErrorUI::message(ex.what()));\n",
+  "                    return false;\n",
+  "                }\n",
+  "            }\n",
+  [
+   234,
    262
   ]
  ],

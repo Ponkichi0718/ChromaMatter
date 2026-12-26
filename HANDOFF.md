@@ -26,12 +26,26 @@ and the native regression test.
 The Mac check opens two independent empty profiles in addition to the
 sample and a saved profile. It records when each main window is visible
 and requires normal exit on all four launches from the extracted ZIP.
+In the Mix Mode sublayer editor, a retained clear coat now shows its own
+pitch next to the material settings. Editing the mix keeps this coat
+and checks the proposed slots before committing. The core and mixed
+shell diagram shows both regions, including the shell mix, material
+shares and Z steps. Original paint marks the selected region.
+The interface changes are in ChromaMatterStudioSublayer.inc,
+ChromaMatterStudioSublayerPanel.hpp, ChromaMatterStudioCompositeDialog.hpp,
+ChromaMatterStudioMixDialog.hpp, ChromaMatterPlateStructureSummary.hpp,
+Plater.cpp and MixedFilamentDialog.cpp. The recipe editor shows live
+material percentages and keeps the example values in their own guide.
+Model Studio records recipe edits and creation in the project undo history.
+Plater.cpp and ChromaMatterStudioMaterialsPanel.hpp keep inactive recipes
+out of the print-channel numbering and identify the assigned shell recipe.
+The slicing code and build workflow remain unchanged.
 The workflow packages Mix Lab 1.11.0, checks the recovered files, slices
 procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-43a474ce1d994d2e9b5f13d73370b9c05b2b3dc042b20c270296bb1c5d6c8049.
+a8005253b75c6efeb723e616223ef5a87bb48ef72665642b191b44e4f97a069a.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,

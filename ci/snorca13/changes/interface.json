@@ -8392,9 +8392,23 @@
    71,
    85
   ],
-  "        auto *mix_note=new wxStaticText(m_recipe_details,wxID_ANY,tr(\"Import a palette for Paint. Open mixed recipes to replace an existing colour.\",\"色を増やすにはパレットを読み込みます。既存色の差し替えは混色レシピから行えます。\"));\n",
   [
-   86,
+   87,
+   139
+  ],
+  "            if(action==Action::Merge&&!found->virtual_id)return false;\n",
+  [
+   139,
+   176
+  ],
+  "        // Never leave another project's recipe names, swatches or shares in view.\n",
+  "        m_selected=0;m_snapshot={};\n",
+  "        m_snapshot.reason=tr(\"The selection changed. Choose Refresh to load the current plate.\",\n",
+  "                             \"対象が変わりました。「再取得」で今のプレートの配合を表示します。\");\n",
+  "        m_recipes->DeleteAllItems();\n",
+  "        set_notice(tr(\"Refresh materials for this plate.\",\"「再取得」で材料を更新してください。\"));\n",
+  [
+   177,
    405
   ],
   "        wxWindowUpdateLocker lock(m_recipes);\n",
@@ -8427,11 +8441,42 @@
   "            m_recipes->SetItem(row,2,recipe.shares);\n",
   [
    408,
+   419
+  ],
+  "        const auto *recipe=selected_recipe();\n",
+  "        wxString details=recipe?recipe->description+\"\\n\\n\"+m_snapshot.reason:m_snapshot.reason;\n",
+  "        if(m_snapshot.can_create||(recipe&&recipe->can_edit))\n",
+  "            details+=tr(\"\\n\\nImport a palette to add paint colours.\\nImport a recipe to replace a colour.\",\n",
+  "                        \"\\n\\n色を増やす → パレットを読み込む\\n色を替える → 混色レシピを読み込む\");\n",
+  "        m_recipe_text->ChangeValue(details);\n",
+  "        m_recipe_text->ShowPosition(0);\n",
+  [
+   420,
+   426
+  ],
+  "            recipe&&(item.first==Action::Edit?recipe->can_edit:recipe->can_remove&&(item.first!=Action::Merge||recipe->virtual_id!=0))));\n",
+  [
+   427,
    484
   ],
   "        m_merge_tab = tile(materials, tr(\"Merge filaments\", \"材料を統合\"), \"filament_merge\", [this] { open_physical_editor(true); });\n",
   [
    485,
+   493
+  ],
+  "        auto *save = library_tile(files, LibraryAction::SaveLibrary, tr(\"Save\", \"保存\"), \"library_save\");\n",
+  [
+   494,
+   495
+  ],
+  "        auto *load = library_tile(files, LibraryAction::LoadLibrary, tr(\"Load\", \"読み込む\"), \"library_load\");\n",
+  [
+   496,
+   503
+  ],
+  "        library_tile(materials, LibraryAction::Compare, tr(\"Top 3\", \"近い材料\"), \"swatch\");\n",
+  [
+   504,
    523
   ],
   "        m_merge_tab->SetToolTip(has_slot ? tr(\"Redirect one filament to another across this plate. Preview affected models before applying.\",\"このプレート全体で1つの材料を別の材料にまとめます。反映前に対象モデルを確認できます。\") : select_first);\n",
@@ -11920,6 +11965,12 @@
  "native/src/slic3r/GUI/ChromaMatterStudioSublayerPanel.hpp": [
   [
    0,
+   18
+  ],
+  "    wxStaticText *m_pair_scope, *m_clear_pitch, *m_mapping;\n",
+  "    ChromaMatterStudioFormButton *m_edit_shell;\n",
+  [
+   19,
    22
   ],
   "    wxCheckBox *m_paired;\n",
@@ -12008,6 +12059,37 @@
   "            \"複合仕上げや配合指定の芯と外皮では、継ぎ目分散、傾斜と曲面の補正、手動の突出量は適用されません。\"));\n",
   [
    147,
+   201
+  ],
+  "        if (m_form.coat.enabled && !m_form.settings.composite.enabled() && !m_composite.enabled()) {\n",
+  "            const auto clear = m_form.coat.slot;\n",
+  "            if (value.core_slot == clear || Thin::fixed_fractions(shell_row()->source,m_form.colours.size()).count(clear))\n",
+  "                return wxString::Format(text(\"F%u is reserved for the clear coat. Choose other filaments for the core and shell.\",\n",
+  "                    \"F%u は透明コート専用です。芯と混色外皮には別の材料を選んでください。\"),unsigned(clear));\n",
+  "        }\n",
+  [
+   201,
+   253
+  ],
+  "        m_paint = choice(text(\"Painted region (original mix)\",\"範囲を指定する塗り色（元の配合）\"));\n",
+  [
+   254,
+   273
+  ],
+  "        label(p,s,text(\"Shell depth from the surface (mm)\",\"表面からの外皮の厚さ (mm)\"));\n",
+  [
+   274,
+   303
+  ],
+  "            if (m_coated->GetValue() && !m_scope->GetSelection() && m_paint->GetSelection()!=wxNOT_FOUND)\n",
+  "                m_example->SetSelection(m_paint->GetSelection());\n",
+  [
+   303,
+   307
+  ],
+  "            if (!m_scope->GetSelection()) m_example->SetSelection(m_paint->GetSelection());\n",
+  [
+   307,
    320
   ],
   "    wxString explain(const Recipe &row,const Thin::Settings &settings,const std::exception &e) {\n",
@@ -12128,14 +12210,50 @@
   "        m_order_scope->SetLabel(scope>0 ?\n",
   "            wxString::Format(text(\"For recipe #%u only.\",\"配合 #%u の順序だけを変更します。\"),m_form.rows.at(size_t(scope-1)).channel) :\n",
   "            text(\"Shared order for this plate.\",\"プレート共通の順序を変更します。\"));\n",
+  "        m_clear_pitch->Show(!m_form.clear_summary.empty() && !m_composite.enabled());\n",
   [
-   402,
+   403,
+   409
+  ],
+  "        const bool painted = index >= 0 && m_coated->GetValue() && index == m_paint->GetSelection();\n",
+  "        m_preview_recipe->Show(scope == 0 && (!painted || m_form.rows.size() > 1));\n",
+  "        m_mapping->Show(painted);\n",
+  "        if (painted) {\n",
+  "            const unsigned channel=m_form.rows[size_t(index)].channel;\n",
+  "            const auto note = value.coated_recipe.core_slot && shell ?\n",
+  "                wxString::Format(text(\"Paint #%u → core F%u + shell #%u\",\"塗り色 #%u → 芯 F%u ＋ 外皮 #%u\"),\n",
+  "                                 channel,value.coated_recipe.core_slot,shell->channel) :\n",
+  "                wxString::Format(text(\"Paint #%u sets the region\",\"塗り色 #%u で範囲を指定\"),channel);\n",
+  "            m_mapping->SetLabel(note);\n",
+  "            m_mapping->SetToolTip(text(\"The original mix selects the area. The shell recipe sets the material shares.\",\n",
+  "                \"塗り色は範囲の目印です。外側に積む割合は外皮の配合で決まります。\"));\n",
+  "        }\n",
+  "        m_edit->SetLabel(painted ? text(\"Edit original paint mix…\",\"元の塗り色を編集…\") :\n",
+  "                                  text(\"Edit recipe in Materials…\",\"材料画面で配合を編集…\"));\n",
+  "        m_edit_shell->Show(painted && shell);\n",
+  "        m_edit_shell->Enable(painted && shell && shell->editable);\n",
+  "        m_edit_shell->SetToolTip(m_edit_shell->IsEnabled() ?\n",
+  "            text(\"Edit the mix used for the shell in Materials.\",\"材料画面で外皮に使う配合を編集します。\") :\n",
+  "            text(\"This mix is managed by its source palette.\",\"元パレットが管理する配合です。\"));\n",
+  [
+   409,
+   425
+  ],
+  [
+   427,
    451
   ],
-  "                    details = wxString::Format(text(\"Core F%u · Z %g mm\\nShell depth %.2f mm\\nShell Z by material\\n\",\"内部 F%u　Z %g mm\\n外皮の厚み %.2f mm\\n外皮の積層ピッチ（Z）\\n\"),\n",
-  "                        value.coated_recipe.core_slot, double(m_form.height),value.coated_recipe.thickness_mm);\n",
+  "                    details = wxString::Format(text(\"Core F%u    Z %g mm\\nShell #%u    %.2f mm deep\\n\",\"芯 F%u　Z %g mm\\n外皮 #%u　厚み %.2f mm\\n\"),\n",
+  "                        value.coated_recipe.core_slot, double(m_form.height),shell.channel,value.coated_recipe.thickness_mm);\n",
+  "                    const wxColour core(wxString::FromUTF8(m_form.colours.at(value.coated_recipe.core_slot-1)));\n",
   [
    453,
+   456
+  ],
+  "                        details += wxString::Format(\"F%u    %.1f%%    Z %.4f mm\\n\",pass.slot,100.*pass.fraction,thickness);\n",
+  "                        bands.push_back({wxColour(wxString::FromUTF8(m_form.colours.at(pass.slot-1))),thickness/m_form.height,false,core});\n",
+  [
+   458,
    497
   ],
   "                recipe_settings.paired_parent_layers=pitch.paired_parent_layers;\n",
@@ -12193,6 +12311,22 @@
   "        changed();\n",
   [
    551,
+   560
+  ],
+  "        m_clear_pitch=label(p,s,m_form.clear_summary);\n",
+  [
+   560,
+   581
+  ],
+  "        m_mapping=label(p,s,wxEmptyString);\n",
+  "        m_edit_shell=new ChromaMatterStudioFormButton(p,wxID_ANY,text(\"Edit shell mix…\",\"外皮の配合を編集…\"));\n",
+  "        s->Add(m_edit_shell,0,wxEXPAND|wxBOTTOM,FromDIP(5));\n",
+  "        bind(m_edit_shell,wxEVT_BUTTON,[this](wxCommandEvent&){\n",
+  "            const auto *recipe=shell_row();\n",
+  "            if (recipe && recipe->editable && m_form.edit) m_form.edit(recipe->source.stable_id);\n",
+  "        });\n",
+  [
+   581,
    589
   ],
   "        m_paired=new wxCheckBox(p,wxID_ANY,text(\"Group thin passes across two layers (3–4 colours)\",\"薄すぎる色を2層で配分（3～4色）\"));\n",
@@ -12203,6 +12337,9 @@
   "                                  \"対象を3色か4色の固定配合1つにすると使えます。複合仕上げと配合指定の芯・外皮は対象外です。\"));\n",
   "        m_paired->SetValue(m_form.settings.paired_parent_layers);\n",
   "        bind(m_paired,wxEVT_CHECKBOX,[this](wxCommandEvent&){refresh();});\n",
+  "        build_coating_controls();\n",
+  "        if (m_scope->GetSelection()==0 && m_coated->GetValue() && m_paint->GetSelection()!=wxNOT_FOUND)\n",
+  "            m_example->SetSelection(m_paint->GetSelection());\n",
   [
    589,
    591
@@ -12218,6 +12355,10 @@
   "                                       \"%.4f mm\\n薄層への分割は第2層から始まります。\"),m_form.height));\n",
   [
    625,
+   626
+  ],
+  [
+   627,
    652
   ],
   "        // A preview shortcut is independent of Apply. It is offered only if\n",
@@ -80039,11 +80180,244 @@
  "native/src/slic3r/GUI/MixedFilamentDialog.cpp": [
   [
    0,
+   142
+  ],
+  "// Use the same Japanese terminology with or without an active model.\n",
+  "// Keep the upstream catalog for all other languages.\n",
+  "static wxString mix_editor_text(const wxString &translated, const char *japanese)\n",
+  "{\n",
+  "    return ChromaMatterLanguageUI::is_japanese() ? wxString::FromUTF8(japanese) : translated;\n",
+  "}\n",
+  "\n",
+  [
+   142,
+   144
+  ],
+  "    : DPIDialog(parent, wxID_ANY, mix_editor_text(_L(\"Add Mix\"), \"混色を作成\"),\n",
+  [
+   145,
+   159
+  ],
+  "    : DPIDialog(parent, wxID_ANY, mix_editor_text(_L(\"Edit Mix\"), \"混色を編集\"),\n",
+  [
+   160,
+   339
+  ],
+  "        footer_hint->SetForegroundColour(ChromaMatterStudioAssets::palette().muted);\n",
+  [
+   339,
+   355
+  ],
+  "        // Keep the example's unrelated F numbers and shares away from the\n",
+  "        // actual editable recipe. The same illustrations remain available.\n",
+  "        auto*explanation=new ChromaMatterStudioSection(m_studio_ratio_center,\n",
+  "            ChromaMatterLanguageUI::text(\"How it works • example values\",\"仕組みを見る（説明用の例）\"),true);\n",
+  "        explanation->set_expanded(false);\n",
+  "        m_studio_ratio_center->GetSizer()->Add(explanation,0,wxEXPAND|wxTOP,FromDIP(16));\n",
+  "        explanation->set_layout_changed([this,guide_life]{\n",
+  "            if(!guide_life.expired()){m_studio_ratio_center->InvalidateBestSize();Layout();}\n",
+  "        });\n",
+  "        m_studio_guides->add(explanation->body_host(),explanation->body_host()->GetSizer(),[this]{\n",
+  [
+   356,
+   363
+  ],
+  "\n",
+  [
+   364,
+   398
+  ],
+  "        auto*target_label=new wxStaticText(m_match_input_card,wxID_ANY,ChromaMatterLanguageUI::text(\"Target colour\",\"目標色\"));\n",
+  "        target_label->SetForegroundColour(ChromaMatterStudioAssets::palette().text);\n",
+  "        target_row->Add(target_label,1,wxALIGN_CENTER_VERTICAL|wxRIGHT,FromDIP(6));\n",
+  [
+   399,
+   403
+  ],
+  "            if(label->GetLabel()==mix_editor_text(_L(\"Filaments\"), \"材料\"))label->SetLabel(ChromaMatterLanguageUI::text(\"Repeating material sequence\",\"繰り返す材料の順番\"));\n",
+  [
+   404,
+   405
+  ],
+  "        gradient_scope->SetForegroundColour(ChromaMatterStudioAssets::palette().text);\n",
+  [
+   405,
+   435
+  ],
+  "        auto*label=new wxStaticText(row,wxID_ANY,wxString::Format(\"F%u\",unsigned(i+1)));label->SetForegroundColour(palette.text);line->Add(label,1,wxALIGN_CENTER_VERTICAL|wxRIGHT,FromDIP(12));\n",
+  "        auto*percent=new wxSpinCtrl(row,wxID_ANY,wxString(),wxDefaultPosition,FromDIP(wxSize(84,34)),wxSP_ARROW_KEYS,0,100,m_studio_ratio_percentages[i]);line->Add(percent,0,wxALIGN_CENTER_VERTICAL|wxRIGHT,FromDIP(6));auto*unit=new wxStaticText(row,wxID_ANY,\"%\");\n",
+  "        unit->SetForegroundColour(palette.text);line->Add(unit,0,wxALIGN_CENTER_VERTICAL);\n",
+  [
+   437,
+   443
+  ],
+  "    // Keep the width flexible, but let the scrolled window measure the\n",
+  "    // current swatches, the live bar and the (optional) guide vertically.\n",
+  "    // An explicit minimum of 1 in both dimensions collapsed this entire area.\n",
+  "    m_studio_ratio_center=new wxPanel(center);m_studio_ratio_center->SetBackgroundColour(palette.panel);m_studio_ratio_center->SetSizer(new wxBoxSizer(wxVERTICAL));m_studio_ratio_center->SetMinSize(wxSize(1,wxDefaultCoord));center->GetSizer()->Insert(0,m_studio_ratio_center,0,wxEXPAND|wxALL,FromDIP(16));\n",
+  "    m_studio_ratio_preview=new wxPanel(m_studio_ratio_center);\n",
+  "    m_studio_ratio_preview->SetMinSize(wxSize(1,FromDIP(60)));\n",
+  "    m_studio_ratio_preview->SetBackgroundStyle(wxBG_STYLE_PAINT);\n",
+  "    m_studio_ratio_preview->SetName(tr(\"Recipe shares by filament\",\"材料ごとの配合率\"));\n",
+  "    m_studio_ratio_center->GetSizer()->Add(m_studio_ratio_preview,0,wxEXPAND|wxALL,FromDIP(12));\n",
+  "    bind_hosted(m_studio_ratio_preview,wxEVT_PAINT,[this](wxPaintEvent&){\n",
+  "        auto*bar=m_studio_ratio_preview;\n",
+  "        wxAutoBufferedPaintDC dc(bar);\n",
+  "        const auto colours=ChromaMatterStudioAssets::palette();\n",
+  "        dc.SetBackground(wxBrush(colours.panel));dc.Clear();\n",
+  "        const auto area=bar->GetClientSize();\n",
+  "        if(area.x<=0||area.y<=0)return;\n",
+  "        const int total=std::accumulate(m_studio_ratio_percentages.begin(),m_studio_ratio_percentages.end(),0);\n",
+  "        dc.SetFont(bar->GetFont().Bold());\n",
+  "        if(total!=100){\n",
+  "            const wxString hint=wxString::Format(ChromaMatterLanguageUI::text(\n",
+  "                \"Total  %d%%    Adjust to 100%%\",\"合計 %d%%　100%%に合わせてください\"),total);\n",
+  "            dc.SetTextForeground(colours.error);\n",
+  "            dc.DrawLabel(hint,bar->GetClientRect(),wxALIGN_CENTER);\n",
+  "            return;\n",
+  "        }\n",
+  "        dc.SetPen(*wxTRANSPARENT_PEN);\n",
+  "        int left=0,cumulative=0;\n",
+  "        for(size_t i=0;i<m_studio_ratio_percentages.size();++i){\n",
+  "            const int pct=m_studio_ratio_percentages[i];if(!pct)continue;\n",
+  "            cumulative+=pct;\n",
+  "            const int right=int(std::lround(double(area.x)*cumulative/100.));\n",
+  "            const wxColour ink=parse_mixed_color(m_filament_colours[i]);\n",
+  "            const wxRect box(left,0,right-left,area.y);left=right;\n",
+  "            if(box.width<=0)continue;\n",
+  "            dc.SetBrush(wxBrush(ink));dc.DrawRectangle(box);\n",
+  "            const wxString id=wxString::Format(\"F%u\",unsigned(i+1));\n",
+  "            wxString name=id+wxString::Format(\"   %d%%\",pct);\n",
+  "            const int available=box.width-bar->FromDIP(12);\n",
+  "            if(dc.GetTextExtent(name).x>available)name=id;\n",
+  "            if(dc.GetTextExtent(name).x>available)continue;\n",
+  "            // Use the higher-contrast label against the actual sRGB filament.\n",
+  "            const auto linear=[](double x){x/=255.;return x<=.04045?x/12.92:std::pow((x+.055)/1.055,2.4);};\n",
+  "            const double lum=.2126*linear(ink.Red())+.7152*linear(ink.Green())+.0722*linear(ink.Blue());\n",
+  "            dc.SetTextForeground(lum>.179?*wxBLACK:*wxWHITE);\n",
+  "            dc.DrawLabel(name,box,wxALIGN_CENTER);\n",
+  "        }\n",
+  "        dc.SetBrush(*wxTRANSPARENT_BRUSH);dc.SetPen(wxPen(colours.border));dc.DrawRectangle(bar->GetClientRect());\n",
+  "    });\n",
+  [
+   447,
+   448
+  ],
+  "    for(size_t i=0;i<m_filament_colours.size();++i){auto*card=new wxPanel(m_studio_ratio_center,wxID_ANY,wxDefaultPosition,wxDefaultSize,wxBORDER_SIMPLE);card->SetMinSize(wxSize(1,FromDIP(150)));card->SetBackgroundColour(palette.panel);card->SetSizer(new wxBoxSizer(wxVERTICAL));auto*swatch=new wxPanel(card,wxID_ANY,wxDefaultPosition,FromDIP(wxSize(40,40)),wxBORDER_SIMPLE);swatch->SetBackgroundColour(parse_mixed_color(m_filament_colours[i]));card->GetSizer()->Add(swatch,0,wxALIGN_CENTER_HORIZONTAL|wxALL,FromDIP(16));auto*caption=new wxStaticText(card,wxID_ANY,{});caption->SetMinSize(wxSize(1,-1));caption->SetForegroundColour(palette.text);caption->SetWindowStyleFlag(caption->GetWindowStyleFlag() | wxALIGN_CENTRE_HORIZONTAL);caption->SetFont(GetFont().Bold());card->GetSizer()->Add(caption,0,wxEXPAND|wxLEFT|wxRIGHT|wxBOTTOM,FromDIP(12));m_studio_ratio_captions.push_back(caption);cards->Add(card,1,wxEXPAND);}\n",
+  [
+   449,
+   455
+  ],
+  "    for(size_t i=0;i<m_studio_ratio_captions.size();++i)m_studio_ratio_captions[i]->SetLabel(wxString::Format(\"F%u\\n%d%%\\n\",unsigned(i+1),m_studio_ratio_percentages[i])+wxString::FromUTF8(m_filament_colours[i]));\n",
+  [
+   456,
+   530
+  ],
+  "    if(m_studio_ratio_center){const bool ratio=m_current_mode==MODE_RATIO;m_studio_ratio_center->Show();\n",
+  "        m_studio_ratio_preview->Show(ratio);\n",
+  "        m_studio_ratio_inputs->Show(ratio);if(ratio){m_filament_card->Hide();m_ratio_card->Hide();if(m_studio_recommendations)m_studio_recommendations->Hide();}update_studio_material_cards();}\n",
+  [
+   531,
+   628
+  ],
+  "        const std::vector<wxString> mode_names = { mix_editor_text(_L(\"Ratio\"), \"割合\"), mix_editor_text(_L(\"Cycle\"), \"周期\"), mix_editor_text(_L(\"Match\"), \"色合わせ\"), mix_editor_text(_L(\"Gradient\"), \"高さで変化\") };\n",
+  [
+   629,
+   746
+  ],
+  "        auto* filament_label = new wxStaticText(m_match_input_card, wxID_ANY, mix_editor_text(_L(\"Filaments\"), \"材料\"));\n",
+  [
+   747,
+   773
+  ],
+  "        auto* target_label = new wxStaticText(m_match_input_card, wxID_ANY, mix_editor_text(_L(\"Target Color\"), \"目標色\"));\n",
+  [
+   774,
+   875
+  ],
+  "                set_error(mix_editor_text(_L(\"Please enter a valid 6-digit Hex value.\"), \"色を6桁の16進数で入力してください。\"));\n",
+  [
+   876,
+   911
+  ],
+  "        m_filament_card_title = new wxStaticText(m_filament_card, wxID_ANY, mix_editor_text(_L(\"Filament Selection\"), \"使用する材料\"));\n",
+  [
+   912,
+   918
+  ],
+  "        m_btn_swap_gradient_dir->SetToolTip(mix_editor_text(_L(\"Swap filaments\"), \"材料の順番を入れ替える\"));\n",
+  [
+   919,
+   935
+  ],
+  "        m_btn_remove_filament->SetToolTip(mix_editor_text(_L(\"Remove last filament\"), \"最後の材料を外す\"));\n",
+  [
+   936,
+   956
+  ],
+  "        m_btn_add_filament->SetToolTip(mix_editor_text(_L(\"Add one filament\"), \"材料を追加\"));\n",
+  [
+   957,
+   1000
+  ],
+  "        auto* ratio_title = new wxStaticText(m_ratio_card, wxID_ANY, mix_editor_text(_L(\"Mixing Ratio\"), \"配合率\"));\n",
+  [
+   1001,
+   1068
+  ],
+  "            auto* blend_lbl = new wxStaticText(m_ratio_card, wxID_ANY, mix_editor_text(_L(\"Mix Effect\"), \"混色の見え方\"));\n",
+  [
+   1069,
+   1111
+  ],
+  "        auto* match_title = new wxStaticText(m_match_ratio_card, wxID_ANY, mix_editor_text(_L(\"Mixing Ratio\"), \"配合率\"));\n",
+  [
+   1112,
+   1143
+  ],
+  "            auto* range_label = new wxStaticText(m_match_range_row, wxID_ANY, mix_editor_text(_L(\"Min Mix Ratio\"), \"最小配合率\"));\n",
+  [
+   1144,
    1172
   ],
   "                clamp_match_ratio_to_minimum();\n",
   [
    1172,
+   1210
+  ],
+  "            auto* blend_lbl = new wxStaticText(m_match_ratio_card, wxID_ANY, mix_editor_text(_L(\"Mix Effect\"), \"混色の見え方\"));\n",
+  [
+   1211,
+   1264
+  ],
+  "        auto* effect_title = new wxStaticText(m_gradient_effect_card, wxID_ANY, mix_editor_text(_L(\"Mix Effect\"), \"混色の見え方\"));\n",
+  [
+   1265,
+   1343
+  ],
+  "        auto* cycle_title = new wxStaticText(m_cycle_card, wxID_ANY, mix_editor_text(_L(\"Filaments\"), \"材料\"));\n",
+  [
+   1344,
+   1362
+  ],
+  "                badge->SetToolTip(wxString::Format(mix_editor_text(_L(\"Append filament %d to pattern\"), \"末尾にF%dを追加\"), fid + 1));\n",
+  [
+   1363,
+   1404
+  ],
+  "            m_pattern_ctrl->SetToolTip(mix_editor_text(_L(\"Allowed Input: Only digits, square brackets ([ and ]), and commas (,).\"), \"半角数字、角括弧 [ ] とコンマ , を使えます。\"));\n",
+  [
+   1405,
+   1449
+  ],
+  "            auto* blend_lbl = new wxStaticText(m_cycle_card, wxID_ANY, mix_editor_text(_L(\"Mix Effect\"), \"混色の見え方\"));\n",
+  [
+   1450,
+   1499
+  ],
+  "        auto* swatch_title = new wxStaticText(m_swatch_card, wxID_ANY, mix_editor_text(_L(\"Mixing Recommendations\"), \"配合の候補\"));\n",
+  [
+   1500,
    1960
   ],
   "void MixedFilamentDialog::clamp_match_ratio_to_minimum()\n",
@@ -80093,6 +80467,125 @@
   "            }\n",
   [
    2377,
+   2577
+  ],
+  "            set_error(wxString::Format(mix_editor_text(_L(\"Filament %d and Filament %d cannot be mixed. Please select filaments of the same type.\"), \"F%dとF%dの材料が異なります。同じ種類を選んでください。\"), pair->first, pair->second));\n",
+  [
+   2578,
+   2579
+  ],
+  "            set_error(mix_editor_text(_L(\"Different filament types cannot be mixed. Please correct the settings.\"), \"同じ種類の材料で配合してください。\"));\n",
+  [
+   2580,
+   2585
+  ],
+  "        display_warning(m_hosted ? ChromaMatterLanguageUI::text(\"This cycle uses one filament. Add a second one to mix colours.\",\"周期に含まれる材料は1つです。混色するには別の材料を加えてください。\") : mix_editor_text(_L(\"Same filament colors cannot produce new colors. Please select different colors for mixing.\"), \"同じ色だけでは見え方は変わりません。別の色を加えてください。\"));\n",
+  [
+   2586,
+   2588
+  ],
+  "        display_warning(mix_editor_text(_L(\"Excessive filaments in the mix may affect the result. Please use with caution.\"), \"5種類以上の材料を使っています。スライス後に予測色を確認してください。\"));\n",
+  [
+   2589,
+   2707
+  ],
+  "        if (m_hosted || ChromaMatterLanguageUI::is_japanese() ||\n",
+  "            wxGetApp().current_language_code().BeforeFirst('_') == \"en\") {\n",
+  "            if(m_current_mode==MODE_RATIO&&m_studio_ratio_inputs&&\n",
+  "               std::accumulate(m_studio_ratio_percentages.begin(),m_studio_ratio_percentages.end(),0)!=100)\n",
+  "                return wxEmptyString;\n",
+  "            return wxString::Format(ChromaMatterLanguageUI::text(\n",
+  "                \"F%d may dominate. Check the sliced preview.\",\n",
+  "                \"F%d が強く出やすい配合です。予測色で確認できます。\"),max_idx+1);\n",
+  "        }\n",
+  [
+   2707,
+   3290
+  ],
+  "    if(m_studio_guides)m_studio_guides->refresh(true);\n",
+  [
+   3290,
+   3541
+  ],
+  "        set_error(mix_editor_text(_L(\"Leading or trailing commas are not allowed.\"), \"先頭と末尾のコンマを取り除いてください。\"));\n",
+  [
+   3542,
+   3546
+  ],
+  "        set_error(mix_editor_text(_L(\"Invalid characters found. Only digits, square brackets ([ and ]), and commas (,) are allowed.\"), \"半角数字、角括弧 [ ] とコンマ , だけを入力してください。\"));\n",
+  [
+   3547,
+   3551
+  ],
+  "        set_error(mix_editor_text(_L(\"Unrecognized pattern format. Please check the pattern syntax.\"), \"周期の書き方を確認してください。\"));\n",
+  [
+   3552,
+   3562
+  ],
+  "                wxString::Format(mix_editor_text(_L(\"Filament %d not recognized. Please re-enter.\"), \"F%dが見つかりません。登録済みの番号を入力してください。\"), (int)parsed.invalid_id));\n",
+  [
+   3563,
+   3566
+  ],
+  "            set_error(mix_editor_text(_L(\"Unrecognized pattern format. Please check the pattern syntax.\"), \"周期の書き方を確認してください。\"));\n",
+  [
+   3567,
+   3891
+  ],
+  "        SetBackgroundColour(palette.panel);\n",
+  "        m_notice->SetForegroundColour(palette.error);\n",
+  [
+   3891,
+   3892
+  ],
+  "        heading->SetForegroundColour(palette.text);\n",
+  [
+   3892,
+   3894
+  ],
+  "        m_instruction=new wxStaticText(this,wxID_ANY,wxString());m_instruction->SetMinSize(wxSize(1,wxDefaultCoord));m_instruction->SetForegroundColour(palette.muted);\n",
+  [
+   3895,
+   3897
+  ],
+  "            m_details_panel=panel(m_callbacks.details_host.get());m_details_panel->SetBackgroundColour(palette.panel);\n",
+  "            auto*title=new wxStaticText(m_details_panel,wxID_ANY,tr(\"Recipe settings\",\"配合の設定\"));title->SetFont(heading_font);title->SetForegroundColour(palette.text);\n",
+  [
+   3899,
+   3900
+  ],
+  "            auto*identity=new wxBoxSizer(wxHORIZONTAL);\n",
+  "            auto*caption=new wxStaticText(m_details_panel,wxID_ANY,tr(\"Editing recipe\",\"編集中の配合\"));\n",
+  "            caption->SetForegroundColour(palette.text);\n",
+  "            identity->Add(caption,1,wxALIGN_CENTER_VERTICAL);\n",
+  "            auto*number=new wxStaticText(m_details_panel,wxID_ANY,recipe_identity());\n",
+  "            number->SetForegroundColour(palette.text);number->SetFont(GetFont().Bold());\n",
+  "            identity->Add(number,0,wxALIGN_CENTER_VERTICAL);\n",
+  "            m_details_panel->GetSizer()->Add(identity,0,wxEXPAND|wxBOTTOM,FromDIP(12));\n",
+  [
+   3906,
+   3911
+  ],
+  "            m_context_panel->SetBackgroundColour(palette.panel);title->SetForegroundColour(palette.text);\n",
+  [
+   3911,
+   3918
+  ],
+  "                auto*code=new wxStaticText(row,wxID_ANY,wxString::Format(\"F%u  \",unsigned(i+1))+wxString::FromUTF8(m_input.colours[i].c_str()));\n",
+  "                code->SetForegroundColour(palette.text);\n",
+  "                row->GetSizer()->Add(code,1,wxALIGN_CENTER_VERTICAL);\n",
+  [
+   3919,
+   3958
+  ],
+  "            const int mode=m_controller->studio_mode();const wxString instruction=mode==0?tr(\"Adjust the shares at right to total 100%. The bar shows the recipe. Slice to check the predicted colour.\",\"右の割合を合計100%にします。帯は材料の割合です。予測色はスライス後に確認できます。\"):\n",
+  [
+   3959,
+   3962
+  ],
+  "            const wxString text=recipe_identity()+\"  \"+instruction;\n",
+  [
+   3963,
    3994
   ]
  ],
@@ -91898,8 +92391,101 @@
   "    Sidebar*          sidebar{nullptr};\n",
   "};\n",
   "\n",
+  "// Mixed rows normally live in PresetBundle. A plate with its own material\n",
+  "// table already stores them in PartPlateList. For ordinary projects, keep\n",
+  "// only the edited row and a strict before/after check alongside the model\n",
+  "// snapshot. Creating a recipe must not turn a shared palette into a locked\n",
+  "// per-plate table. Nothing here is serialized into a project or preset.\n",
+  "struct StudioRecipeHistory {\n",
+  "    struct Edit {\n",
+  "        size_t model;\n",
+  "        int plate;\n",
+  "        std::string name;\n",
+  "        std::vector<std::string> colors;\n",
+  "        std::string before, after;\n",
+  "        size_t index;\n",
+  "        bool created;\n",
+  "        MixedFilament old_row, new_row;\n",
+  "    };\n",
+  "    std::map<size_t, Edit> edits;\n",
+  "\n",
+  "    void remember(const UndoRedo::Stack &stack, const UndoRedo::Snapshot &step, Edit edit)\n",
+  "    {\n",
+  "        const auto &rows = stack.snapshots();\n",
+  "        for (auto it = edits.begin(); it != edits.end();) {\n",
+  "            const auto old = std::lower_bound(rows.begin(), rows.end(), UndoRedo::Snapshot(it->first));\n",
+  "            if (it->first >= step.timestamp || old == rows.end() || old->timestamp != it->first ||\n",
+  "                old->model_id != it->second.model || old->name != it->second.name)\n",
+  "                it = edits.erase(it);\n",
+  "            else ++it;\n",
+  "        }\n",
+  "        edits.insert_or_assign(step.timestamp, std::move(edit));\n",
+  "    }\n",
+  "\n",
+  "    // Undo and Redo can jump across several actions. Test the *whole*\n",
+  "    // chain on a copy. Never revive old rows over an unrelated palette.\n",
+  "    bool restore(Plater &host, const UndoRedo::Stack &stack, size_t from, size_t to,\n",
+  "                 DynamicPrintConfig &visible, bool &legacy_changed) const\n",
+  "    {\n",
+  "        auto *plate = host.get_partplate_list().get_curr_plate();\n",
+  "        auto *bundle = wxGetApp().preset_bundle;\n",
+  "        if (edits.empty() || from == to || !plate || !bundle || &stack != &host.undo_redo_stack_main())\n",
+  "            return false;\n",
+  "        const auto &rows = stack.snapshots();\n",
+  "        auto lo = std::lower_bound(rows.begin(), rows.end(), UndoRedo::Snapshot(std::min(to, from)));\n",
+  "        auto hi = std::lower_bound(rows.begin(), rows.end(), UndoRedo::Snapshot(std::max(to, from)));\n",
+  "        const bool back = from > to;\n",
+  "        std::vector<const Edit *> crossed;\n",
+  "        for (auto i = lo; i != hi; ++i) {\n",
+  "            const auto r = edits.find(i->timestamp);\n",
+  "            if (r != edits.end() && r->second.name == i->name && r->second.model == i->model_id &&\n",
+  "                r->second.plate == plate->get_index())\n",
+  "                crossed.push_back(&r->second);\n",
+  "        }\n",
+  "        if (crossed.empty()) return false;\n",
+  "        // Saved plates own the exact state on both sides, including material\n",
+  "        // identities. The existing restore path below will reload it.\n",
+  "        if (plate->has_chromamatter_materials()) return true;\n",
+  "        const auto *colors = bundle->project_config.option<ConfigOptionStrings>(\"filament_colour\");\n",
+  "        if (!colors) return false;\n",
+  "        if (back) std::reverse(crossed.begin(), crossed.end());\n",
+  "        auto staged = bundle->mixed_filaments;\n",
+  "        auto &recipe = staged.mixed_filaments();\n",
+  "        auto definition = staged.serialize_custom_entries();\n",
+  "        for (const Edit *edit : crossed) {\n",
+  "            const auto &e = *edit;\n",
+  "            if (colors->values != e.colors || definition != (back ? e.after : e.before)) return false;\n",
+  "            if (e.created) {\n",
+  "                if (back) {\n",
+  "                    if (e.index + 1 != recipe.size() || recipe.back().stable_id != e.new_row.stable_id) return false;\n",
+  "                    recipe.pop_back();\n",
+  "                } else {\n",
+  "                    if (recipe.size() != e.index) return false;\n",
+  "                    recipe.push_back(e.new_row);\n",
+  "                }\n",
+  "            } else {\n",
+  "                if (e.index >= recipe.size() || recipe[e.index].stable_id != e.new_row.stable_id) return false;\n",
+  "                recipe[e.index] = back ? e.old_row : e.new_row;\n",
+  "            }\n",
+  "            definition = staged.serialize_custom_entries();\n",
+  "            if (definition != (back ? e.before : e.after)) return false;\n",
+  "        }\n",
+  "        staged.clear_chromamatter_output_recipes();\n",
+  "        for (auto *config : {&bundle->project_config, &bundle->prints.get_edited_preset().config, &visible})\n",
+  "            config->set_key_value(\"mixed_filament_definitions\", new ConfigOptionString(definition));\n",
+  "        bundle->mixed_filaments = std::move(staged);\n",
+  "        legacy_changed = true;\n",
+  "        return true;\n",
+  "    }\n",
+  "};\n",
+  "\n",
   [
    1464,
+   1466
+  ],
+  "    StudioRecipeHistory recipe_history;\n",
+  [
+   1466,
    1469
   ],
   "    std::shared_ptr<NozzleSyncState> nozzle_sync_state = std::make_shared<NozzleSyncState>();\n",
@@ -92141,10 +92727,40 @@
   "    result.reason=managed?cm_ui_text(\"Import a palette to add colours. In Paint, select a mix. Use Fill for a face or Horizontal line for a level edge. To replace an existing colour, use Save / import mixed recipes.\",\"「パレットを読み込む」で色を追加し、「色塗り」で使う色を選びます。面には「塗りつぶし」、高さをそろえるには「水平ライン」が便利です。既存色の差し替えには「混色レシピを保存・読み込む」を使います。\"):\n",
   [
    7300,
-   7310
+   7304
   ],
-  "        recipe.description=recipe.label+\"\\n\"+wxString::FromUTF8(method)+\"\\nHEX: \"+from_u8(mix.display_color);\n",
-  "        try {\n",
+  "    // A saved but inactive recipe has an identity, not a tool number. Mirror\n",
+  "    // MixedFilamentManager and keep plate-specific roles on the stable IDs.\n",
+  "    std::set<uint64_t> regions, shells;\n",
+  "    for(const auto *object:chromamatter_plate_objects(plater->model(),plate)){\n",
+  "        const auto *raw=object->config.get().option<ConfigOptionString>(ChromaMatterSublayer::key);\n",
+  "        if(!raw||raw->value.empty())continue;\n",
+  "        try{\n",
+  "            const auto map=ChromaMatterSublayer::decode(raw->value).coated_recipe;\n",
+  "            if(map.enabled()){regions.insert(map.source);shells.insert(map.shell);}\n",
+  "        }catch(const std::invalid_argument &){ /* Keep the rest of the palette available. */ }\n",
+  "    }\n",
+  [
+   7304,
+   7307
+  ],
+  "        Recipe recipe;\n",
+  "        recipe.stable_id=mix.stable_id;\n",
+  "        recipe.virtual_id=mix.enabled ? unsigned(physical)+ ++visible : 0u;\n",
+  "        recipe.hex=mix.chroma_display_color.empty()?mix.display_color:mix.chroma_display_color;\n",
+  "        recipe.label=recipe.virtual_id?wxString::Format(cm_ui_text(\"Mix #%u\",\"混色 #%u\"),recipe.virtual_id)\n",
+  "                                      :cm_ui_text(\"Inactive mix\",\"無効な配合\");\n",
+  "        const bool region=regions.count(mix.stable_id)!=0, shell=shells.count(mix.stable_id)!=0;\n",
+  "        if(shell)recipe.label+=cm_ui_text(\" · Shell\",\" ・ 外皮\");\n",
+  "        if(region)recipe.label+=cm_ui_text(\" · Region\",\" ・ 範囲\");\n",
+  "        const wxString method=mix.ui_mode==1?cm_ui_text(\"Cycle\",\"周期\"):mix.ui_mode==2?cm_ui_text(\"Match\",\"色合わせ\"):\n",
+  "            mix.ui_mode==3?cm_ui_text(\"Gradient\",\"グラデーション\"):cm_ui_text(\"Ratio\",\"配合率\");\n",
+  "        recipe.description=recipe.label+\"\\n\"+method+\"   \"+from_u8(recipe.hex);\n",
+  "        if(shell)recipe.description+=\"\\n\"+cm_ui_text(\"This mix prints the outer shell.\",\"外皮に印刷する配合です。\");\n",
+  "        if(region)recipe.description+=\"\\n\"+cm_ui_text(\"This paint colour selects the region for the core and shell.\",\"芯と外皮を分ける範囲を指定する塗り色です。\");\n",
+  "        if(!recipe.virtual_id)\n",
+  "            recipe.shares=cm_ui_text(\"Off · no print number\",\"無効のため印刷番号はありません\");\n",
+  "        else try {\n",
   "            const auto shares=ChromaMatterSublayer::output_fractions(bundle->mixed_filaments,recipe.virtual_id,mix,physical);\n",
   "            if (shares.empty())\n",
   "                recipe.shares=cm_ui_text(\"Varies by pattern or layer\",\"パターンや層により変化\");\n",
@@ -92159,6 +92775,87 @@
   "        if(!mix.manual_pattern.empty()) recipe.description+=\"\\n\"+cm_ui_text(\"Order  \",\"順序  \")+from_u8(mix.manual_pattern);\n",
   [
    7314,
+   7316
+  ],
+  "        recipe.can_remove=recipe.can_edit&&removable&&!shell&&!region;\n",
+  "        if((shell||region)&&removable)\n",
+  "            recipe.description+=\"\\n\"+cm_ui_text(\"Change the assignment in Mix Mode before merging or deleting.\",\"統合・削除の前に、Mix Modeで割り当てを変更してください。\");\n",
+  "        if(recipe.virtual_id)result.targets.push_back({recipe.virtual_id,recipe.label});\n",
+  "        result.recipes.push_back(std::move(recipe));\n",
+  [
+   7318,
+   7349
+  ],
+  "    input.commit=[sidebar,host,bundle,colors,stable_id,action,unchanged,plate_index,definitions](const MixedFilament&draft,std::string&reason) {\n",
+  [
+   7350,
+   7351
+  ],
+  "        // Validate and serialize a detached row before creating a history entry.\n",
+  "        auto manager=bundle->mixed_filaments;auto &rows=manager.mixed_filaments();\n",
+  [
+   7352,
+   7368
+  ],
+  "        const std::string next=manager.serialize_custom_entries();\n",
+  "        if (next==definitions) return true;\n",
+  "        const bool created=action==Action::Create;\n",
+  "        const auto &original=bundle->mixed_filaments.mixed_filaments();\n",
+  "        if (created ? index!=original.size() : index>=original.size()) {\n",
+  "            reason=into_u8(cm_ui_text(\"Refresh the recipe list before editing.\",\"配合の一覧を再取得してから変更してください。\"));\n",
+  "            return false;\n",
+  "        }\n",
+  "        auto *plate=host->get_partplate_list().get_curr_plate();\n",
+  "        if (!plate || plate->get_index()!=plate_index) return false;\n",
+  "        const std::string label=into_u8(created ? cm_ui_text(\"Create mixed recipe\",\"混色レシピを作成\")\n",
+  "                                               : cm_ui_text(\"Edit mixed recipe\",\"混色レシピを編集\"));\n",
+  "        const auto &stack=host->undo_redo_stack_main();\n",
+  "        const size_t previous=stack.active_snapshot_time();\n",
+  "        // Do not promote ordinary materials to a local table. Existing tables\n",
+  "        // must capture the live pre-edit recipe, including earlier direct edits.\n",
+  "        if (plate->has_chromamatter_materials()) host->capture_chromamatter_plate_materials(plate_index,false,false);\n",
+  "        Plater::TakeSnapshot snapshot(host.get(),label);\n",
+  "        const auto &history=stack.snapshots();\n",
+  "        if (stack.active_snapshot_time()==previous || history.size()<2 || history[history.size()-2].name!=label) {\n",
+  "            reason=into_u8(cm_ui_text(\"Finish the current tool before editing a recipe.\",\"使用中のツールを終了してから配合を変更してください。\"));\n",
+  "            return false;\n",
+  "        }\n",
+  "        const auto &step=history[history.size()-2];\n",
+  "        sidebar->p->recipe_history.remember(stack,step,{step.model_id,plate_index,label,colors,definitions,next,\n",
+  "                                                   index,created,created ? MixedFilament{} : original[index],row});\n",
+  "        bundle->project_config.set_key_value(\"mixed_filament_definitions\",new ConfigOptionString(next));\n",
+  "        bundle->mixed_filaments=std::move(manager);\n",
+  [
+   7369,
+   7435
+  ],
+  "        if(!entry->virtual_id||colors.size()!=bundle->filament_presets.size()||\n",
+  "           ChromaMatterSublayer::channel_for_recipe(bundle->mixed_filaments,colors.size(),stable_id)!=entry->virtual_id)\n",
+  "            return false;\n",
+  [
+   7435,
+   7436
+  ],
+  "        for(const auto &candidate:initial.targets)if(candidate.virtual_id&&candidate.virtual_id!=entry->virtual_id) {\n",
+  [
+   7437,
+   7528
+  ],
+  [
+   7529,
+   7530
+  ],
+  "        const auto *pb=wxGetApp().preset_bundle;\n",
+  "        if(!pb)return;\n",
+  "        const auto &rows=pb->mixed_filaments.mixed_filaments();\n",
+  "        for(auto it=rows.rbegin();it!=rows.rend();++it)if(it->custom&&!it->deleted){\n",
+  "            const auto id=it->stable_id;\n",
+  "            try{studio_mixed_material_action(ChromaMatterStudioMaterials::Action::Delete,id);}\n",
+  "            catch(const std::exception &err){show_error(this,ChromaMatterErrorUI::message(err.what()));}\n",
+  "            return;\n",
+  "        }\n",
+  [
+   7547,
    7605
   ],
   "    return cm_palette_weights(cm_fixed_pair_weights(row));\n",
@@ -92184,8 +92881,27 @@
    7650
   ],
   "                if (used[state]) used_channels[unsigned(state)].insert(obj);\n",
+  "        }\n",
+  "    }\n",
+  "    struct MixedShellSummary { unsigned paint, shell; };\n",
+  "    std::map<const ModelObject*, MixedShellSummary> mixed_shells;\n",
+  "    std::set<unsigned> shell_channels;\n",
+  "    for (const auto &entry:subdivision) {\n",
+  "        const auto &mapping=entry.second.coated_recipe;\n",
+  "        if (!mapping.enabled() || !n_physical) continue;\n",
+  "        const auto &manager=native_bundle->mixed_filaments;\n",
+  "        const unsigned paint=ChromaMatterSublayer::channel_for_recipe(manager,n_physical,mapping.source);\n",
+  "        const unsigned shell=ChromaMatterSublayer::channel_for_recipe(manager,n_physical,mapping.shell);\n",
+  "        if (!paint || !shell || paint==shell) continue;\n",
+  "        mixed_shells.emplace(entry.first,MixedShellSummary{paint,shell});\n",
+  "        shell_channels.insert(shell);\n",
   [
-   7651,
+   7652,
+   7658
+  ],
+  "            row.chroma_display_color.empty() && !chromamatter && !used_channels.count(colour_id) && !shell_channels.count(colour_id) &&\n",
+  [
+   7659,
    7665
   ],
   "                using ChromaMatterLayerSummary::Distribution;\n",
@@ -92225,11 +92941,28 @@
   "                    recipe = prefix + requested;\n",
   [
    7678,
+   7680
+  ],
+  "        }\n",
+  "        if (shell_channels.count(colour_id)) {\n",
+  "            recipe=cm_ui_text(\"Shell · \",\"外皮　\")+recipe;\n",
+  "        } else if (const auto users=used_channels.find(colour_id); users!=used_channels.end() && !users->second.empty()) {\n",
+  "            // A recipe can be used normally on one part and as a region on another.\n",
+  "            if (std::all_of(users->second.begin(),users->second.end(),[&](const auto *o){\n",
+  "                const auto it=mixed_shells.find(o);\n",
+  "                return it!=mixed_shells.end() && it->second.paint==colour_id;\n",
+  "            })) recipe=cm_ui_text(\"Original paint · \",\"元の塗り色　\")+recipe;\n",
+  [
+   7680,
    7693
   ],
   "        const auto saved = subdivision.find(object);\n",
   "        wxString summary = ChromaMatterPlateStructureSummary::describe(effective,\n",
   "            saved == subdivision.end() ? nullptr : &saved->second);\n",
+  "        if (const auto found=mixed_shells.find(object); found!=mixed_shells.end()) {\n",
+  "            const auto &pair=found->second;\n",
+  "            summary=wxString::Format(cm_ui_text(\"Paint #%u → shell #%u\\n\",\"塗り色 #%u → 外皮 #%u\\n\"),pair.paint,pair.shell)+summary;\n",
+  "        }\n",
   [
    7694,
    7702
@@ -92276,11 +93009,116 @@
   "        0.2f, lower_bound, upper_bound, 0.f, 0.f, local_z_mode, local_z_direct_multicolor, 1\n",
   [
    7997,
+   8073
+  ],
+  "    // The layout counts every row. Only active rows occupy a print channel.\n",
+  "    int visible_idx = 0, active_idx = 0;\n",
+  "    const auto document_id=wxGetApp().plater()->model().id();\n",
+  "    const auto mix_context=[native_sidebar,native_plate_index,document_id,preset_bundle,num_physical]{\n",
+  "        auto *host=wxGetApp().plater();\n",
+  "        return native_sidebar&&host&&host->model().id()==document_id&&\n",
+  "            host->get_partplate_list().get_curr_plate_index()==native_plate_index&&\n",
+  "            wxGetApp().preset_bundle==preset_bundle&&preset_bundle->filament_presets.size()==num_physical;\n",
+  "    };\n",
+  [
+   8074,
+   8082
+  ],
+  "        const int virtual_id = mf.enabled ? static_cast<int>(num_physical) + ++active_idx : 0;\n",
+  [
+   8083,
+   8086
+  ],
+  "                                             virtual_id, mf, display_context, mf.enabled);\n",
+  [
+   8087,
+   8132
+  ],
+  "        if(!mf.enabled)lbl=cm_ui_text(\"Off  \",\"無効　\")+lbl;\n",
+  [
+   8132,
+   8188
+  ],
+  "        using MixAction=ChromaMatterStudioMaterials::Action;\n",
+  "        const auto mix_id=mf.stable_id;\n",
+  "        const auto act=[native_sidebar,mix_context,num_physical,mix_id,virtual_id](MixAction action,unsigned target=0,uint64_t target_key=0){\n",
+  "            if(!mix_context()||!mix_id)return;\n",
+  "            try{\n",
+  "                const auto &manager=wxGetApp().preset_bundle->mixed_filaments;\n",
+  "                if(action==MixAction::Merge){\n",
+  "                    if(!virtual_id||!target||ChromaMatterSublayer::channel_for_recipe(manager,num_physical,mix_id)!=unsigned(virtual_id))return;\n",
+  "                    if(target>num_physical&&(!target_key||ChromaMatterSublayer::channel_for_recipe(manager,num_physical,target_key)!=target))return;\n",
+  "                }\n",
+  "                native_sidebar->studio_mixed_material_action(action,mix_id,target,mix_context);\n",
+  "            }catch(const std::exception &err){if(native_sidebar)show_error(native_sidebar.get(),ChromaMatterErrorUI::message(err.what()));}\n",
+  "        };\n",
+  "        name_btn->Bind(wxEVT_LEFT_DOWN, [act](wxMouseEvent&){act(MixAction::Edit);});\n",
+  [
+   8192,
+   8195
+  ],
+  "        menu_btn->Bind(wxEVT_BUTTON, [this,act,mix_context,mix_id,num_physical,can_remove_mix,menu_btn](wxCommandEvent&) {\n",
+  "            if(!mix_context())return;\n",
+  "            const auto snapshot=studio_mixed_materials_snapshot();\n",
+  "            const auto row=std::find_if(snapshot.recipes.begin(),snapshot.recipes.end(),[mix_id](const auto&r){return r.stable_id==mix_id;});\n",
+  "            if(row==snapshot.recipes.end())return;\n",
+  [
+   8196,
+   8199
+  ],
+  "            menu.Append(edit_id, _L(\"Edit\"))->Enable(row->can_edit);\n",
+  "            menu.Bind(wxEVT_MENU, [act](wxCommandEvent&){act(MixAction::Edit);}, edit_id);\n",
+  [
+   8206,
+   8230
+  ],
+  "                merge_submenu->Bind(wxEVT_MENU,[act,phys_idx](wxCommandEvent&){\n",
+  "                    act(MixAction::Merge,unsigned(phys_idx+1));\n",
+  "                },target_id);\n",
+  [
+   8239,
+   8240
+  ],
+  "\n",
+  [
+   8241,
+   8253
+  ],
+  "                if (mfs_for_menu[j].deleted||!mfs_for_menu[j].enabled) continue;\n",
+  "                const auto key=mfs_for_menu[j].stable_id;\n",
+  "                if (!key||key==mix_id){++target_visible_idx;continue;}\n",
+  [
+   8261,
+   8280
+  ],
+  "                merge_submenu->Bind(wxEVT_MENU,[act,key,target_virtual_id](wxCommandEvent&){\n",
+  "                    act(MixAction::Merge,unsigned(target_virtual_id),key);\n",
+  "                },target_id);\n",
+  "                ++target_visible_idx;\n",
+  [
+   8292,
+   8293
+  ],
+  "            const bool removable=can_remove_mix&&row->can_remove;\n",
+  "            menu.AppendSubMenu(merge_submenu, _L(\"Merge with\"))->Enable(removable&&row->virtual_id!=0);\n",
+  "            menu.Append(del_id, _L(\"Delete\"))->Enable(removable);\n",
+  "            menu.Bind(wxEVT_MENU,[act](wxCommandEvent&){act(MixAction::Delete);},del_id);\n",
+  "\n",
+  [
+   8302,
    8691
   ],
   "        get_mixed_bool(\"dithering_local_z_direct_multicolor\", true) &&\n",
   [
    8692,
+   9683
+  ],
+  "                if (!mfs[j].enabled) {\n",
+  "                    if(is_dependent)msg+=cm_ui_text(\"• Inactive mix\\n\",\"• 無効な配合\\n\");\n",
+  "                    continue;\n",
+  "                }\n",
+  [
+   9683,
    9760
   ],
   "    // The remap is 1-based and also accounts for a mixed target shifting down\n",
@@ -92304,6 +93142,14 @@
   "    wxGetApp().plater()->on_filaments_delete(total_after, from_id, merged_target_id, is_mixed_snapshot);\n",
   [
    9779,
+   9849
+  ],
+  "                if (!mfs[j].enabled) {\n",
+  "                    if(is_dependent)msg+=cm_ui_text(\"• Inactive mix\\n\",\"• 無効な配合\\n\");\n",
+  "                    continue;\n",
+  "                }\n",
+  [
+   9849,
    9915
   ],
   "\n",
@@ -92689,6 +93535,11 @@
   "    bool can_smooth_mesh() const;\n",
   [
    11969,
+   12034
+  ],
+  "    void update_after_undo_redo(const UndoRedo::Snapshot& snapshot, bool temp_snapshot_was_taken = false, bool recipe_changed = false);\n",
+  [
+   12035,
    12158
   ],
   "        \"wipe_tower_filament\", \"wipe_tower_wall_gap\", \"prime_tower_enable_framework\",\n",
@@ -93199,6 +94050,11 @@
   "    if (move_studio_ink_history(true)) return;\n",
   [
    19128,
+   19185
+  ],
+  "    bool refresh_recipe = false;\n",
+  [
+   19185,
    19246
   ],
   "    const size_t mixlab_previous_time = this->undo_redo_stack().active_snapshot_time();\n",
@@ -93207,10 +94063,19 @@
    19339
   ],
   "        const bool mixlab_printer_changed = snorca_mixlab_restore_prime(*q, this->undo_redo_stack(), mixlab_previous_time, snapshot_copy.timestamp);\n",
-  [
-   19339,
-   19340
-  ],
+  "        bool recipe_changed = false;\n",
+  "        const bool recipe_crossed = sidebar->p->recipe_history.restore(*q, this->undo_redo_stack(),\n",
+  "            mixlab_previous_time, snapshot_copy.timestamp, *config, recipe_changed);\n",
+  "        this->update_after_undo_redo(snapshot_copy, temp_snapshot_was_taken, recipe_changed);\n",
+  "        if (recipe_crossed) {\n",
+  "            // Never retain generated toolpaths or an unconfirmed draft from\n",
+  "            // the other side of a recipe edit. Rebind only our own command.\n",
+  "            q->post_slice_state_change_update();\n",
+  "            q->notify_filament_usage_changed();\n",
+  "            if (cm_studio_active && cm_materials_panel && !cm_structure_panel && !cm_materials_panel->busy() &&\n",
+  "                cm_studio_session.category()==ChromaMatterStudio::Category::Materials)\n",
+  "                refresh_recipe = true;\n",
+  "        }\n",
   "        if (mixlab_printer_changed) {\n",
   "            if (auto *tab = wxGetApp().get_tab(Preset::TYPE_PRINTER)) {\n",
   "                tab->reload_config();\n",
@@ -93219,6 +94084,31 @@
   "        }\n",
   [
    19340,
+   19358
+  ],
+  "    if (snapshot_restored && refresh_recipe && cm_studio_active && cm_materials_panel &&\n",
+  "        !cm_structure_panel && !cm_materials_panel->busy() && !cm_studio_session.stale() &&\n",
+  "        cm_studio_session.category()==ChromaMatterStudio::Category::Materials) {\n",
+  "        cm_materials_panel->refresh_context();\n",
+  "        refresh_studio_context();\n",
+  "    }\n",
+  [
+   19358,
+   19363
+  ],
+  "void Plater::priv::update_after_undo_redo(const UndoRedo::Snapshot& snapshot, bool /* temp_snapshot_was_taken */, bool recipe_changed)\n",
+  [
+   19364,
+   19419
+  ],
+  "    if (recipe_changed || restored_chromamatter_config || restored_plate->has_chromamatter_materials() ||\n",
+  [
+   19420,
+   19431
+  ],
+  "        if (recipe_changed || restored_plate->has_chromamatter_materials()) {\n",
+  [
+   19432,
    19656
   ],
   "    wxGetApp().preset_bundle->project_config.set_key_value(SnorcaStringing::key, new ConfigOptionInt(0));\n",
@@ -94114,6 +95004,11 @@
   "        native.open_paint_palette = [host] { if(host && !host->IsBeingDeleted())host->p->open_studio_portable(false,true); };\n",
   [
    28234,
+   28321
+  ],
+  "            if(!recipe.virtual_id)continue;\n",
+  [
+   28321,
    28442
   ],
   "// Only on initial entry, after the side panels have reached their final size.\n",
