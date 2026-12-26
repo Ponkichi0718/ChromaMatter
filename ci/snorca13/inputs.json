@@ -5868,14 +5868,24 @@
    "sha256": "daa92b0a3c8abe8c5f41f1fe4e96b797bd14c5b244907aa4a336b997542ba0b5"
   },
   "native/src/libslic3r/ChromaMatterLayerStack.cpp": {
-   "bytes": 102886,
+   "bytes": 103551,
    "origin": "text",
-   "sha256": "e55fd196916a74fa71298b738a6c533ba236195abf3d6b23a3f0ef91279d0c8d"
+   "sha256": "4f94ff27ea6e107dcefca5e12c3b9957f9a46cf099bd68f722dd599bb2384e46"
   },
   "native/src/libslic3r/ChromaMatterLayerStack.hpp": {
    "bytes": 7754,
    "origin": "text",
    "sha256": "585714dad1f3f9349e9319f02fbc1c25fe577d158d412c8302dbabab9be1a5a4"
+  },
+  "native/src/libslic3r/ChromaMatterMaterialDomain.cpp": {
+   "bytes": 8275,
+   "origin": "text",
+   "sha256": "af7ca809e35bd3bdc267f17cd8c17620636b910820d662b22cdc2b831e7b3363"
+  },
+  "native/src/libslic3r/ChromaMatterMaterialDomain.hpp": {
+   "bytes": 888,
+   "origin": "text",
+   "sha256": "90988299b38f154b63f7bbce505f617d1b53ed2c26ec07cf07a912c64f7a98d3"
   },
   "native/src/libslic3r/ChromaMatterNativePaint.cpp": {
    "bytes": 101615,
@@ -6553,9 +6563,9 @@
    "sha256": "b8360e69151281b3ac7f757a9498220430afdc82bbbfd091449fc5e374103269"
   },
   "native/src/libslic3r/MultiMaterialSegmentation.cpp": {
-   "bytes": 168843,
+   "bytes": 167739,
    "origin": "text",
-   "sha256": "86d1fafaf0cc727ed57b46bb5f3d6027c4cca75afc19fc6f892409414b49101c"
+   "sha256": "7f4ea0bb7b851a8b196e4bd1dcf61265eb45e5f746df0abf8a31068740cd1e33"
   },
   "native/src/libslic3r/ObjColorUtils.hpp": {
    "bytes": 12135,
@@ -8283,9 +8293,9 @@
    "sha256": "ea91243326de750eb656ef0f3abac2b9d38a08a5325f5f94558dadcc29371480"
   },
   "native/tests/cm_lithophane_regression.cpp": {
-   "bytes": 149342,
+   "bytes": 152210,
    "origin": "text",
-   "sha256": "d028831b8fbaa557d617ec33dd2736aab3a0d2c2273558e72f887230c7a7e781"
+   "sha256": "38a56939458c2016ed5f689faebc0e6bbe7cf94af86a3739057405dfc9af52ad"
   },
   "native/tests/cm_material_recompose_regression.hpp": {
    "bytes": 32593,
@@ -8740,5 +8750,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "a31161c3f470778b5e38d470a838c8a85879074041ba6a9f0a9eea003c02a200"
+ "sourceManifest": "fb1ebb71fbdd437ca445d320312660d34bec368404334e1d23fc626d0652293b"
 }

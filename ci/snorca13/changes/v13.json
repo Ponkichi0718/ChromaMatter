@@ -3358,6 +3358,63 @@
    131
   ]
  ],
+ "native/src/libslic3r/ChromaMatterMaterialDomain.cpp": [
+  [
+   0,
+   2
+  ],
+  "#include \"BoundingBox.hpp\"\n",
+  [
+   2,
+   159
+  ],
+  "bool invalid_nesting(const ExPolygons &regions) {\n",
+  "    const double tolerance = double(SCALED_EPSILON) * double(SCALED_EPSILON);\n",
+  "    for (const ExPolygon &region : regions) {\n",
+  "        double area = region.contour.area();\n",
+  "        if (!std::isfinite(area) || area < -tolerance)\n",
+  "            return true;\n",
+  "        if (region.holes.empty())\n",
+  "            continue;\n",
+  "        if (region.contour.points.empty())\n",
+  "            return true;\n",
+  "        const BoundingBox box = get_extents(region.contour);\n",
+  "        for (const Polygon &hole : region.holes) {\n",
+  "            if (hole.points.empty())\n",
+  "                continue;\n",
+  "            const BoundingBox inner = get_extents(hole);\n",
+  "            if (!box.contains(inner.min) || !box.contains(inner.max))\n",
+  "                return true;\n",
+  "            const double signed_area = hole.area();\n",
+  "            if (!std::isfinite(signed_area) || signed_area > tolerance)\n",
+  "                return true;\n",
+  "            area += std::min(0., signed_area);\n",
+  "        }\n",
+  "        if (area < -tolerance)\n",
+  "            return true;\n",
+  "    }\n",
+  "    return false;\n",
+  "}\n",
+  "\n",
+  [
+   159,
+   180
+  ]
+ ],
+ "native/src/libslic3r/ChromaMatterMaterialDomain.hpp": [
+  [
+   0,
+   5
+  ],
+  "\n",
+  "// Fast preflight for a generated Boolean result. Checks orientation, areas\n",
+  "// and hole bounds. This is not a full test for crossings or self-contacts.\n",
+  "bool invalid_nesting(const ExPolygons &regions);\n",
+  [
+   5,
+   15
+  ]
+ ],
  "native/src/libslic3r/ChromaMatterNativePaint.cpp": [
   [
    0,

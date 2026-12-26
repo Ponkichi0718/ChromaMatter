@@ -14,12 +14,15 @@ Mix Lab now reports the declared coat depth and the actual layer ranges
 in G-code, with a shortcut to the transmission estimate. Ambiguous files
 keep the usual viewer. A matched material table can also be used for a
 whole plate without unlocking recipe edits or print colour recording.
+If a tangent trim leaves a hole detached from its outer contour, the
+slicer recomputes the unpainted substrate from the original operands.
+Valid contours and the material direction checks stay in place.
 The workflow packages Mix Lab 1.11.0, checks the recovered files, slices
 procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-a31161c3f470778b5e38d470a838c8a85879074041ba6a9f0a9eea003c02a200.
+fb1ebb71fbdd437ca445d320312660d34bec368404334e1d23fc626d0652293b.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,
