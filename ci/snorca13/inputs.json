@@ -3228,14 +3228,14 @@
    "sha256": "9f01275f0acc9a062953a39ff30e2335a11cb20e4118478374aab120ef655d46"
   },
   "native/resources/snorca-mixlab/app/gcode-parser.js": {
-   "bytes": 27493,
+   "bytes": 31010,
    "origin": "text",
-   "sha256": "7dcce3e3453a7c411b3391035bee8700aa35944494b8271b6f518674ba0a38bd"
+   "sha256": "2e57ed0b8e934cb3cb07f019ec119a7446fe33a77240487e0f580ea94c5a7edb"
   },
   "native/resources/snorca-mixlab/app/gcode-project.js": {
-   "bytes": 9970,
+   "bytes": 11209,
    "origin": "text",
-   "sha256": "67cc5bbb4c877997913ae6fc87dcb3fe5b10a67672edce80e261c48e81cbe15c"
+   "sha256": "7561abfee3da7460f8f4aab56037f357d5eaf7a9d312251ffb67004dcc89142d"
   },
   "native/resources/snorca-mixlab/app/gcode-raster.js": {
    "bytes": 6487,
@@ -3273,9 +3273,9 @@
    "sha256": "4c20b8d4e66164b7a5ae9b9b4883a58da5c3cef7022e0f40a1911e63710ab0b1"
   },
   "native/resources/snorca-mixlab/app/gcode-view.js": {
-   "bytes": 62736,
+   "bytes": 65318,
    "origin": "text",
-   "sha256": "cb9f319e02fea66cf2f90b06c23122862e42a68b4ca610bb337896de035e8b82"
+   "sha256": "fcd7fef2b4c5d636adbf9c7eb67663bcd480a1485d54fb37b40edf69633540bb"
   },
   "native/resources/snorca-mixlab/app/gcode-wall-audit.js": {
    "bytes": 15811,
@@ -3298,9 +3298,9 @@
    "sha256": "a16bc179043b8d97f58cb83c86d872e3ad9f9459b23cf05780f2054ad2288ee3"
   },
   "native/resources/snorca-mixlab/app/gcode.html": {
-   "bytes": 21652,
+   "bytes": 21887,
    "origin": "text",
-   "sha256": "020550926b9d1d1a4b0698b86ccec36f1640135dce5411e6b056b32a827541b8"
+   "sha256": "e84660917123828ddd203489b7cef31dc9cc0226eab1b4bc3ca92f9c5cc8d522"
   },
   "native/resources/snorca-mixlab/app/image-targets.css": {
    "bytes": 2026,
@@ -3668,9 +3668,9 @@
    "sha256": "efd5410d9fddecf5f2ae355d225c31a7f31e63c648db038690bf195889961202"
   },
   "native/resources/snorca-mixlab/app/recipe-improve.js": {
-   "bytes": 31722,
+   "bytes": 33297,
    "origin": "text",
-   "sha256": "0634bbd9cc0af41aaf79376895f24c23573c15e756ba2b76b95d969ca5e00079"
+   "sha256": "fb173eadbd411ec17fef1140a9bdf468a43379115fcaebd10ee0ee414a7f3799"
   },
   "native/resources/snorca-mixlab/app/recipe-output.js": {
    "bytes": 31386,
@@ -3678,9 +3678,9 @@
    "sha256": "e4a4bb71a80c52bdcd5fd74c452d0a77b35afbd7997df5203c0cf2712d78e48a"
   },
   "native/resources/snorca-mixlab/app/recipe-project.js": {
-   "bytes": 70823,
+   "bytes": 75125,
    "origin": "text",
-   "sha256": "d29b006d0648e2e61f6ef71bc39448fb8b08ca4663afcf009890067476a1214f"
+   "sha256": "277f86c8ba01ee5fb079f3a6fefa8c60a39573c5ccd0212bb15816cd406a31f4"
   },
   "native/resources/snorca-mixlab/app/recommended-surface.js": {
    "bytes": 4070,
@@ -4063,9 +4063,9 @@
    "sha256": "aff50a5ca3467ea3902cfa8fba66d859335ff3ae6d9c62f93c5fcc83d6f19b3b"
   },
   "native/resources/snorca-mixlab/app/tests/gcode-backing-test.cjs": {
-   "bytes": 2453,
+   "bytes": 8047,
    "origin": "text",
-   "sha256": "17b5321afb97f01fbda1f288695472c23fb15ed1babe8a7fbb2ca00f9d41d6b0"
+   "sha256": "9890c61607092ca17b8c40e2965a9ed3268260a208a465278d3007e71abc303a"
   },
   "native/resources/snorca-mixlab/app/tests/gcode-grain-projection-test.cjs": {
    "bytes": 1423,
@@ -4438,9 +4438,9 @@
    "sha256": "aa4d0881fc901d2a4e3d2a622778b03c8e127f4559e72a5b1a631c98e48819a3"
   },
   "native/resources/snorca-mixlab/app/visual-match-ui.js": {
-   "bytes": 34580,
+   "bytes": 35118,
    "origin": "text",
-   "sha256": "c28b957085eaf63b47d37f785c187aad33a6ca7ae8b45868b2c8b17b5d8fe2f1"
+   "sha256": "4a8b3c5f9fa6c66600811acd742e86ade509505a4140b5c4d60cc58d27682e87"
   },
   "native/resources/snorca-mixlab/app/visual-match.css": {
    "bytes": 5322,
@@ -8740,5 +8740,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "273e9d6f6fa7f0ce8811248b12b1e6a2c4503998e1be490276214a41c78fea3b"
+ "sourceManifest": "a31161c3f470778b5e38d470a838c8a85879074041ba6a9f0a9eea003c02a200"
 }

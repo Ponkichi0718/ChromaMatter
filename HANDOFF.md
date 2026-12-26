@@ -10,12 +10,16 @@ place. Publication is a separate decision.
 The build retains mixed sublayers when applying a clear coat. A separate,
 optional two-pass setting lets the clear perimeter use shorter steps on
 eligible layers. The new guides cover thickness, contact and pitch.
+Mix Lab now reports the declared coat depth and the actual layer ranges
+in G-code, with a shortcut to the transmission estimate. Ambiguous files
+keep the usual viewer. A matched material table can also be used for a
+whole plate without unlocking recipe edits or print colour recording.
 The workflow packages Mix Lab 1.11.0, checks the recovered files, slices
 procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-273e9d6f6fa7f0ce8811248b12b1e6a2c4503998e1be490276214a41c78fea3b.
+a31161c3f470778b5e38d470a838c8a85879074041ba6a9f0a9eea003c02a200.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,
