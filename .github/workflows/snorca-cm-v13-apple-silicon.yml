@@ -1,7 +1,7 @@
-name: Snorca CM v1.3 beta · Apple Silicon
+name: Snorca CM v1.3 · Apple Silicon
 on:
   push:
-    branches: [build/snorca-cm-v1.3-beta-macos-arm64]
+    branches: [build/snorca-cm-v1.3-macos-arm64]
     paths: ['.github/workflows/snorca-cm-v13-apple-silicon.yml', 'ci/snorca13/**']
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'Ponkichi0718/ChromaMatter' && github.ref == 'refs/heads/build/snorca-cm-v1.3-beta-macos-arm64'
+    if: github.repository == 'Ponkichi0718/ChromaMatter' && github.ref == 'refs/heads/build/snorca-cm-v1.3-macos-arm64'
     runs-on: macos-15
     timeout-minutes: 345
     env:
@@ -130,7 +130,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/snorca13/artifacts"
           shasum -a 256 -c SHA256SUMS
-          unzip -tq Snorca-CM-v1.3-beta-macos-arm64-app.zip
+          unzip -tq Snorca-CM-v1.3-macos-arm64-app.zip
           python - <<'PY'
           from pathlib import Path
           import json, os
@@ -138,13 +138,19 @@ jobs:
           assert r["arch"] == "arm64" and r["commit"] == os.environ["GITHUB_SHA"]
           tests = json.loads(Path("MAC_HEADLESS.json").read_bytes())
           assert tests["status"] == "PASS" and tests["matched_sublayer_markers"] == 138
-          print("Apple Silicon · 5 project round trips · 138 sublayer markers")
+          wedge = json.loads(Path("COAT_CHECK.json").read_bytes())
+          assert wedge["draft"]["commands_sha256"] == wedge["plain"]["commands_sha256"]
+          assert wedge["mixed"]["stations"] == 90
+          assert wedge["mixed-half"]["pitch"]["core_z_mm"] == wedge["mixed"]["pitch"]["core_z_mm"]
+          assert wedge["plain-half"]["pitch"]["coat_passes"] == wedge["mixed-half"]["pitch"]["coat_passes"] == 50
+          assert wedge["minimum-half"]["pitch"]["coat_passes"] == 0
+          print("Apple Silicon · 5 project round trips · 138 sublayer markers · 6 coating tests")
           PY
       - name: Upload verified Apple Silicon app and test results
         if: env.BUILD_APP == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Snorca-CM-v1.3-beta-macos-arm64
+          name: Snorca-CM-v1.3-macos-arm64
           path: ${{ runner.temp }}/snorca13/artifacts/
           compression-level: 0
           retention-days: 14
