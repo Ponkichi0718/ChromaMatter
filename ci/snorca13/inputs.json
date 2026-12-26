@@ -6068,9 +6068,9 @@
    "sha256": "c7bf61a753629062c875963620a3a80e046d6b35c608ca75b8a5df3ddbf2ec33"
   },
   "native/src/libslic3r/ColorLift/ColorLift.hpp": {
-   "bytes": 11709,
+   "bytes": 12166,
    "origin": "text",
-   "sha256": "15de098aa9aaf8277827ac789af19c52338402c81d9f4a389467ca81dd4a818d"
+   "sha256": "c6666ff256b5a34f0db12ecc8644fae0d6569d1ea3707798cd132a201ef0dd2c"
   },
   "native/src/libslic3r/ColorLift/ColourBounds.inc": {
    "bytes": 1757,
@@ -7098,9 +7098,9 @@
    "sha256": "f212518697a44780d580a046bd62f54b88fdb2f31baf0bf6c3da731880b62f8b"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioCutPanel.hpp": {
-   "bytes": 149735,
+   "bytes": 149772,
    "origin": "text",
-   "sha256": "0755e2bfbbb83a085f39035de650c007cd8d2356f9282c8505fcd040db6b9cbd"
+   "sha256": "08da93a2308d18fe31635a024b228d8fe94f7e0c0d7e0b735e74e47f7dfac5f6"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioDiagram.hpp": {
    "bytes": 24954,
@@ -7473,9 +7473,9 @@
    "sha256": "f0042f3c30151c5b3d54a29f61966443abb18d5c412f27a33831bd2702e29f21"
   },
   "native/src/slic3r/GUI/Gizmos/ChromaMatterContourI18n.hpp": {
-   "bytes": 73976,
+   "bytes": 74561,
    "origin": "text",
-   "sha256": "ccb682a5ae497c06374d1e45af4857ed778ee81c170673babbadd9f248af4f7e"
+   "sha256": "26d48756b342c95dd3e357b38841e0b8b2273acca70605c6a46724a1ada4dd27"
   },
   "native/src/slic3r/GUI/Gizmos/ChromaMatterSectionFit.hpp": {
    "bytes": 3276,
@@ -7688,9 +7688,9 @@
    "sha256": "1c51dd7381de82c61c4a165522e01f644b8d1445350bd1f7221185271d498469"
   },
   "native/src/slic3r/GUI/Jobs/ArrangeJob.cpp": {
-   "bytes": 40711,
+   "bytes": 42065,
    "origin": "text",
-   "sha256": "2a1cf12026afb0bb309da07f2d67c05421c5bd787bd2f50f27877a0bf75a7df9"
+   "sha256": "d01c743c935dfcc63664acd4ef5ac2d8c8ff10979eb024307f36673ccac77b5f"
   },
   "native/src/slic3r/GUI/Jobs/ArrangeJob.hpp": {
    "bytes": 2424,
@@ -8293,9 +8293,9 @@
    "sha256": "288033f0ea4f03574faa5d67dab462ca1ed722e6ebc4cf2c371367bb1108bfff"
   },
   "native/tests/cm_directional_colour_cut.cpp": {
-   "bytes": 38529,
+   "bytes": 38602,
    "origin": "text",
-   "sha256": "090c68eecdec5cd11a3701b14438d117f1523a9547734d577f0d790723d1e85a"
+   "sha256": "dec68558dea567aac25ac14c92118d3ac18395dd064b5d1254cf12ba9844d15d"
   },
   "native/tests/cm_flat_shadow_regression.hpp": {
    "bytes": 40775,
@@ -8765,5 +8765,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "a1395847b325954f61f85a9c42875cdae76c17b3f7285db5d86ed6e14b3efc48"
+ "sourceManifest": "3a4505056b50177d0624384b4f13ccffaeff3906d719f3f34b7a9357e5472a06"
 }

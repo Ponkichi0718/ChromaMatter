@@ -1,5 +1,41 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 cut and joint precision, 2026-12-27
+
+The owner requested a three-platform build with the latest changes, using
+the public macOS 15 runner for Apple Silicon. This build-only branch keeps
+the reviewed workflow and the release, site and default branch in place.
+
+An optimized Linux build could leave some vertex coordinates at a
+different precision from the stored model. Match float storage before
+validating planes, pegs and thin roots, and distinguish scale and grid
+errors from the face limit. Closed mesh, volume, clearance and withdrawal
+checks still apply. Include an independent coordinate regression in
+the directional cut suite. Explicit Arrange grounds elevated, single
+withdrawn parts in scope without modifying assembly transforms. Keep
+locked objects and intentionally sunk parts in place. The cut preview
+now points to Arrange. The previous macOS job ended before the
+hosted runner picked it up. Verify this replacement build from scratch.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+3a4505056b50177d0624384b4f13ccffaeff3906d719f3f34b7a9357e5472a06.
+Local tests covered Mix Lab decisions and undo, native return checks,
+slicing regressions, sample geometry and both interface languages.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/interface.json
+* ci/snorca13/changes/native.json
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/changes/v13.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 contact and palette checks, 2026-12-27
 
 The owner requested a three-platform build with the latest changes, using
