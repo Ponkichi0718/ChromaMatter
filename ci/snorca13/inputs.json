@@ -7123,9 +7123,9 @@
    "sha256": "c2f7571803f633eaa2346017201b38a2ba78a06e875a16911ca077f79a258031"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioMaterialsPanel.hpp": {
-   "bytes": 52719,
+   "bytes": 55173,
    "origin": "text",
-   "sha256": "8c540957946090dcb1faa0da030b593a9000c7a0eba225902d824ff33246e745"
+   "sha256": "cf0efaa723f56d1f9ef7799bc203ce3324431a02821b49f6db52322739521033"
   },
   "native/src/slic3r/GUI/ChromaMatterStudioMaterialsTypes.hpp": {
    "bytes": 2242,
@@ -7808,9 +7808,9 @@
    "sha256": "5574780ce3afcf52912a8c807f82ba2716527e84df41240763d5160c430470f9"
   },
   "native/src/slic3r/GUI/Plater.cpp": {
-   "bytes": 2080710,
+   "bytes": 2089058,
    "origin": "text",
-   "sha256": "f4793c3e5d8fd4753664e910d6829270a9691f79f866c83fa543f2ab3c8a74be"
+   "sha256": "3dfb96482ac5a976fb23ce1b3c533dbeb65d07ce1a9aeed872e9808f4c412f42"
   },
   "native/src/slic3r/GUI/Plater.hpp": {
    "bytes": 54625,
@@ -8755,5 +8755,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "a8005253b75c6efeb723e616223ef5a87bb48ef72665642b191b44e4f97a069a"
+ "sourceManifest": "531fd60ddbad136ca4c85745e1ad8da19f65050e4ac553992deb8382ef2698dd"
 }

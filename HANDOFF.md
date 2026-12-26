@@ -36,7 +36,9 @@ ChromaMatterStudioSublayerPanel.hpp, ChromaMatterStudioCompositeDialog.hpp,
 ChromaMatterStudioMixDialog.hpp, ChromaMatterPlateStructureSummary.hpp,
 Plater.cpp and MixedFilamentDialog.cpp. The recipe editor shows live
 material percentages and keeps the example values in their own guide.
-Model Studio records recipe edits and creation in the project undo history.
+Model Studio records recipe edits, creation, merge and deletion in the
+project undo history. Recipes assigned to mixed shells stay protected.
+Refresh the recipe list explicitly when switching plates.
 Plater.cpp and ChromaMatterStudioMaterialsPanel.hpp keep inactive recipes
 out of the print-channel numbering and identify the assigned shell recipe.
 The slicing code and build workflow remain unchanged.
@@ -45,7 +47,7 @@ procedural coupons and checks the extracted application on the runner.
 
 Local reconstruction matched all 17,481 common source entries and
 15 runtime-only resources. The expected sorted input digest is
-a8005253b75c6efeb723e616223ef5a87bb48ef72665642b191b44e4f97a069a.
+531fd60ddbad136ca4c85745e1ad8da19f65050e4ac553992deb8382ef2698dd.
 The local checks of the algorithm used Windows and Linux, with manual
 UI trials on Windows. These checks do not qualify the new Mac binary.
 Next, inspect the CI build record, ad-hoc signature, window observations,
