@@ -6353,9 +6353,9 @@
    "sha256": "f0744a629b6dad71168679eb3088db91eef8d158873e62dfe5c70da5f1d3c474"
   },
   "native/src/libslic3r/GCode.cpp": {
-   "bytes": 599084,
+   "bytes": 599060,
    "origin": "text",
-   "sha256": "3329ed145dd61924d43bd69311a0a3356b92885d57c035fee6911ba8ae6420cf"
+   "sha256": "355a42e10dd838dd7e90d5d5cbfd786e23a5c9c5d265a7d0de21df703f5602e5"
   },
   "native/src/libslic3r/GCode.hpp": {
    "bytes": 35367,
@@ -6423,9 +6423,9 @@
    "sha256": "1aff5ef30af71240b8664dba1fadca814822358bc8740e6da9e41b7c0c4209a5"
   },
   "native/src/libslic3r/GCode/ShortWallReturn.hpp": {
-   "bytes": 19276,
+   "bytes": 21462,
    "origin": "text",
-   "sha256": "20c7e99182113be1269e4c8b8941207ebad98c8acd08d935d44e311d021cde37"
+   "sha256": "cf0d0e0c159b4b6f0521a91609ff61f013f557dbb532580b82f4772a783b3d8c"
   },
   "native/src/libslic3r/GCode/SublayerPassScope.hpp": {
    "bytes": 1068,
@@ -8388,9 +8388,9 @@
    "sha256": "4ff2c118ab63fd345ae6772cfe981621e2c74533f1d777d771f1d695fcbc0e8b"
   },
   "native/tests/cm_short_path_regression.hpp": {
-   "bytes": 21018,
+   "bytes": 25748,
    "origin": "text",
-   "sha256": "ac0ce15fbf23438b81f8ca2c0b60e2a8fc8deb9e9a318cd6007544d867fbbd7f"
+   "sha256": "a88226236b26bfbc6d86a288de1d4119c2f3c2d7e3c44c100de056cf61e45873"
   },
   "native/tests/cm_stl_import_regression.hpp": {
    "bytes": 18463,
@@ -8765,5 +8765,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "577a06714b818ceb1c297da48bd91ffd2773eeb6f0491efc3ea892e4837711bf"
+ "sourceManifest": "45a81c0f546f50e1a1c84987ad055d371f400527daec5b9d54076d7dfbc6d755"
 }

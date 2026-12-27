@@ -1,5 +1,35 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 short wall paths, 2026-12-27
+
+The owner requested all three platforms and the public Apple Silicon runner.
+Use only the existing dedicated build branch. Leave the workflow, default
+branch, versions, published releases and site unchanged.
+
+Handle all orders of a short out-and-back wall and its straight approach.
+Keep every commanded deposit. Require exact shared vertices, matching
+extrusion parameters, a supported entry, no new travel distance and
+unchanged retraction classes. Reject uncertain exits. Add regression
+coverage for permuted input, closed paths with a fixed start, seam
+selection, mismatched deposition settings and travel thresholds.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+45a81c0f546f50e1a1c84987ad055d371f400527daec5b9d54076d7dfbc6d755.
+Local checks cover both native builds, ordered strokes and application build inputs. They
+do not establish the result of the new hosted run.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/native.json
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 Mix Lab layer conversion, 2026-12-27
 
 The owner requested three platforms with the public Apple Silicon runner.
