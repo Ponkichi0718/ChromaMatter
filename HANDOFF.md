@@ -1,3 +1,22 @@
+## Apple Silicon build check for Snorca CM v1.3
+
+One hosted check observed an abnormal exit on reopening the profile saved
+after closing the test project. Keep the existing source, signatures,
+sample data, native build and all four launch checks. Exercise the same
+extracted application through nine additional saved-profile launches. Use
+both a copy of the original post-project profile and settings saved by the
+preceding reopen. Stop on the first failure. A diagnostic replay is never
+counted as a pass. Only filtered observations may appear in the build log.
+
+Changes are confined to this note, ci/snorca13/observe_window.py and
+ci/snorca13/test_profile_cycle.py. The local tests cover repeated opens,
+restored profiles, exit failures, incomplete records and filtered crash
+reports. They do not establish application stability on macOS. The next
+gate is a successful hosted build with every launch and close confirmed,
+then archive, signature and source verification. Build diagnostics, local
+artifacts and private inputs stay outside this repository. Do not publish
+release assets or update the default branch as part of this check.
+
 # ChromaMatter cross-PC handoff
 
 ## Snorca CM v1.3 short wall paths, 2026-12-27

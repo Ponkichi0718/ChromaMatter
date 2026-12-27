@@ -4,6 +4,7 @@ import os
 import re
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import time
@@ -52,12 +53,16 @@ def safe_frame(symbol):
 def crash_frames(pid, exe):
     # Inspect only a fresh report with the exact PID of the tested application.
     folder = Path.home() / "Library/Logs/DiagnosticReports"
-    for _ in range(8):
-        for path in folder.glob("*.ips"):
+    for _ in range(16):
+        for path in list(folder.glob("*.ips")) + list((folder / "Retired").glob("*.ips")):
             if not path.name.startswith(("Snapmaker_Orca", "Snorca CM")) or path.is_symlink():
                 continue
             try:
-                data = json.loads(path.read_bytes().split(b"\n", 1)[1])
+                raw = path.read_bytes()
+                try:
+                    data = json.loads(raw)
+                except ValueError:
+                    data = json.loads(raw.split(b"\n", 1)[1])
                 if data.get("pid") != pid or data.get("procName") != exe.name:
                     continue
                 index = data["faultingThread"]
@@ -192,8 +197,100 @@ FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: repo
     print("Project launch", json.dumps(report, sort_keys=True), flush=True)
     if clean(fresh) and clean(second) and clean(report):
         # Reopen the same on-disk profile and saved layout with no file argument.
-        report["reopened"] = trial([str(exe)], output, data, work, probe, "reopened")
+        saved_profile_cycle(report, exe, output, data, work, probe)
     return report
+
+
+# The exit check is deliberately repeated on an identical saved profile as
+# well as a profile written by a preceding clean reopen. Never retry into a
+# pass after a failed launch. Diagnostic runs have no effect on that gate.
+EXTRA_REOPENS = 9
+
+
+def saved_profile_cycle(report, exe, output, data, work, probe):
+    template = work / "project-settings"
+    if data.is_symlink() or not data.is_dir() or template.exists():
+        raise ValueError("A fresh private profile is required")
+    shutil.copytree(data, template, symlinks=True)
+    rows = report["profileCycle"] = []
+    for number in range(EXTRA_REOPENS + 1):
+        # Alternate continuous operation and a fresh copy of the profile
+        # saved on project close. Keep all paths on this temporary runner.
+        if number and number % 2 == 0:
+            used = work / ("post-reopen-" + str(number))
+            if used.exists() or data.is_symlink() or not data.is_dir():
+                raise ValueError("Unexpected state after reopen")
+            data.rename(used)
+            shutil.copytree(template, data, symlinks=True)
+        mode = "reopened" if not number else "reopened_" + str(number)
+        row = trial([str(exe)], output, data, work, probe, mode)
+        if number:
+            rows.append(row)
+        else:
+            report["reopened"] = row
+        print("Saved profile", mode, "exit", row.get("exit_code"), "clean", bool(clean(row)), flush=True)
+        if not clean(row):
+            break
+
+
+def all_launches_clean(result):
+    rows = result.get("profileCycle", [])
+    fixed = [result, result.get("freshProfile", {}), result.get("freshRepeat", {}), result.get("reopened", {})]
+    modes = ["project", "fresh", "fresh_repeat", "reopened"] + [
+        "reopened_" + str(i) for i in range(1, EXTRA_REOPENS + 1)]
+    return len(rows) == EXTRA_REOPENS and all(
+        row.get("mode") == mode and clean(row) for row, mode in zip(fixed + rows, modes))
+
+
+def replay_exit(args, env, work, probe, data):
+    # After a failed gate only. Launch our own test executable as a debugger
+    # child. Do not attach to another process. Use the same macOS quit request.
+    # Keep just symbol names from that child; never export the debugger log.
+    if len(args) != 1 or Path(args[0]).name != "Snapmaker_Orca":
+        return {}
+    pidfile = work / "diagnostic-child.pid"
+    stream = work / "diagnostic-exit.log"
+    if pidfile.exists() or stream.exists():
+        return {}
+    snippet = "script print(lldb.debugger.GetSelectedTarget().GetProcess().GetProcessID(), file=open(" + repr(str(pidfile)) + ", 'x'))"
+    cmd = ["xcrun", "lldb", "--no-lldbinit", "--batch", "-o", "process launch --stop-at-entry",
+           "-o", snippet, "-o", "continue", "-k", "thread backtrace -c 30", "-k", "quit", "--", args[0]]
+    reply = {"quit": "not requested"}
+    try:
+        with stream.open("xb") as fd:
+            proc = subprocess.Popen(cmd, env=env, stdout=fd, stderr=fd, start_new_session=True)
+            try:
+                for _ in range(40):
+                    if proc.poll() is not None:
+                        break
+                    if pidfile.is_file() and pidfile.stat().st_size:
+                        pid = int(pidfile.read_text().strip())
+                        if 1 < pid < 1_000_000:
+                            # Only after the same main-window condition was met.
+                            for _ in range(12):
+                                time.sleep(3)
+                                if proc.poll() is not None:
+                                    break
+                                state = json.loads(subprocess.check_output([str(probe), str(pid)], timeout=8))
+                                if main_window(state["windows"], startup(stream, data)):
+                                    time.sleep(6)
+                                    if proc.poll() is None:
+                                        reply["quit"] = subprocess.check_output(
+                                            [str(probe), str(pid), "--request-quit"], text=True, timeout=8).strip()
+                                    break
+                        break
+                    time.sleep(.5)
+                proc.wait(timeout=28)
+            finally:
+                if proc.poll() is None:
+                    os.killpg(proc.pid, 9)
+                    proc.wait(timeout=6)
+        text = stream.read_text(errors="replace")
+        reply["captured"] = any(reason in text for reason in ("EXC_BAD_ACCESS", "SIGSEGV", "SIGABRT"))
+        reply["frames"] = [safe_frame(s) for s in re.findall(r"frame #\d+:\s*(.+)", text)[:28]]
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError):
+        reply["incomplete"] = True
+    return reply
 
 
 def clean(result):
@@ -281,6 +378,8 @@ def trial(args, output, data, work, probe, mode):
         report["crash"] = crash_frames(app.pid, Path(args[0]))
         if mode == "project":
             report["replay"] = debug_retry(args, env, work)
+        elif mode.startswith("reopened") and report.get("quit") == "requested":
+            report["replay"] = replay_exit(args, env, work, probe, data)
     return report
 
 
@@ -295,5 +394,5 @@ if __name__ == "__main__":
             result = {"capture": None, "mainWindowObserved": False, "observation_error": type(error).__name__}
     print("ZIP launch observation", json.dumps(result, sort_keys=True))
     (output / "MAC_WINDOW.json").write_text(json.dumps(result, indent=2) + "\n")
-    if not all(clean(row) for row in (result, result.get("freshProfile", {}), result.get("freshRepeat", {}), result.get("reopened", {}))):
-        raise SystemExit("Both fresh launches, project launch and reopen must each show the editor and exit normally")
+    if not all_launches_clean(result):
+        raise SystemExit("Every fresh, project and saved-profile launch must show the editor and exit normally")
