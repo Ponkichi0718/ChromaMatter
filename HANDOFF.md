@@ -1,5 +1,36 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 painted contour recovery, 2026-12-27
+
+The owner requested a three-platform build using the public Apple Silicon
+runner. Only the dedicated build branch is updated. Keep the workflow,
+default branch, published releases, and website unchanged.
+
+When the normal colour graph fails on an isolated crossing within one
+contour, a narrowly bounded retry can move one vertex by up to 0.002 mm.
+Keep the order of all nonzero colour spans, reject ambiguous corrections,
+and revalidate the resulting diagram and its segment sites. Retain the
+original fallback for more complex intersections. New generic regression
+cases include winding, orientation, offsets, separate loops and nearby
+geometry. The previous 0.10 mm normal-mixing correction remains in place.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+80fb6470b2cb3c1db422e1077003608a014980f69913b4bf2935aef30f64d928.
+Local checks cover the paint graph and application build inputs. They
+do not establish the result of the new hosted run.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/slicing.json
+* ci/snorca13/changes/v13.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 normal mixing layer height, 2026-12-27
 
 The owner requested a three-platform build using the public Apple Silicon

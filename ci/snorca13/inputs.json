@@ -5758,9 +5758,9 @@
    "sha256": "27861852d65ad97dc0983cad4236cc77e98fe642bbf8e43551cff82998bed010"
   },
   "native/src/libslic3r/ChromaMatterContourRetry.hpp": {
-   "bytes": 4824,
+   "bytes": 10425,
    "origin": "text",
-   "sha256": "a6f77a64fb1a7bacbbd9cdcf8bc07765e573d8dcb2386342909f5143afd6ee63"
+   "sha256": "a8eeb7b033447e50ef79fd55d9f65402bb738d46a21361243bacecf266a7f0bd"
   },
   "native/src/libslic3r/ChromaMatterCornerCut.ipp": {
    "bytes": 19871,
@@ -6563,9 +6563,9 @@
    "sha256": "b8360e69151281b3ac7f757a9498220430afdc82bbbfd091449fc5e374103269"
   },
   "native/src/libslic3r/MultiMaterialSegmentation.cpp": {
-   "bytes": 167739,
+   "bytes": 168686,
    "origin": "text",
-   "sha256": "7f4ea0bb7b851a8b196e4bd1dcf61265eb45e5f746df0abf8a31068740cd1e33"
+   "sha256": "37113b06090afa49710ec5f5be22a247d63d71c72d7d8710d623e4dde29b8496"
   },
   "native/src/libslic3r/ObjColorUtils.hpp": {
    "bytes": 12135,
@@ -8263,9 +8263,9 @@
    "sha256": "ba158d15ffb3ba348a0d110e61f137e63bba0c9898b881e016348f6dbbdcfbc9"
   },
   "native/tests/cm_coat_paint_tests.cpp": {
-   "bytes": 15735,
+   "bytes": 19232,
    "origin": "text",
-   "sha256": "4eeb01aa129d932c625a81c8bbac26b46e85ea2e5a3d041be22a4099079f0ea1"
+   "sha256": "8974962f260a00d2fd4b6bd8d09bafa8c1e6d98a7f499850cdab787e47d301f1"
   },
   "native/tests/cm_color_weave_geometry.cpp": {
    "bytes": 4183,
@@ -8765,5 +8765,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "6958fc9d669b3d2d427af7e2cc8c44ab2a947228fe9ad23cfdf2d4d8647a8f3e"
+ "sourceManifest": "80fb6470b2cb3c1db422e1077003608a014980f69913b4bf2935aef30f64d928"
 }
