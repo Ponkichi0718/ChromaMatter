@@ -1,5 +1,36 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 Mix Lab layer conversion, 2026-12-27
+
+The owner requested three platforms with the public Apple Silicon runner.
+Only the existing dedicated build branch is updated. Leave the workflow,
+default branch, published releases and site unchanged.
+
+Keep the initial height and use 0.10 mm for subsequent whole layers.
+Estimate visible material fractions from transformed face areas in a
+two-filament stack. Constrain nearby recipes, protect measured or held
+inputs and offer the choice to keep the ratios. Bound local changes in
+the phase order and check saved cycles. Include checks for reflected
+geometry, uncertain paint, cancellation, invariants and round trips.
+The model cannot guarantee a physical colour match.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+577a06714b818ceb1c297da48bd91ffd2773eeb6f0491efc3ea892e4837711bf.
+Local checks cover the layer conversion and application build inputs. They
+do not establish the result of the new hosted run.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/mix-lab-app.json
+* ci/snorca13/changes/mix-lab-tests.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 painted contour recovery, 2026-12-27
 
 The owner requested a three-platform build using the public Apple Silicon
