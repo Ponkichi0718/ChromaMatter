@@ -3428,9 +3428,9 @@
    "sha256": "cd5152334552e27d1c7204eec4b623327be35e810c8815bacf36c5cbb6a41a84"
   },
   "native/resources/snorca-mixlab/app/model-draft.js": {
-   "bytes": 72851,
+   "bytes": 75811,
    "origin": "text",
-   "sha256": "050f1c370b46b637c7a99fae219c1a474ac97086eb5aab3cd64f220dd66c80ce"
+   "sha256": "4a2cae12627d1695cef5ce3fd6354dd62c203b06a4a3bffd8b4be20a67664281"
   },
   "native/resources/snorca-mixlab/app/model-editor.css": {
    "bytes": 19946,
@@ -3438,9 +3438,9 @@
    "sha256": "ecc89df1d8bcd4fa2dcaea9f8331e6c7099a83c696fc5f494c6e4162528bca92"
   },
   "native/resources/snorca-mixlab/app/model-editor.js": {
-   "bytes": 83481,
+   "bytes": 84693,
    "origin": "text",
-   "sha256": "2113f9bec4c2d416e5c81509777229e2a4decf313b5e0a2bcf35fe0cd86b30cd"
+   "sha256": "ecd7ea87210b3a0f633d53c6fcf6a51e0872811020655a6a4e2045055de7fe3d"
   },
   "native/resources/snorca-mixlab/app/model-object-view.js": {
    "bytes": 24221,
@@ -3643,9 +3643,9 @@
    "sha256": "234378c18466b8cab53e2a629e15e6215b8b7cb253f4cb33822f1397345a3755"
   },
   "native/resources/snorca-mixlab/app/quick-prime.js": {
-   "bytes": 16557,
+   "bytes": 16887,
    "origin": "text",
-   "sha256": "fcdd198384ce95c69be75c730af105813887059727572bc72fc1e22ddc588af1"
+   "sha256": "9e53dbefe9e12643234e735f605ea40915defae3a831df9029bbf60605a8a8a9"
   },
   "native/resources/snorca-mixlab/app/quick-print-settings.js": {
    "bytes": 31383,
@@ -3663,9 +3663,9 @@
    "sha256": "f8be224210e492122f199dc4b68b73d0cc6ad7393f330ff9b837f2b53667517e"
   },
   "native/resources/snorca-mixlab/app/quick.js": {
-   "bytes": 60879,
+   "bytes": 60893,
    "origin": "text",
-   "sha256": "df0e26a45fbdd1251f53813b8db899c638370f92aecf02560f7ce111c14857c3"
+   "sha256": "8f3aff201a1b38b8eae55692139f666841c60c78f11c68c9076afe932b0313b2"
   },
   "native/resources/snorca-mixlab/app/recipe-improve.js": {
    "bytes": 33965,
@@ -4148,9 +4148,9 @@
    "sha256": "bfde2d692ac11ef2f5abba8854b19dda0da7052d8fae4424e72da4943b17e640"
   },
   "native/resources/snorca-mixlab/app/tests/model-draft-test.cjs": {
-   "bytes": 50473,
+   "bytes": 53173,
    "origin": "text",
-   "sha256": "83951241f5b48b91db3cf6eea6adc7129a0ba1a47d402fd7bcc53d8bdfc3eab7"
+   "sha256": "da2419f853d471c82e7b5726c7acb0a5aa59424f6418dcb5d61279ccc47d66b5"
   },
   "native/resources/snorca-mixlab/app/tests/model-object-pick-test.cjs": {
    "bytes": 6024,
@@ -4363,9 +4363,9 @@
    "sha256": "aa05705507d29902c2b9d9226ea4ccba4b97764d698c40cfc26fcf2e014f750d"
   },
   "native/resources/snorca-mixlab/app/tests/tower-compact-test.cjs": {
-   "bytes": 7799,
+   "bytes": 8723,
    "origin": "text",
-   "sha256": "0d75a418e6ed96e0eae23ac5065e779fd68f62e57239d1f5fb699ec161cde489"
+   "sha256": "732a43f72fd50bdd895d9f8f3c2bd9039247796d73bd643fb36898f18a31fbd9"
   },
   "native/resources/snorca-mixlab/app/tests/tower-compact-write-test.cjs": {
    "bytes": 9816,
@@ -4393,9 +4393,9 @@
    "sha256": "66cc1cbaed537a948c1c11631574233e90f127fcdf3bb70ad85dca30ec775665"
   },
   "native/resources/snorca-mixlab/app/tower-compact.js": {
-   "bytes": 23553,
+   "bytes": 23983,
    "origin": "text",
-   "sha256": "3090aeed5f2904809927c35e7fde0249be97dabf09345dd3a59f2086b7b8fba7"
+   "sha256": "d5311c806cfafb0a6f67803267ea04407dd6c492c2d4a7515fccd2c80bde085c"
   },
   "native/resources/snorca-mixlab/app/tower-project.js": {
    "bytes": 16029,
@@ -7928,9 +7928,9 @@
    "sha256": "14b5a87498cbe3fe647f0dd0a542a2b761467c20892974ff3300223f467a6d80"
   },
   "native/src/slic3r/GUI/SnorcaMixLabApply.hpp": {
-   "bytes": 70060,
+   "bytes": 72827,
    "origin": "text",
-   "sha256": "974df97488b990bd9a5a96614f5dcaf3eb029bb9cf0c57fe5666552ca9732011"
+   "sha256": "8d1c5367261f9cfc96080c2c7fba8e1c2e1c8c0f14b29ea78d2322bad30322b0"
   },
   "native/src/slic3r/GUI/SnorcaMixLabBaselineOutput.hpp": {
    "bytes": 3024,
@@ -8765,5 +8765,5 @@
   "Snorca-CM-v1.2-source.tar.gz": "b7baaa6c2d30fd6e0b3bcee6d78c76c51a370f3a20d505196d13ff49be49e695"
  },
  "release": "1.3.0",
- "sourceManifest": "3a4505056b50177d0624384b4f13ccffaeff3906d719f3f34b7a9357e5472a06"
+ "sourceManifest": "6958fc9d669b3d2d427af7e2cc8c44ab2a947228fe9ad23cfdf2d4d8647a8f3e"
 }

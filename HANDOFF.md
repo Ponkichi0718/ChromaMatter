@@ -1,5 +1,39 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 normal mixing layer height, 2026-12-27
+
+The owner requested a three-platform build using the public Apple Silicon
+runner. This branch only builds the macOS application. Leave the default
+branch, workflow, public downloads, existing release and website unchanged.
+
+Normal mixing uses one material per complete layer of a recipe. On an
+explicit whole-model selection, set the main pitch to 0.10 mm and preserve
+the original first layer. Replace conflicting layer ranges and local pitch
+overrides only in this edit. Respect printer limits. The sublayer optimizer
+retains the source parent pitch. Size the hex tower for the new pitch and
+invalidate stale layout plans. Validate the corresponding settings and
+fixed short-path assistance on return to the slicer. Keep prior settings
+on cancel. Legacy projects stay unchanged on opening.
+
+Local reconstruction has to match 17,481 common entries and 15 extra
+resources. The expected source manifest for this build is
+6958fc9d669b3d2d427af7e2cc8c44ab2a947228fe9ad23cfdf2d4d8647a8f3e.
+Local checks covered Mix Lab, the native return validator, layer overrides,
+preserved first layers, error handling and example re-slices. These checks
+do not establish the result of the new hosted run.
+Next, check build and launch evidence on the public runner, the received
+archive, signatures, component identity and example round trips. No test
+asserts physical adhesion, surface finish, tool changes or hardware fit.
+Keep personal work, models, media, binaries and diagnostic output local.
+Do not publish a release here. All earlier distribution gates still apply.
+
+Files changed in addition to this handoff
+
+* ci/snorca13/changes/interface.json
+* ci/snorca13/changes/mix-lab-app.json
+* ci/snorca13/changes/mix-lab-tests.json
+* ci/snorca13/inputs.json
+
 ## Snorca CM v1.3 cut and joint precision, 2026-12-27
 
 The owner requested a three-platform build with the latest changes, using
