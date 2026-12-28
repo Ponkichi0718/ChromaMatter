@@ -1,5 +1,29 @@
 # ChromaMatter cross-PC handoff
 
+## Snorca CM v1.3 and Mix Lab 1.11.0 release — 2026-12-28
+
+Publish the existing three-platform v1.3 build, manuals and videos on GitHub
+and chromamatter.app. The stable tag snorca-cm-v1.3 points to the Apple
+Silicon build commit cda89f23da7f07f38e6cde273a6953192e652c5e. Use the
+attached Snorca-CM-v1.3-source.zip for the full corresponding source,
+platform resources and build instructions. Keep v1.2 and v1.3 beta available.
+The standalone v0.9 tree, checks and restrictions are unchanged.
+
+This documentation update covers README.md, README_EN.md, README_JA.md,
+README_PUBLIC_EN.md, README_PUBLIC_JA.md and HANDOFF.md. It links both
+132-page guides, the 12 lessons in each language, practice files and the
+seven-minute English tour. Check the identical language copies, download
+targets, guide anchors, release asset lengths and digests, git diff and
+working tree. All three app packages contain the same 347 Mix Lab files.
+
+The Mac package is ad hoc signed and unnotarized. One save-and-quit test
+exited abnormally. Four repeats and 13 further checks exited normally.
+The cause remains unknown. Next, investigate that exit on hardware and
+validate colour, coat adhesion and fit on test prints. Keep private models,
+local Windows experiments, personal profiles, credentials, raw recordings
+and test logs out of public files. Do not replace existing assets with
+unverified builds or treat predicted colours as measurements.
+
 ## Snorca CM v1.3 beta and Mix Lab 1.10.1 publication — 2026-12-19
 
 Publish the three-platform beta and its bilingual guides on GitHub and

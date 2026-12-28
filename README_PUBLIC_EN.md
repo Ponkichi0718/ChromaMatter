@@ -1,26 +1,77 @@
+<a id="snorca-cm-v13"></a>
+
+# Snorca CM v1.3 + Mix Lab 1.11.0
+
+[日本語](README_JA.md) · **[Download v1.3](https://chromamatter.app/download#v13)** · [Release notes](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/snorca-cm-v1.3) · [Manuals and videos](https://chromamatter.app/manual#guides) · [7-minute tour](https://chromamatter.app/manual#tour)
+
+Paint, cut and slice a model in one place. In the [Aster example](https://chromamatter.app/v13/learn/EN/Aster.html), three filaments make eight mixes. Open the 3MF and matching G-code in Mix Lab, compare the two ways of mixing and check the predicted colours against the new slice.
+
+<a href="https://chromamatter.app/manual#tour"><img src="https://chromamatter.app/media/snorca/Snorca-CM-v1.3-Release-Tour-EN.jpg" width="520" alt="Watch the seven-minute Snorca CM v1.3 tour in English. Aster shows eight mixes on a sliced surface." /></a>
+
+## Install Snorca CM v1.3
+
+The stable release is based on Snapmaker Orca 2.4.2. All three desktop packages include Mix Lab 1.11.0. Keep your previous installation and open a copy of your project.
+
+| Platform | Download | First launch |
+| --- | --- | --- |
+| Windows x64 | [ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-Windows-x64.zip) | Extract all files together. Open `Snorca CM.exe`. |
+| macOS · Apple Silicon | [ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-macos-arm64-app.zip) | Extract `Snorca CM.app` on your Mac. Tested on macOS 15. |
+| Linux x86_64 | [tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-Linux-x86_64.tar.gz) | Preserve permissions and links. Run `./Start-Snorca-CM.sh`. Tested on Ubuntu 22.04. |
+
+**Mac users** · The app has an ad hoc signature, without Developer ID or Apple notarization. macOS may block launch. Save before quitting. One test exited abnormally on quit after saving. All 17 follow-up runs ended normally. The cause is unknown.
+
+[Standalone Mix Lab for the browser](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Mix-Lab-1.11.0-20261227.zip) · [Corresponding source and build instructions](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-source.zip) · [SHA-256](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/SHA256SUMS.txt)
+
+## Learn by task
+
+Choose any title for a short video, step-by-step images and the matching example where available. Each language has its own on-screen controls and captions.
+
+**[English guide](https://chromamatter.app/v13/learn/EN/index.html)** · [132-page PDF](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-1.3-Guide-EN.pdf) · [72-topic reference](https://chromamatter.app/v13/learn/EN/Tools.html) · [Practice files](https://chromamatter.app/v13/learn/EN/Projects.html) · [日本語版ガイド](https://chromamatter.app/v13/learn/JA/index.html)
+
+<details>
+<summary>All 12 video lessons</summary>
+
+| Chapter | Watch | Time |
+| --- | --- | --- |
+| 00 | [Start with a color GLB](https://chromamatter.app/v13/learn/EN/index.html#00) | 1:22 |
+| 01 | [One-click optimization](https://chromamatter.app/v13/learn/EN/index.html#01) | 1:35 |
+| 02 | [Specks and short outer walls](https://chromamatter.app/v13/learn/EN/index.html#02) | 1:11 |
+| 03 | [Reuse a palette](https://chromamatter.app/v13/learn/EN/index.html#03) | 1:15 |
+| 04 | [Clear coat and contact](https://chromamatter.app/v13/learn/EN/index.html#04) | 1:15 |
+| 05 | [Layer height by region](https://chromamatter.app/v13/learn/EN/index.html#05) | 1:05 |
+| 06 | [How hex towers work](https://chromamatter.app/v13/learn/EN/index.html#06) | 1:06 |
+| 07 | [Travel and tool changes](https://chromamatter.app/v13/learn/EN/index.html#07) | 0:59 |
+| 08 | [Cut along a boundary](https://chromamatter.app/v13/learn/EN/index.html#08) | 2:03 |
+| 09 | [Paint around a curve](https://chromamatter.app/v13/learn/EN/index.html#09) | 1:33 |
+| 10 | [Vary the width of a panel line](https://chromamatter.app/v13/learn/EN/index.html#10) | 1:27 |
+| 11 | [Match the preview to a print](https://chromamatter.app/v13/learn/EN/index.html#11) | 1:34 |
+
+</details>
+
+[Download the bilingual course](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-Lessons-JA-EN.zip) · [Aster comparison](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-Aster-JA-EN.zip) · [Clear coat guide](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-Coat-Guide-JA-EN.zip)
+
+To use the course offline, extract the complete ZIP and open `START_HERE.html`. It contains both manuals, 24 captioned lessons and practice files.
+
+### What changed
+
+- **Mix Lab** offers sublayer and normal mixing presets. The whole-model normal option keeps the first layer and sets subsequent layers to 0.10 mm. Compare the recipes and short exterior paths before accepting the result.
+- **Clear coat** controls thickness and layer pitch separately. Check how the coat follows slopes and overhangs, then hide it in Preview to see the colour underneath.
+- **Paint and cut** around a curve, fix missed faces with a window selection, adjust a panel line locally or separate a part along a crease or colour boundary.
+- **Hexagonal prime towers** share cell walls to save space. Compare footprints at the same requested priming volume. Check both travel and restarts after tool changes.
+
+[Changes since v1.2](https://chromamatter.app/v13/learn/EN/Tools.html#Compare) · [Changes since beta](https://chromamatter.app/v13/learn/EN/Tools.html#FromBeta) · [Compare six wall-outset samples](https://chromamatter.app/v13/outset/index.html#en)
+
+Re-slice examples for your printer and material slots. Check the paths, supports and temperatures. Predicted colours and times are estimates. Test adhesion and fit on an actual print.
+
 <a id="snorca-cm-v13-beta"></a>
 
-# Snorca CM v1.3β + Mix Lab 1.10.1
-
-[日本語](README_JA.md) · **[Download the beta](https://chromamatter.app/download#beta)** · [GitHub release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/snorca-cm-v1.3-beta) · [Video guides](https://chromamatter.app/manual#guides) · [Stable v1.2](#download-sorca-cm-v12)
-
-**Paint just the scarf, split a part along its colour boundary and check the fit.** Start with the [four-colour practice model](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Pico-Practice.zip) and [watch the controls in action](https://chromamatter.app/v13/cm/en/index.html#mode=0&t=0).
-
-**Carry a colour from one print to the next.** Open a 3MF and its matching G-code in [Mix Lab](https://chromamatter.app/v13/mix/en/index.html#mode=0&t=0). Adjust the blend and wall outset, check predicted colours against the toolpaths, then save a fixed-cycle blend as a `.mix-recipe.json` file. [Compare six prints made with one recipe](https://chromamatter.app/v13/outset/index.html#en).
-
-| Windows x64 | macOS 15+ · Apple Silicon | Linux x86_64 | Browser only |
-| --- | --- | --- | --- |
-| [Windows ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-Windows-x64.zip) | [Mac app ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-macos-arm64-app.zip) | [Linux tar.gz](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-Linux-x86_64.tar.gz) | [Mix Lab ZIP](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Mix-Lab-1.10.1-20261218.zip) |
-
-Snorca CM v1.3β is based on Snapmaker Orca 2.4.2. All three desktop builds include Mix Lab. Keep v1.2 separate and try the beta with copies of your projects. The Mac build is ad hoc signed and has no Apple notarization. Testing of these packages covered re-slicing on all three systems, with macOS checked in CI. Live printer operation remains unverified.
-
-[Complete v1.3β source and build instructions](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/Snorca-CM-v1.3-beta-source.zip) · [SHA-256](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3-beta/SHA256SUMS.txt) · [Prints and demos](#prints--demos)
+[Previous v1.3 beta](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/snorca-cm-v1.3-beta) · [Archived videos](https://chromamatter.app/manual#beta-guides) · [Earlier v1.2](#download-sorca-cm-v12)
 
 ---
 
 <a id="sorca-cm-v12"></a>
 
-## Snorca CM v1.2 · Stable
+## Snorca CM v1.2 · Archive
 
 **Colour editing, mixing and slicing inside Snapmaker Orca.**
 
@@ -121,7 +172,7 @@ Select a photo to watch the print comparison and see the settings on Reddit.
 
 [Latest posts on Reddit](https://www.reddit.com/user/Significant_Town_819/submitted/?sort=new) · [Website gallery](https://chromamatter.app/#demos)
 
-## Illustrated manual — Japanese / English
+## Archived v1.1 manual — Japanese / English
 
 **[Read in English](https://chromamatter.app/manual/guide/manual-en.html)** · **[日本語で読む](https://chromamatter.app/manual/guide/manual-ja.html)**
 
@@ -168,7 +219,11 @@ The original submission was a standalone app; development now continues as **Sno
 
 ## Source
 
-[Common source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-source.tar.gz)
+[Snorca CM v1.3 corresponding source, resources and build instructions](https://github.com/Ponkichi0718/ChromaMatter/releases/download/snorca-cm-v1.3/Snorca-CM-v1.3-source.zip)
+
+Use this attached ZIP for all three systems. GitHub’s automatic tag archives describe the Apple build commit.
+
+[Earlier v1.2 source for Windows, macOS and Linux (tar.gz)](https://github.com/Ponkichi0718/ChromaMatter/releases/download/sorca-cm-v1.2/Snorca-CM-v1.2-source.tar.gz)
 
 Use the **release-specific corresponding source** for Orca builds; the repository’s older standalone source tree and version records remain historical. The [v1.2 release](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.2) links the build information. Previous [v1.1](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.1), [v1.0](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-v1.0), [20261022-r2](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/sorca-cm-r2-20261022), [dev3-R8](https://github.com/Ponkichi0718/ChromaMatter/releases/tag/cm-orca-dev3-r8-20261013) and [other releases](https://github.com/Ponkichi0718/ChromaMatter/releases) remain available.
 
